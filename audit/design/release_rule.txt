@@ -1,0 +1,7 @@
+margins: 6 hits of 72, 8 false alarms over 24 runs
+ 86.3%  equal
+ 95.2%  version 2 finds 10 points more
+ 43.3%  version 2 finds 10 points fewer
+  6.9%  version 2 finds 20 points fewer
+ 24.9%  same finds, twice the false alarms
+  1.0%  same finds, three times the false alarms

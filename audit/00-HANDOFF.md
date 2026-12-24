@@ -7,8 +7,8 @@ Resumable record. A fresh session starts at "How to resume".
 | Phase | Status + date | Output |
 |---|---|---|
 | 1 Audit | done 2026-12-24 | `audit/01-AUDIT.md` |
-| 2 Research | next | `audit/02-RESEARCH.md` |
-| 3 Plan | not started | `audit/03-PLAN.md` |
+| 2 Research | done 2026-12-24 | `audit/02-RESEARCH.md` |
+| 3 Plan | revision 2 after two reviews, 2026-12-24; second review pass, then owner approval | `audit/03-PLAN.md` |
 | 4 Build | not started | — |
 | 5 Prove and release | not started | — |
 | 6 ClaudeSuite sync | not started | — |
@@ -18,7 +18,7 @@ Resumable record. A fresh session starts at "How to resume".
 
 | Branch | Base | PR | CI | Review | Next step |
 |---|---|---|---|---|---|
-| `modernize/slopcheck-audit` | `master` | see the PR list | none yet | — | research |
+| `modernize/slopcheck-audit` | `master` | #1 | none (no CI yet) | two reviews in `audit/reviews/` | owner approval |
 
 ## Key facts
 

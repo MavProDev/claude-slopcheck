@@ -11,8 +11,8 @@ something; "Needs source" = to settle in Phase 2.
 - The goal is good and the principles are mostly right: evidence, no auto-fix, verified beats plentiful.
 - The procedure doesn't deliver them. It never tells the model to run the code, its tests, its build or its type
   checker, and the "independent" confirmation it relies on is the same reader reading twice.
-- It asks for 158 written verdicts on any codebase, yet no item covers ordinary logic errors (off-by-one, inverted
-  condition, wrong operator, empty input). 37 of the 158 are about money and blockchains.
+- It asks for 158 written verdicts on any codebase, yet no item covers ordinary logic errors in general code
+  (off-by-one, inverted condition, wrong operator, empty input). 37 of the 158 are about money and blockchains.
 - `quick` is described wrongly and skips the one step the skill says is never optional.
 - There are no tests, no CI and no measurement, so no quality claim is backed by evidence.
 - **Bottom line: rebuild around a short procedure, keep the principles, prune the lists.** Patching the wording would
@@ -28,13 +28,15 @@ something; "Needs source" = to settle in Phase 2.
 | Phase 2 | Give each of 158 items a verdict | 92–101 |
 | Phase 3 | Answer four "truth" questions | 103–111 |
 | Phase 4 | Search for 25 smells, compute hit density | 113–118 |
-| Phase 5 | Re-read each finding, check framework claims against docs, set confidence | 120–128 |
+| Phase 5 | Re-read each Phase 2 FAIL (not Phase 3 or 4 findings), check framework claims against docs, set confidence | 120–128 |
 | Phase 6 | Severity-graded report, Trust Verdict, "run `/fortress`" | 130–152 |
 | Gates | User approval before every next phase | 67 |
 | Modes | full, `quick`, `focused X`, `slop` | 193–202 |
 | Disk | Optional `.slopcheck/` with three files | 217–223 |
 
-The 19 personas (156–189) are never used by any phase. Nothing says how to "assemble squads".
+The 19 personas (156–189) are "activated" by name (196, 485, 491, 497), but no step says what a persona does or how to
+"assemble squads". If a long session is compacted, Claude Code keeps only a skill's first 5,000 tokens (A1, P1; added
+in Phase 2). By the estimate above, everything after about line 360 would be lost, including the smell list.
 
 ## 3. Component scorecard
 
@@ -71,13 +73,14 @@ The 19 personas (156–189) are never used by any phase. Nothing says how to "as
 | ID | Where | What is wrong | Why it matters | Status |
 |---|---|---|---|---|
 | H1 | 126 with Appendices A and B | "Same issue flagged twice is high-confidence". Both passes are the same reader, and many rules are stated in both lists: 2 and smell 13; 3 and 21; 4 and 20; 23 and 24; 27 and 14; 45, 46 and 4; 97 and 8; 103 and 23; 105 and 6; 109 and 22; 151 and 3 | One mistaken reading is found twice by design and comes out as "high confidence" | Reading |
-| H2 | 101, 240–443 | No item covers plain logic errors: off-by-one, inverted condition, wrong operator, null or empty input, encoding. A word search for these finds only unrelated items (6, 38, 110, 114, 121, 132) | The tool asks "does it actually work?" and doesn't look for the most ordinary reason it wouldn't | Run |
+| H2 | 101, 240–443 | No item covers plain logic errors: off-by-one, inverted condition, wrong operator, null or empty input, encoding. Only items 6 and 7 touch this (tier boundaries; 0, negative, NaN), and only for money tiers | The tool asks "does it actually work?" and doesn't look for the most ordinary reason it wouldn't | Run |
 | H3 | whole file | Nothing says to run the project's tests, build, type checker or linter. The only commands named are `npm audit` (350) and `npm ls` (451) | "Proof or it didn't happen" (39) can't be met by reading alone; cheap deterministic tools are ignored | Run |
 | H4 | 95–101 | Every one of 158 items must get a verdict. A PASS needs "evidence" but no location | Pressure to fill in 158 rows invites unsupported PASS marks and spends the budget away from the risky code | Reading; effect to be measured |
 | H5 | 74–76, 217–225 | The skill reads the target's docs and `.slopcheck/` files and never says they are data, not instructions. `known-patterns.md` lists "known false-positive triggers" and `deferred.md` lists accepted issues, and both come from the repo being audited | A repo can steer the audit or hide its own bugs | Reading |
-| H6 | 10, 158, 189; README; site | "Assembles specialized auditor squads" and "19 auditor personas": no step uses a persona or starts an agent | A headline feature that does nothing defined | Reading |
+| H6 | 10, 158, 189; README; site | "Assembles specialized auditor squads" and "19 auditor personas": no step says what a persona does, and none starts an agent | A headline feature that does nothing defined | Reading |
 | H7 | 19, 196–202 | Recommended "after heavy AI-assisted coding" and for "a large diff", but there is no diff mode, and no rule for a repo too big to read | The main use has no path; coverage gaps go unreported | Reading |
 | H8 | site `skills.ts` | "No hallucinated warnings". Nothing can guarantee that, and nothing measured it | False public claim | Reading |
+| H10 | 121 against 123 | Phase 5 promises "every finding re-checked", but its only re-reading step covers "every FAIL in Phase 2". Findings from Phases 3 and 4, and every PASS, are never re-read | The checking step misses most of what it should check | Reading |
 | H9 | 451 | Smell 1 says to run `npm ls <pkg>` to catch fabricated API calls. `npm ls` only shows that a package is installed. In a test, a call to a function that doesn't exist passed `npm ls` (exit 0) and crashed when run | The top-ranked smell is checked with a command that can't detect it | Run |
 
 ### Medium
@@ -92,9 +95,11 @@ The 19 personas (156–189) are never used by any phase. Nothing says how to "as
 | M6 | 17, 23, 152, 520; README 5, 89, 96 | Sends the user to `/fortress`. The current plugin runs as `/fortress:fortress` (its handoff and the site say so). The README link `../fortress/` points nowhere | Reading |
 | M7 | 268–285, 378–395, 399, 412 | Remembered framework facts with version-specific names (Next.js 16 caching, Solana calls, Neon pooler). The skill's own principle 5 says not to trust memory | Needs source |
 | M8 | 275, 464 | "Address compared with `===` is reference equality". True for objects, false for strings: two equal address strings compare equal. Flagging those is a false alarm | Run |
-| M9 | 360–366, 371, 456, 458, 462 against 20, 236 | "Not a linter", "not opinionated about your architecture", then rules on file length, wrapper functions, unused parameters and generics | Reading |
+| M9 | 360–366, 371, 456, 458, 460, 462 against 20, 236 | "Not a linter", "not opinionated about your architecture", then rules on file length, wrapper functions, unused parameters and generics | Reading |
 | M10 | 253–254, 309–311, 398–400 | Items 8, 9, 55 to 57 and 124 to 125 read as rules from one Solana web app presented as universal. 56 (safe singletons) and 125 (no persistent pool) depend on the platform | Reading; needs source |
 | M11 | README 27–43 | The install section has no working command, only a comment to copy files | Reading |
+| M13 | 40, 217–225, 428, 431 | Looks for secrets, demands evidence, and can save findings to disk, but never says to mask a secret's value or keep the folder out of git | Reading; effect not tested |
+| M14 | 99, 125–141 | The report has no section for UNVERIFIABLE items, speculative ones or withdrawn findings, so what wasn't checked can disappear | Reading |
 | M12 | site `curlCommand` | No `-f`, so an error page is saved as the skill | Reading; reproduced in the Enhance cycle |
 
 ### Low
@@ -112,7 +117,7 @@ The 19 personas (156–189) are never used by any phase. Nothing says how to "as
 | Claim | Where | Tag |
 |---|---|---|
 | 158 items, 25 smells, 19 personas, 7 phases | SKILL, README, site, repo description | verified by count |
-| "quick… truth verification skipped" | SKILL 197, README 51, site twice | false |
+| "quick… truth verification skipped" | SKILL 197, README 51, site once | false |
 | "Assembles auditor squads" | SKILL 10, site | false as a mechanism |
 | "No hallucinated warnings" | site | false |
 | "Any codebase", "stack-agnostic: …cloud infra" | SKILL 3, 49; README; site | needs evidence; no item covers cloud infrastructure |
