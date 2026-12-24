@@ -64,7 +64,7 @@ The 19 personas (156–189) are never used by any phase. Nothing says how to "as
 
 | ID | Where | What is wrong | Why it matters | Status |
 |---|---|---|---|---|
-| C1 | 197, 202, 55, 128; README 51; site copy | `quick` runs "Phases 0-4 + 6 — truth verification skipped". Phase 3 *is* truth verification and it runs. The phase it skips is 5, self-verification, which line 55 calls "not optional". `slop` runs "only Phase 4", so it has no verification and no report phase either | Three of four public descriptions of the mode are false, and the two fast modes produce exactly the unverified findings the skill says it exists to stop | Reading |
+| C1 | 197, 202, 55, 128; README 51; site copy | `quick` runs "Phases 0-4 + 6 — truth verification skipped". Phase 3 *is* truth verification and it runs. The phase it skips is 5, self-verification, which line 55 calls "not optional". `slop` runs "only Phase 4", so it has no verification and no report phase either | The description of `quick` is false in the skill, the README and the site, and the two fast modes produce exactly the unverified findings the skill says it exists to stop | Reading |
 
 ### High
 
@@ -85,7 +85,7 @@ The 19 personas (156–189) are never used by any phase. Nothing says how to "as
 | ID | Where | What is wrong | Status |
 |---|---|---|---|
 | M1 | 3 | Triggers include "does this work" and "is this legit". Everyday questions could start a full seven-phase audit, since full is the default | Reading; to be measured |
-| M2 | 17, 21 against 253, 300, 327, 344–350, 387–389, 403, 413–416, 426–431, 172 | "Not a security tool" and "CVE lookup is a scanner's job", yet the checklist holds webhook signatures, SQL injection, CORS, secrets, HTML injection, `npm audit` and "CVE drift" | Reading |
+| M2 | 17, 21 against 172, 300, 328, 343, 349–350, 387–389, 403, 413, 416, 426–431 | "Not a security tool" and "CVE lookup is a scanner's job", yet the checklist holds webhook signatures, SQL injection, CORS, secrets, HTML injection, `npm audit` and "CVE drift" | Reading |
 | M3 | 116–118 | "Hit density" has no formula or denominator, so the number can't be reproduced | Reading |
 | M4 | 67, 80–90 | An approval stop after each phase, against exit criteria that mostly don't mention approval. Unattended and cloud runs would stall or ignore it | Reading |
 | M5 | 135–138 | CRITICAL and the example filter are written for money paths. A silent wrong result elsewhere has no clear grade | Reading |
@@ -93,7 +93,7 @@ The 19 personas (156–189) are never used by any phase. Nothing says how to "as
 | M7 | 268–285, 378–395, 399, 412 | Remembered framework facts with version-specific names (Next.js 16 caching, Solana calls, Neon pooler). The skill's own principle 5 says not to trust memory | Needs source |
 | M8 | 275, 464 | "Address compared with `===` is reference equality". True for objects, false for strings: two equal address strings compare equal. Flagging those is a false alarm | Run |
 | M9 | 360–366, 371, 456, 458, 462 against 20, 236 | "Not a linter", "not opinionated about your architecture", then rules on file length, wrapper functions, unused parameters and generics | Reading |
-| M10 | 253–254, 308–313, 323, 398–400 | Items 8, 9, 55 to 57 and 124 to 125 read as rules from one Solana web app presented as universal. 56 (safe singletons) and 125 (no persistent pool) depend on the platform | Reading; needs source |
+| M10 | 253–254, 309–311, 398–400 | Items 8, 9, 55 to 57 and 124 to 125 read as rules from one Solana web app presented as universal. 56 (safe singletons) and 125 (no persistent pool) depend on the platform | Reading; needs source |
 | M11 | README 27–43 | The install section has no working command, only a comment to copy files | Reading |
 | M12 | site `curlCommand` | No `-f`, so an error page is saved as the skill | Reading; reproduced in the Enhance cycle |
 
