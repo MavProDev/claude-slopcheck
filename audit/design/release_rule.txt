@@ -1,10 +1,12 @@
-margins: 6 hits of 72, 8 false alarms over 24 runs
- 83.6%  equal
- 92.5%  version 2 finds 10 points more
- 41.6%  version 2 finds 10 points fewer
-  6.7%  version 2 finds 20 points fewer
-  0.3%  version 2 finds half as many
- 24.2%  same finds, twice the false alarms
-  0.9%  same finds, three times the false alarms
-  9.4%  same finds, 30% of proofs don't check out
- 10.6%  same finds, 20% of false claims called held
+margins (fewer hits, extra false alarms, false claims called held): (11, 11, 6)
+ 91.4%  equal
+ 94.5%  version 2 finds 10 points more
+ 51.3%  version 2 finds 10 points fewer
+  6.1%  version 2 finds 20 points fewer
+ 48.2%  same finds, twice the false alarms
+ 12.9%  same finds, three times the false alarms
+ 10.1%  same finds, 30% of proofs don't check out
+  6.0%  same finds, 20% of false claims called held
+ 91.3%  equal, but both find only 40%
+ 81.2%  equal, but both raise 1 false alarm a run
+margins if both raise 1 false alarm a run: (11, 20, 6)

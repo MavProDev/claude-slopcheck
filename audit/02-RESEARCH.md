@@ -10,7 +10,8 @@ Evidence: `audit/evidence/A1-…` (F and P items) and `A2-…` (E and X items), 
 2. **A narrower gap remains.** Nothing we found in those docs describes checking a whole project's claims (does the
    README hold up?) or proving the tests by breaking the code on purpose. There is partial overlap: `/code-review` also
    takes a path and can show older bugs with a flag (F2, F3), `/verify` checks that a change does what it should (F7),
-   and the official `pr-review-toolkit` compares comments with code and judges tests by reading (F12).
+   the official `pr-review-toolkit` compares comments with code and judges tests by reading (F12), and `/run` and the
+   `superpowers` plugin push for evidence while work is in progress (F13).
 3. **That gap is where AI-written code is known to fail.** Tests that lock in the bug (E3, E4), green builds with the
    error still swallowed in synthetic traps (E5), and tests gamed on deliberately impossible tasks (E6).
 4. **Re-reading is not verification.** The old Phase 5 relies on it; the evidence favours outside feedback (E7). A

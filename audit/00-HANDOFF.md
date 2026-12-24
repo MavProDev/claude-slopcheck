@@ -8,7 +8,7 @@ Resumable record. A fresh session starts at "How to resume".
 |---|---|---|
 | 1 Audit | done 2026-12-24 | `audit/01-AUDIT.md` |
 | 2 Research | done 2026-12-24 | `audit/02-RESEARCH.md` |
-| 3 Plan | revision 3 after three reviews, 2026-12-24; waiting for the owner's approval | `audit/03-PLAN.md` |
+| 3 Plan | revision 4 after three reviews and the orchestrator's check, 2026-12-24; waiting for the owner's approval | `audit/03-PLAN.md` |
 | 4 Build | not started | — |
 | 5 Prove and release | not started | — |
 | 6 ClaudeSuite sync | not started | — |
@@ -31,8 +31,9 @@ Resumable record. A fresh session starts at "How to resume".
 | `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1` here, so an eval agent can't start agents | environment, 2026-12-24; same as the Enhance cycle |
 | A session can't merge into the live branch on a relayed yes; the owner merges | Enhance handoff |
 
-Harness facts (2026-12-24): ordinary subagents start at about 82,500 tokens. Lean custom agents load only at session
-start, so the pilot needs a session started on the branch that holds them.
+Harness facts (2026-12-24): ordinary subagents start at about 82,500 tokens. A lean custom agent added mid-session
+wasn't found in two tries, although the docs say it loads within seconds. So the pilot needs a session started on the branch
+that holds the agent file.
 
 ## Owner decisions
 
