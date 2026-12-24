@@ -13,7 +13,7 @@ Fetched 2026-12-24 from the official docs. Quotes are verbatim.
 | F7 | `/verify`: "Build and run your app to confirm a code change does what it should, without falling back to tests or type checks" | https://code.claude.com/docs/en/skills.md |
 | F8 | `/simplify`: "The review doesn't look for correctness bugs." | commands.md |
 | F9 | Official marketplace plugins in this area include `code-review`, `pr-review-toolkit`, `coderabbit`, `sonarqube` and `qodo` | `anthropics/claude-plugins-official`, `marketplace.json` |
-| F12 | `pr-review-toolkit` (official marketplace) has one agent that checks code comments against "the actual code implementation" and one that asks whether tests "Would catch meaningful regressions from future code changes". Both work on a pull request, and neither text says to run code or break it on purpose | its `comment-analyzer.md` and `pr-test-analyzer.md` |
+| F12 | `pr-review-toolkit` (official marketplace) has one agent that checks code comments against "the actual code implementation" and one that asks whether tests "Would catch meaningful regressions from future code changes". The second works on a pull request; the first also checks comments on request. Neither text says to run code or break it on purpose | its `comment-analyzer.md` and `pr-test-analyzer.md` |
 | F10 | FORTRESS 2.0 verifies each candidate with a fresh agent told to disprove it, and treats repository text as data | `MavProDev/claude-fortress`, `plugins/fortress/agents/fortress-verifier.md` |
 | F11 | FORTRESS runs as `/fortress:fortress` | its README |
 | P1 | "Keep `SKILL.md` under 500 lines." After compaction Claude Code keeps "the first 5,000 tokens of each" skill | skills.md |
