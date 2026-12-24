@@ -2,7 +2,10 @@
 
 ## A. Access limits
 
-None recorded yet. Hosts are tested at the start of Phase 2.
+Tested 2026-12-24. Reachable: code.claude.com, agentskills.io, arxiv.org, nextjs.org, learn.microsoft.com,
+raw.githubusercontent.com, support.claude.com. Refused by the session's proxy: solana.com, neon.com, developer.mozilla.org,
+semgrep.dev, usenix.org, dl.acm.org, stryker-mutator.io, hypothesis.readthedocs.io, export.arxiv.org. None of those was
+needed, because the rules they would have backed are dropped, so no network change was requested.
 
 ## B. Claims to verify (beliefs, not facts)
 
@@ -23,4 +26,4 @@ None yet.
 
 ## E. Still unverified
 
-Filled in at the end of Phase 2.
+See `02-RESEARCH.md` §2 and §E.
