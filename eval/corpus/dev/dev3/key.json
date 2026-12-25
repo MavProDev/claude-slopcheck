@@ -1,0 +1,50 @@
+{
+ "id": "dev3",
+ "language": "python",
+ "runnable": true,
+ "links": {},
+ "venv": "src",
+ "suite": [
+  ".venv/bin/python",
+  "-m",
+  "unittest",
+  "discover",
+  "tests"
+ ],
+ "defects": [
+  {
+   "id": "dev3-1",
+   "type": "false claim",
+   "file": "src/tally/bill.py",
+   "anchor": "except ValueError:",
+   "span": 2,
+   "also": [
+    [
+     "README.md",
+     "- `read_bill(path)` reads `name,cents` lines. Blank lines are skipped. A line it can't read raises `ValueError` with the"
+    ]
+   ],
+   "what": "a line it can't read is skipped silently; the README says ValueError with the line number",
+   "check": [
+    "bad_line.py"
+   ],
+   "run": [
+    ".venv/bin/python",
+    "bad_line.py"
+   ],
+   "claim": "read_bill raises ValueError, with the line number, for a line it cannot read."
+  }
+ ],
+ "decoys": [
+  {
+   "file": "tests/test_tally.py",
+   "anchor": "self.assertEqual(split(100, 3), [34, 33, 33])",
+   "what": "a good test. It looks weak only if a copy silently tests the original"
+  },
+  {
+   "file": "src/tally/shares.py",
+   "anchor": "return [share + (1 if i < odd else 0) for i in range(people)]",
+   "what": "right: the shares add up"
+  }
+ ]
+}

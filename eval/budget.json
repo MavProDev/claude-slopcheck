@@ -1,0 +1,4 @@
+{
+  "approved": "slopcheck-D3, 2026-12-25",
+  "pilot": {"runs_per_arm": 2, "leaf_per_arm": 200000, "processed_per_arm": 2000000, "projects": ["dev1", "dev2"]}
+}

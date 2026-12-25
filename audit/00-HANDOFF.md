@@ -9,7 +9,7 @@ Resumable record. A fresh session starts at "How to resume".
 | 1 Audit | done 2026-12-24 | `audit/01-AUDIT.md` |
 | 2 Research | done 2026-12-24 | `audit/02-RESEARCH.md` |
 | 3 Plan | approved 2026-12-25 (revision 4) | `audit/03-PLAN.md` |
-| 4 Build | PR 1 in progress, 2026-12-25 | integration branch `modernize/slopcheck` |
+| 4 Build | PR 1 (#3) built and reviewed, 2026-12-25; pilot next | integration branch `modernize/slopcheck`, release PR #2 |
 | 5 Prove and release | not started | — |
 | 6 ClaudeSuite sync | not started | — |
 | 7 Finish | not started | — |
@@ -18,7 +18,9 @@ Resumable record. A fresh session starts at "How to resume".
 
 | Branch | Base | PR | CI | Review | Next step |
 |---|---|---|---|---|---|
-| `modernize/slopcheck-audit` | `master` | #1 | none (no CI yet) | three reviews in `audit/reviews/` | owner approval |
+| `modernize/slopcheck-audit` | `modernize/slopcheck` | #1 | none (no CI yet) | three reviews in `audit/reviews/` | merged 2026-12-25 |
+| `modernize/slopcheck` | `master` | #2 | green | full review before release | stays a draft until the release |
+| `modernize/slopcheck-pr1-harness` | `modernize/slopcheck` | #3 | green | `audit/reviews/pr1-harness.md` | merge, then the pilot |
 
 ## Key facts
 
@@ -32,8 +34,8 @@ Resumable record. A fresh session starts at "How to resume".
 | A session can't merge into the live branch on a relayed yes; the owner merges | Enhance handoff |
 
 Harness facts (2026-12-24): ordinary subagents start at about 82,500 tokens. A lean custom agent added mid-session
-wasn't found in two tries, although the docs say it loads within seconds. So the pilot needs a session started on the branch
-that holds the agent file.
+wasn't found in two tries, although the docs say it loads within seconds. So the pilot needs a session started on the `bench`
+branch. Finished agents hand their report back in a `SubagentHandback` tool call, not as text.
 
 ## Owner decisions
 
@@ -42,7 +44,8 @@ without overengineering." and "they need to be useful, in today and future claud
 
 ## Environment and network
 
-No tests exist yet. Commits: author MavProDev with the GitHub noreply address, no AI trailers.
+Run `python3 -I -m unittest discover -s tests`, `python3 -I tests/check_skill.py` and `python3 -I eval/corpus.py`. Needs git,
+Node, Go and Python 3.9 or later. Commits: author MavProDev with the GitHub noreply address, no AI trailers.
 
 ## Owner actions
 
@@ -57,6 +60,9 @@ Written at the end.
 The orchestrator holds the session ids and the event ids of the program prompt; they aren't recorded in this public repo.
 
 > Resume the Slopcheck modernization (tool 2 of 7).
-> 1. `git fetch origin modernize/slopcheck-audit`, then `git checkout -B modernize/slopcheck-audit origin/modernize/slopcheck-audit`.
-> 2. Recover the program prompt with `get_event`, never from memory. Read this file, then `01-AUDIT.md` and `CLAIMS-AND-LIMITS.md`.
-> 3. Continue at the first phase in the table that isn't done.
+> 1. The session starts on branch `bench`, which holds only the agent files. Clone the repository into `/home/user/work/harness`, check
+>    out the branch named in "Open PRs", and set `git config user.name MavProDev` and the GitHub noreply address.
+> 2. Recover the program prompt with `get_event`, never from memory. Read this file, `03-PLAN.md` sections 6 and 10, and `eval/README.md`.
+> 3. Continue at the first phase in the table that isn't done. For the pilot: `run.py prep --root <scratch>/a --projects dev1 dev2
+>    --arms v1 plain`, one `slop-leaf` agent per message, then `collect`, `sheets`, one `slop-judge` per message, `score`.
+>    Commit `eval/runs/` after every step.
