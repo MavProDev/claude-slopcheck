@@ -22,6 +22,7 @@ Resumable record. A fresh session starts at "How to resume".
 | `modernize/slopcheck` | `master` | #2 | green | full review before release | stays a draft until the release |
 | `modernize/slopcheck-pr1-harness` | `modernize/slopcheck` | #3 | green | `audit/reviews/pr1-harness.md` | merged 2026-12-25 |
 | `modernize/slopcheck-pr2-skill` | `modernize/slopcheck` | #4 | green | `audit/reviews/pr2-skill.md`, all 15 findings resolved | merged 2026-12-25 |
+| `modernize/slopcheck-pr3-evaluation` | `modernize/slopcheck` | #5 | see the PR | not started | draft; waits for slopcheck-D7 and D8 before any run |
 
 ## Key facts
 
