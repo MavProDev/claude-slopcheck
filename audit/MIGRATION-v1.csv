@@ -10,7 +10,7 @@ persona-8,SKILL.md:171,The State-Machine Completer,"can the user take an action,
 persona-9,SKILL.md:172,The Dependency Archaeologist,dropped,a dependency scanner does this reliably
 persona-10,SKILL.md:178,The Money-Math Inspector,"numbers that lose precision, or are rounded differently in two places",covered by this line
 persona-11,SKILL.md:179,The Contract Matcher,"the command, the public function, the endpoint",covered by this line
-persona-12,SKILL.md:180,The Concurrency Analyst,async work that nobody waits for,covered by this line
+persona-12,SKILL.md:180,The Concurrency Analyst,"two at once, a job stopped halfway, dates in another time zone",covered by this line
 persona-13,SKILL.md:181,The DB Integrity Auditor,dropped,too narrow for a general list; tested when the project makes a claim about it
 persona-14,SKILL.md:182,The Framework Convention Inspector,dropped,remembered framework or platform rule; goes out of date and had no source
 persona-15,SKILL.md:183,The Mobile Reality-Checker,dropped,too narrow for a general list; tested when the project makes a claim about it
@@ -59,7 +59,7 @@ item-38,SKILL.md:288,"Schema validation at every boundary (request, response, me
 item-39,SKILL.md:289,No `any` in money / identity / security-adjacent code paths.,dropped,"style or structure, not whether the project does what it says"
 item-40,SKILL.md:290,No `as Type` unchecked assertions on values from the network.,dropped,"style or structure, not whether the project does what it says"
 item-41,SKILL.md:291,JSON numbers explicitly parsed to BigInt when precision matters; range-checked.,"numbers that lose precision, or are rounded differently in two places",covered by this line
-item-42,SKILL.md:292,Timestamps have explicit timezone or UTC convention documented.,dropped,too narrow for a general list; tested when the project makes a claim about it
+item-42,SKILL.md:292,Timestamps have explicit timezone or UTC convention documented.,"two at once, a job stopped halfway, dates in another time zone",covered by this line
 item-43,SKILL.md:293,API response types match runtime shapes (Zod / Pydantic / etc. runtime schema).,"docs, comments or help text that describe something else",covered by this line
 item-44,SKILL.md:294,Frontend request shape matches backend expected shape (contract not `any`-shaped).,"the command, the public function, the endpoint",covered by this line
 item-45,SKILL.md:297,No empty catch blocks.,an error caught and dropped,covered by this line
@@ -72,9 +72,9 @@ item-51,SKILL.md:303,User-rejected flows (e.g. wallet rejection) distinguished f
 item-52,SKILL.md:304,"Retry logic bounded: max attempts, backoff, jitter, total timeout.",dropped,too narrow for a general list; tested when the project makes a claim about it
 item-53,SKILL.md:305,Retries only on idempotent operations.,"repeated, already done",covered by this line
 item-54,SKILL.md:306,"Long-running flows (mobile signing, large uploads) have user-facing timeout + escape hatch.",Check what the user is told,covered by this line
-item-55,SKILL.md:309,No shared mutable per-user state in serverless handlers.,dropped,too narrow for a general list; tested when the project makes a claim about it
+item-55,SKILL.md:309,No shared mutable per-user state in serverless handlers.,"two at once, a job stopped halfway, dates in another time zone",covered by this line
 item-56,SKILL.md:310,Connection singletons safe under concurrent-request reuse.,dropped,remembered framework or platform rule; goes out of date and had no source
-item-57,SKILL.md:311,Queue / rate-limiter semantics correct under concurrent awaits.,dropped,too narrow for a general list; tested when the project makes a claim about it
+item-57,SKILL.md:311,Queue / rate-limiter semantics correct under concurrent awaits.,"two at once, a job stopped halfway, dates in another time zone",covered by this line
 item-58,SKILL.md:312,DB transactions scoped to single function; no leaked transaction across awaits.,dropped,too narrow for a general list; tested when the project makes a claim about it
 item-59,SKILL.md:313,Double-submit protection on any state-mutating operation.,"repeated, already done",covered by this line
 item-60,SKILL.md:314,Duplicate requests / signatures handled idempotently.,"repeated, already done",covered by this line
@@ -103,7 +103,7 @@ item-82,SKILL.md:342,No `console.log` leftover in production paths (or clearly g
 item-83,SKILL.md:343,No secrets / private keys in logs.,dropped,security; belongs to a security review
 item-84,SKILL.md:344,No full signed-tx base64 in logs (leaks structure to log aggregator).,dropped,security; belongs to a security review
 item-85,SKILL.md:345,"Alerts configured for: treasury-not-set, RPC timeouts, pool exhaustion, error-rate spikes.",dropped,operations advice; there is no claim to test
-item-86,SKILL.md:348,Lockfile committed and used in build.,dropped,a dependency scanner does this reliably
+item-86,SKILL.md:348,Lockfile committed and used in build.,dropped,operations advice; there is no claim to test
 item-87,SKILL.md:349,No untrusted install-time scripts (postinstall etc.) from third-party deps.,dropped,security; belongs to a security review
 item-88,SKILL.md:350,`npm audit` / equivalent clean at high / critical.,dropped,a dependency scanner does this reliably
 item-89,SKILL.md:351,"No abandoned dependencies (check last-publish, open-issue trend).",dropped,a dependency scanner does this reliably
@@ -139,11 +139,11 @@ item-118,SKILL.md:390,Exhaustive-deps / equivalent lint rule enabled with no sil
 item-119,SKILL.md:391,No `useEffect` for pure derivations that should be computed at render.,dropped,remembered framework or platform rule; goes out of date and had no source
 item-120,SKILL.md:392,Cleanup functions present for every effect with a side effect.,dropped,remembered framework or platform rule; goes out of date and had no source
 item-121,SKILL.md:393,"Error boundaries fall back to something meaningful, not a blank screen.",dropped,remembered framework or platform rule; goes out of date and had no source
-item-122,SKILL.md:394,"No config relaxations (`ignoreBuildErrors`, `ignoreLint`, disabled type checks).","Tests, type checker, build",covered by this line
+item-122,SKILL.md:394,"No config relaxations (`ignoreBuildErrors`, `ignoreLint`, disabled type checks).","what is switched off (skipped tests, ignored type or build errors)",covered by this line
 item-123,SKILL.md:395,Middleware / proxy logic verified against framework docs (not hallucinated).,dropped,remembered framework or platform rule; goes out of date and had no source
 item-124,SKILL.md:398,Connection pooler used in serverless paths.,dropped,remembered framework or platform rule; goes out of date and had no source
 item-125,SKILL.md:400,Per-request connection lifecycle in edge / serverless; no persistent pool.,dropped,remembered framework or platform rule; goes out of date and had no source
-item-126,SKILL.md:401,Write operations in explicit transactions where atomicity matters.,dropped,too narrow for a general list; tested when the project makes a claim about it
+item-126,SKILL.md:401,Write operations in explicit transactions where atomicity matters.,"two at once, a job stopped halfway, dates in another time zone",covered by this line
 item-127,SKILL.md:402,Isolation level explicit where it matters (Read Committed vs Serializable).,dropped,too narrow for a general list; tested when the project makes a claim about it
 item-128,SKILL.md:403,Parameterized queries only. No string interpolation into SQL.,dropped,security; belongs to a security review
 item-129,SKILL.md:404,Reversible migrations or documented forward-only policy.,dropped,operations advice; there is no claim to test
@@ -169,7 +169,7 @@ item-148,SKILL.md:429,CORS configuration is intentional.,dropped,security; belon
 item-149,SKILL.md:430,`.env` and equivalents in `.gitignore`.,dropped,security; belongs to a security review
 item-150,SKILL.md:431,No secrets committed to git history.,dropped,security; belongs to a security review
 item-151,SKILL.md:434,"Tests validate specification, not implementation output.",A test that expects the wrong answer keeps the bug in place,covered by this line
-item-152,SKILL.md:435,Absence of tests for critical paths is flagged as a correctness risk.,Break the behaviour behind the claim,covered by this line
+item-152,SKILL.md:435,Absence of tests for critical paths is flagged as a correctness risk.,Would a test notice?,covered by this line
 item-153,SKILL.md:436,Golden fixtures exist for critical serialized outputs (e.g. transaction byte builders).,dropped,too narrow for a general list; tested when the project makes a claim about it
 item-154,SKILL.md:439,README matches actual behavior.,"Look in the README, docs, docstrings",covered by this line
 item-155,SKILL.md:440,Design docs match implementation.,"Look in the README, docs, docstrings",covered by this line

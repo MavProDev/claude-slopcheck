@@ -1,7 +1,9 @@
 """The proof checker must accept a real proof and reject echoed, wrong, damaging and missing ones."""
+import json
 import pathlib
 import shutil
 import sys
+import tempfile
 import unittest
 import unittest.mock
 
@@ -71,6 +73,53 @@ class Proofs(unittest.TestCase):
     def test_a_later_section_does_not_lend_its_proof(self):
         report = "### 1. x\n- Status: proved\n\n**Not covered:** y\n" + finding("exit", f"{CLI} fee abc 500; echo status=$?", "status=0")
         self.assertEqual(verdicts(report), ["no proof given", "checks out"])
+
+    # The cases below come from the review of this checker (audit/reviews/pr2-skill.md, S8 to S11).
+    def test_output_that_is_not_text_spoils_only_its_own_proof(self):
+        report = finding("bytes", "printf '\\xff'", "x") + finding("exit", f"{CLI} fee abc 500; echo status=$?", "status=0")
+        self.assertEqual(verdicts(report), ["not shown", "checks out"])
+
+    def test_other_heading_styles_are_read(self):
+        good = finding("exit", f"{CLI} fee abc 500; echo status=$?", "status=0")
+        for heading in ("### Finding 1: exit", "### 1 - exit", "**1. exit**"):
+            with self.subTest(heading):
+                self.assertEqual(verdicts(good.replace("### 1. exit", heading)), ["checks out"])
+
+    def test_a_proved_finding_that_cannot_be_read_still_counts(self):
+        self.assertEqual(verdicts("Something is wrong.\n- Status: proved\n"), ["no proof given"])
+
+    def test_the_block_after_proof_is_the_command_and_shows_may_be_fenced(self):
+        good = finding("exit", f"{CLI} fee abc 500; echo status=$?", "status=0")
+        with_code = good.replace("- Harm: scripts", f"- Harm: scripts\n{FENCE}js\nthrow 1\n{FENCE}")
+        fenced = good.replace("- Shows: `status=0`", f"- Shows:\n{FENCE}\nstatus=0\n{FENCE}")
+        self.assertEqual(verdicts(with_code) + verdicts(fenced), ["checks out"] * 2)
+
+    def test_damage_to_dependencies_or_new_folders_is_seen(self):
+        for damage in ("rm -rf node_modules", "mkdir empty", "ln -s README.md link"):
+            with self.subTest(damage):
+                self.assertEqual(verdicts(finding("d", f"{CLI} fee abc 500; echo status=$?; {damage}", "status=0")),
+                                 ["changed the project"])
+
+    def test_a_proof_may_copy_what_git_sees(self):
+        command = ('d=$(mktemp -d) && git ls-files -co --exclude-standard | tar -cf - -T - | tar -xf - -C "$d" && cd "$d" && '
+                   f'ls README.md && {CLI.replace("node ", "node --check ")} && echo copied')
+        self.assertEqual(verdicts(finding("git", command, "copied")), ["shows on both"])
+
+    def test_sheets_give_the_judge_the_real_output(self):
+        rows = proofs.check(corpus.find("dev1"), finding("exit", f"{CLI} fee abc 500; echo status=$?", "status=0"))
+        self.assertIn("status=0", rows[0]["output"])
+        self.assertEqual(rows[0]["stated"], ["status=0"])
+
+    def test_a_proof_counts_only_if_the_judge_says_so(self):
+        rows = [{"verdict": v} for v in ("checks out", "shows on both", "not shown", "checks out")]
+        with tempfile.TemporaryDirectory() as tmp:
+            sheet = pathlib.Path(tmp, "proofs", "dev1", "labels.json")
+            sheet.parent.mkdir(parents=True)
+            sheet.write_text(json.dumps({"0": {"shows": True}, "1": {"shows": True}, "3": {"shows": False}}))
+            self.assertEqual(proofs.count(pathlib.Path(tmp), rows), (2, 4))
+            sheet.write_text(json.dumps({"0": {"shows": True}}))
+            with self.assertRaises(SystemExit):
+                proofs.count(pathlib.Path(tmp), rows)
 
 
 if __name__ == "__main__":

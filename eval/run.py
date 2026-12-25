@@ -222,7 +222,7 @@ def collect(root, transcripts, capped=(), final=False):
     new, notes, seen = [], [], set()
     for path in sorted(pathlib.Path(transcripts).rglob("agent-*.jsonl")):
         log = read_transcript(path)
-        judge = re.match(r"Folder: " + re.escape(str(root)) + r"/(judging|claims)/(\w+)\s", log["prompt"] or "")
+        judge = re.match(r"Folder: " + re.escape(str(root)) + r"/(judging|claims|proofs)/(\w+)\s", log["prompt"] or "")
         if judge and log["reply"] is not None and path.stem not in judged:
             new.append(ledger_row(path.stem, "judging", judge.group(2), "judge", log))
             continue

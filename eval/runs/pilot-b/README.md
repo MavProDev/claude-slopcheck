@@ -20,3 +20,7 @@ plain request and 1.3 times version 1.
 planted, and so fixed, those problems. The judge called all 8 real.
 
 **Hand check, blind this time.** Five labels were written down before the judges ran (`my-labels.json`). All five agree.
+
+**Proof judge.** Added after the review of PR 4. `dev1-proofs.json` and `dev2-proofs.json` hold its answers. It accepted all 20 real
+proofs and rejected the three bad ones slipped in to test it (90 to 92: a source search, a proof of something else, and an edit
+that matched nothing).

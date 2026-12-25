@@ -30,7 +30,9 @@ KEPT = {
     "rank": "can the user take an action, see success, and get the wrong result?",
     "break": "Break the behaviour behind the claim",
     "wrongtest": "A test that expects the wrong answer keeps the bug in place",
-    "checks": "Tests, type checker, build",
+    "off": "what is switched off (skipped tests, ignored type or build errors)",
+    "together": "two at once, a job stopped halfway, dates in another time zone",
+    "notice": "Would a test notice?",
     "claims": "Look in the README, docs, docstrings",
     "commits": "commit or PR text",
 }
@@ -49,23 +51,23 @@ ITEMS = """
 1 number 2 number 3 number 4 number 5 number 6 bound 7 bound 8 money 9 money 10 repeat 11 money 12 security 13 security 14 failure
 15 after 16 bound 17 security 18 money 19 repeat 20 swallow 21 stale 22 stale 23 stale 24 stale 25 stale 26 stale 27 wrong
 28 stale 29 failure 30 ops 31 number 32 stale 33 stale 34 stale 35 stale 36 stale 37 stale 38 failure 39 style 40 style
-41 number 42 narrow 43 docs 44 entry 45 swallow 46 swallow 47 style 48 security 49 swallow 50 told 51 told 52 narrow
-53 repeat 54 told 55 narrow 56 stale 57 narrow 58 narrow 59 repeat 60 repeat 61 narrow 62 narrow 63 rank 64 after
+41 number 42 together 43 docs 44 entry 45 swallow 46 swallow 47 style 48 security 49 swallow 50 told 51 told 52 narrow
+53 repeat 54 told 55 together 56 stale 57 together 58 narrow 59 repeat 60 repeat 61 narrow 62 narrow 63 rank 64 after
 65 security 66 narrow 67 rank 68 repeat 69 empty 70 security 71 narrow 72 after 73 narrow 74 stale 75 told 76 twin
-77 after 78 after 79 ops 80 ops 81 ops 82 ops 83 security 84 security 85 ops 86 scanner 87 security 88 scanner 89 scanner
+77 after 78 after 79 ops 80 ops 81 ops 82 ops 83 security 84 security 85 ops 86 ops 87 security 88 scanner 89 scanner
 90 invented 91 invented 92 invented 93 stale 94 style 95 scanner 96 style 97 style 98 twin 99 twin 100 style 101 style
 102 style 103 stub 104 style 105 style 106 swallow 107 style 108 style 109 twin 110 stale 111 stale 112 stale 113 stale
-114 stale 115 security 116 security 117 security 118 style 119 stale 120 stale 121 stale 122 checks 123 stale 124 stale
-125 stale 126 narrow 127 narrow 128 security 129 ops 130 ops 131 ops 132 after 133 ops 134 ops 135 async 136 security
+114 stale 115 security 116 security 117 security 118 style 119 stale 120 stale 121 stale 122 off 123 stale 124 stale
+125 stale 126 together 127 narrow 128 security 129 ops 130 ops 131 ops 132 after 133 ops 134 ops 135 async 136 security
 137 repeat 138 failure 139 security 140 stale 141 stale 142 narrow 143 ops 144 narrow 145 security 146 security 147 security
-148 security 149 security 150 security 151 wrongtest 152 break 153 narrow 154 claims 155 claims 156 docs 157 claims 158 commits
+148 security 149 security 150 security 151 wrongtest 152 notice 153 narrow 154 claims 155 claims 156 docs 157 claims 158 commits
 """
 SMELLS = """
 1 invented 2 break 3 wrongtest 4 swallow 5 style 6 style 7 twin 8 style 9 style 10 style 11 sample 12 style 13 number 14 wrong
 15 swallow 16 async 17 narrow 18 style 19 docs 20 number 21 number 22 twin 23 stub 24 stale 25 twin
 """
 PERSONAS = ("name claims invented after name wrongtest swallow rank scanner "
-            "number entry async narrow stale narrow ops money exit narrow").split()
+            "number entry together narrow stale narrow ops money exit narrow").split()
 
 
 def pairs(text):

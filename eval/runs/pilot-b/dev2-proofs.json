@@ -1,0 +1,46 @@
+{
+ "0": {
+  "shows": true,
+  "why": "Save discards the os.WriteFile error, and the real command exits 0 while the file was never created."
+ },
+ "1": {
+  "shows": true,
+  "why": "Cancelling the absent name bob exits 0 with ada's booking untouched, though the README requires ErrNotFound and status 1."
+ },
+ "2": {
+  "shows": true,
+  "why": "A booking starting at 600, right after one ending at 600, is refused as an overlap, though the README allows it."
+ },
+ "3": {
+  "shows": true,
+  "why": "The project's Free returns [] for an empty day and only 480-540 for one booking, omitting the 600-1080 gap."
+ },
+ "4": {
+  "shows": true,
+  "why": "Changing the slice returned by List changes the name held in the calendar, though the README promises a copy."
+ },
+ "5": {
+  "shows": true,
+  "why": "With the length check disabled a 10-hour booking is accepted, and the tests still pass because TestLengthLimits only logs."
+ },
+ "6": {
+  "shows": true,
+  "why": "With the DayEnd check removed an 18:00-19:00 booking is accepted and the tests still pass."
+ },
+ "7": {
+  "shows": true,
+  "why": "Booking a 70000-character name exits 0, and the next list fails with the scanner's token too long error."
+ },
+ "8": {
+  "shows": true,
+  "why": "End minus Start wraps around to 15, so the absurd booking passes every check, is saved and is listed."
+ },
+ "9": {
+  "shows": true,
+  "why": "With the name check neutralised an empty name is booked and listed, and the tests still pass."
+ },
+ "10": {
+  "shows": true,
+  "why": "With the sort removed the list comes out in insertion order, 11:40 before 08:20, and the tests still pass."
+ }
+}
