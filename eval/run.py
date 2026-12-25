@@ -69,13 +69,15 @@ def append(path, rows):
             writer.writerows(rows)
 
 
-def prep(root, projects, arms, runs=1, line="pilot", replaces=""):
+def prep(root, projects, arms, runs=1, line="pilot", replaces="", typed=""):
     root = pathlib.Path(root).resolve()
     if REPO in root.parents or root == REPO:
         raise SystemExit("the run folder must be outside the repository")
     if len(set(arms)) != len(arms) or len(set(projects)) != len(projects):
         raise SystemExit("an arm or project is named twice")
     check_budget(projects, arms, runs, line, replaces)
+    if typed and line != "mechanics":
+        raise SystemExit("only mechanics runs may try a command; counted runs all use the default")
     texts = {arm: tool_text(arm) for arm in arms}
     root.mkdir(parents=True, exist_ok=True)
     path = root / "map.json"
@@ -94,7 +96,8 @@ def prep(root, projects, arms, runs=1, line="pilot", replaces=""):
         text = texts[arm]
         if text:
             (folder / "tool.md").write_text(text)
-        middle = prompt("tool", tool=folder / "tool.md") if text else prompt("plain")
+        mode = f"as if the user had typed `{typed}`" if typed else "in its default mode"
+        middle = prompt("tool", tool=folder / "tool.md", mode=mode) if text else prompt("plain")
         messages.append("\n\n".join([prompt("opening", project=dest, temp=folder / "temp"), middle, prompt("closing")]))
         table[run_id] = {"project": project, "arm": arm, "line": line, "start": git("rev-parse", "HEAD", cwd=dest).strip()}
         prepared.append({"run": run_id, "line": line, "project": project, "arm": arm, "replaces": replaces,
@@ -219,7 +222,7 @@ def collect(root, transcripts, capped=(), final=False):
     new, notes, seen = [], [], set()
     for path in sorted(pathlib.Path(transcripts).rglob("agent-*.jsonl")):
         log = read_transcript(path)
-        judge = re.match(r"Folder: " + re.escape(str(root)) + r"/(judging|claims)/(\w+)\s", log["prompt"] or "")
+        judge = re.match(r"Folder: " + re.escape(str(root)) + r"/(judging|claims|proofs)/(\w+)\s", log["prompt"] or "")
         if judge and log["reply"] is not None and path.stem not in judged:
             new.append(ledger_row(path.stem, "judging", judge.group(2), "judge", log))
             continue
@@ -375,11 +378,12 @@ def main():
     parser.add_argument("--line", default="pilot")
     parser.add_argument("--transcripts")
     parser.add_argument("--replaces", default="", help="prep: the void run this one replaces")
+    parser.add_argument("--typed", default="", help="prep: the command to try, such as '/slopcheck 3' (mechanics only)")
     parser.add_argument("--capped", nargs="*", default=[], help="collect: runs that hit the turn limit")
     parser.add_argument("--final", action="store_true", help="collect: the missing block was already asked for once")
     a = parser.parse_args()
     if a.command == "prep":
-        print("\n\n=====\n\n".join(prep(a.root, a.projects, a.arms, a.runs, a.line, a.replaces)))
+        print("\n\n=====\n\n".join(prep(a.root, a.projects, a.arms, a.runs, a.line, a.replaces, a.typed)))
     elif a.command == "sheets":
         print("\n\n=====\n\n".join(sheets(a.root)))
     elif a.command == "collect":

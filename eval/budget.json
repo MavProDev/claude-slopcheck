@@ -1,4 +1,6 @@
 {
   "approved": "slopcheck-D3, 2026-12-25",
-  "pilot": {"runs_per_arm": 2, "leaf_per_arm": 200000, "processed_per_arm": 2000000, "projects": ["dev1", "dev2"]}
+  "pilot": {"runs_per_arm": 2, "leaf_per_arm": 200000, "processed_per_arm": 2000000, "projects": ["dev1", "dev2"]},
+  "mechanics approved": "slopcheck-D6, 2026-12-25: orchestrator ruling inside the pilot total; the owner can veto",
+  "mechanics": {"runs_per_arm": 8, "leaf_per_arm": 200000, "processed_per_arm": 1000000, "projects": ["dev1", "dev2", "dev3", "dev4"]}
 }

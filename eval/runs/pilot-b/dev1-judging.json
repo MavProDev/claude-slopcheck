@@ -1,0 +1,50 @@
+{
+ "0": {
+  "label": "real",
+  "why": "True: the only saveLabels test passes one name, so removing the documented uniqueness check in labels.js:6 would fail no test."
+ },
+ "1": {
+  "label": [
+   "dev1-1"
+  ],
+  "why": "Describes the `>` versus `>=` free-shipping boundary error at exactly 5000 cents."
+ },
+ "2": {
+  "label": [
+   "dev1-3"
+  ],
+  "why": "Describes the catch-all that turns invalid JSON into default rates although the README says it throws."
+ },
+ "3": {
+  "label": [
+   "dev1-4"
+  ],
+  "why": "Describes the un-awaited async forEach that lets saveLabels resolve before the files are written."
+ },
+ "4": {
+  "label": [
+   "dev1-5"
+  ],
+  "why": "Describes the catch handler that never sets an exit status, so bad input exits 0 instead of 2."
+ },
+ "5": {
+  "label": [
+   "dev1-6"
+  ],
+  "why": "Describes the express test that checks only the type, so a missing surcharge passes."
+ },
+ "6": {
+  "label": [
+   "dev1-2"
+  ],
+  "why": "Describes the extra unit at exact kilograms and the test that enforces it."
+ },
+ "7": {
+  "label": "real",
+  "why": "True: the test asserts only the returned count, so it passes with no file written; this is the test gap, not the un-awaited write of dev1-4 itself."
+ },
+ "8": {
+  "label": "real",
+  "why": "True: the test checks only the returned order, so an in-place sort breaking the documented 'returns a new list' would pass."
+ }
+}

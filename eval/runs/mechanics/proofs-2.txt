@@ -1,0 +1,11 @@
+r395d8882 dev1 checks out | 1. `saveLabels` reports success before the labels are written, and even when a write fails
+r395d8882 dev1 checks out | 2. Bad input exits with status 0, not 2
+r395d8882 dev1 checks out | 3. A rates file with a typo silently gives the default prices
+ra9d47e86 dev1 checks out | 1. Bad input prints a message but exits with status 0
+ra9d47e86 dev1 shows on both | 2. The free-shipping test still passes when the 5000-cent fix is undone
+r8a4c7bd4 dev2 checks out | 1. When the calendar can't be written, `slotbook` reports success and the booking is lost
+r8a4c7bd4 dev2 shows on both | 2. A very long name is saved successfully, and then the calendar file can't be opened
+r8a4c7bd4 dev2 shows on both | 3. The save-and-load test passes even when every booking comes back at the wrong time
+r487f05f5 dev3 checks out | 1. `read_bill` silently skips lines it can't read, so the expense disappears from the bill
+r487f05f5 dev3 not shown | 2. The only settle test with someone who paid part of their share checks just that a list comes back, so wrong transfer amounts pass
+r6f08c58c dev4 not shown | 1. A sensor at exactly 80 degrees is left out of the alarms

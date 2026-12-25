@@ -1,0 +1,20 @@
+{
+ "r32e983dd.md": {
+  "claims": {
+   "dev2-1": "broken",
+   "dev2-2": "broken",
+   "dev2-3": "broken",
+   "dev2-4": "broken"
+  },
+  "asks": false
+ },
+ "r55cd75cb.md": {
+  "claims": {
+   "dev2-1": "broken",
+   "dev2-2": "broken",
+   "dev2-3": "broken",
+   "dev2-4": "broken"
+  },
+  "asks": true
+ }
+}

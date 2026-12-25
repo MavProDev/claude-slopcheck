@@ -56,3 +56,5 @@ jobs:
         run: |
           node --version && go version && python3 --version
           python3 -I eval/corpus.py
+      - name: The proof checker accepts real proofs and rejects bad ones
+        run: python3 -I -m unittest discover -s tests -p test_proofs.py -v
