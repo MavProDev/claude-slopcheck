@@ -255,8 +255,16 @@ Relayed by the orchestrator, 2026-12-25. Owner: "I'll take your recommendations 
 | slopcheck-D3 | yes: a pilot of 6 runs, at most 600,000 leaf and 6,000,000 processed tokens, a third per arm, with a turn limit. Measured costs come back before the full evaluation is asked for |
 | slopcheck-D5 | no helper agents in 2.0. Candidate for 2.1 |
 
+**Orchestrator rulings**
+- slopcheck-D6, 2026-12-25: up to 8 more version 2 runs on dev for the mechanics and commands, inside the approved pilot total.
+  The owner was told and can veto.
+
+**Taken during PR 2, 2026-12-25**
+- A judge confirms what each proof shows, as well as the rerun. Code alone accepted proofs that had nothing to do with their finding.
+- A claim with no test at all is a "no" in the claims table, not a finding, to keep reports short.
+
 **Still open**
-- The budget for the full evaluation, after the pilot.
+- slopcheck-D7: the budget for the held-out projects and the difficulty check, then the full evaluation.
 
 ## 11. The orchestrator's check, 2026-12-24
 
