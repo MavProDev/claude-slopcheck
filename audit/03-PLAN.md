@@ -270,6 +270,9 @@ Relayed by the orchestrator, 2026-12-25. Owner: "I'll take your recommendations 
 **Taken during PR 2, 2026-12-25**
 - A judge confirms what each proof shows, as well as the rerun. Code alone accepted proofs that had nothing to do with their finding.
 - A claim with no test at all is a "no" in the claims table, not a finding, to keep reports short.
+- The two evaluation agents live in `eval/agents/`, not `.claude/agents/`, so they don't load for people who open the repository.
+  Branch `bench` keeps the loadable copies. Suggested by the orchestrator.
+- METHOD.md must list as a limit: the private key for the held-out answers exists in one place; if lost, the set is rebuilt.
 
 **Still open**
 - slopcheck-D7: the budget for the held-out projects and the difficulty check, then the full evaluation.
