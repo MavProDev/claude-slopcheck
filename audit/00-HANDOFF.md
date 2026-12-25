@@ -73,7 +73,7 @@ The orchestrator holds the session ids and the event ids of the program prompt; 
 >    out `modernize/slopcheck`, or the newest open PR branch in "Open PRs", and set `git config user.name MavProDev` and the GitHub noreply address.
 > 2. Recover the program prompt with `get_event`, never from memory. Read this file, `03-PLAN.md` sections 6 and 10, and `eval/README.md`.
 > 3. Continue at the first phase in the table that isn't done. After the answer to slopcheck-D7: add its limits to
->    `eval/budget.json`, try version 2's mechanics again on dev, have separate agents write the held-out projects, then run the 8
->    uncounted plain runs. For any run: `run.py prep`, one `slop-leaf` agent per message, `collect`, `sheets`, one `slop-judge` per
+>    `eval/budget.json`, follow "Order of the held-out work" in `03-PLAN.md` section 10 exactly. **Version 2 is frozen before any
+>    held-out project exists.** For any run: `run.py prep`, one `slop-leaf` agent per message, `collect`, `sheets`, one `slop-judge` per
 >    message, `score`; for version 2 also `proofs.py --sheets`, its judge, `proofs.py --count`. Write down hand-check labels
 >    before the judges run. Commit `eval/runs/` on a PR branch after every step.
