@@ -47,10 +47,13 @@ encrypted until it is needed, and decides the release.
 tokens are logged too.
 
 **Where agents start.** An agent knows the folder its session started in. So evaluation sessions start on the `bench` branch,
-which holds only the two agent files, and this repository is cloned somewhere else.
+which holds only the two agent files under `.claude/agents/`, and this repository is cloned somewhere else. The same files are
+kept here in `eval/agents/`, where Claude Code doesn't load them, so people who open this repository don't get them.
 
 ## Known limits
 
+- The held-out answers are encrypted to `heldout.pub`. The private key exists in one place only. If it is lost, the held-out set
+  has to be written again; it is never opened some other way.
 - The judges are the same kind of model as the agents they judge.
 - The scan for forbidden places reads commands and their output afterwards. It is a check, not a lock.
 - Runs are told that nobody can answer, so they show few questions. How often each version really asks is measured apart, by
