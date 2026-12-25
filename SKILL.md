@@ -55,6 +55,7 @@ Write it in this shape. Put the answer first, and keep it short enough to read i
 the command
 ```
 - Shows: `one line of its output, copied exactly, that shows the problem`
+- Should show: what the claim promises instead
 - Fix: the smallest change that would do it
 
 **Not covered:** claims you skipped, parts you didn't open, checks that couldn't run and why.
@@ -79,6 +80,7 @@ the command
 - It leaves the project as it was. If it needs to write or break something, it makes its own `mktemp -d` copy first.
 - The text after `Shows` comes from the project's own behaviour, not from an `echo` that would print either way. It would be
   different if the problem were fixed. Leave out times, temp paths and anything else that varies.
+  The right answer goes under `Should show`, never on the `Shows` line.
 - Run each proof once, exactly as written in the report, before you call the finding `proved`.
 
 ## 1. Collect the claims
