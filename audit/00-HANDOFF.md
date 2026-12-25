@@ -9,7 +9,7 @@ Resumable record. A fresh session starts at "How to resume".
 | 1 Audit | done 2026-12-24 | `audit/01-AUDIT.md` |
 | 2 Research | done 2026-12-24 | `audit/02-RESEARCH.md` |
 | 3 Plan | approved 2026-12-25 (revision 4) | `audit/03-PLAN.md` |
-| 4 Build | PR 1 (#3) merged 2026-12-25; first four pilot runs next, in a session started on `bench` | integration branch `modernize/slopcheck`, release PR #2 |
+| 4 Build | PR 1 (#3) merged 2026-12-25; first four pilot runs done 2026-12-25; PR 2 (new `SKILL.md`) in progress | integration branch `modernize/slopcheck`, release PR #2 |
 | 5 Prove and release | not started | — |
 | 6 ClaudeSuite sync | not started | — |
 | 7 Finish | not started | — |
@@ -21,6 +21,7 @@ Resumable record. A fresh session starts at "How to resume".
 | `modernize/slopcheck-audit` | `modernize/slopcheck` | #1 | none (no CI yet) | three reviews in `audit/reviews/` | merged 2026-12-25 |
 | `modernize/slopcheck` | `master` | #2 | green | full review before release | stays a draft until the release |
 | `modernize/slopcheck-pr1-harness` | `modernize/slopcheck` | #3 | green | `audit/reviews/pr1-harness.md` | merged 2026-12-25 |
+| `modernize/slopcheck-pr2-skill` | `modernize/slopcheck` | see the PR list | see the PR | not started | pilot records are in `eval/runs/`; write `SKILL.md`, then the two version 2 pilot runs |
 
 ## Key facts
 
@@ -36,6 +37,10 @@ Resumable record. A fresh session starts at "How to resume".
 Harness facts (2026-12-24): ordinary subagents start at about 82,500 tokens. A lean custom agent added mid-session
 wasn't found in two tries, although the docs say it loads within seconds. So the pilot needs a session started on the `bench`
 branch. Finished agents hand their report back in a `SubagentHandback` tool call, not as text.
+
+Pilot facts (2026-12-25): lean agents load in a session started on `bench`. A run took 4 or 5 requests, 20,731 to 33,675 leaf and
+59,245 to 108,052 processed tokens. Version 1 and the plain request both found 12 of 12 defects with no false alarms: dev is too easy
+to separate tools, so the held-out projects must be harder. Details: `eval/runs/pilot-a/README.md` on the PR 2 branch.
 
 ## Owner decisions
 
