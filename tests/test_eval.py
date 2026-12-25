@@ -264,6 +264,12 @@ class BudgetTest(RunCase):
             self.assertEqual(run.tool_text("v2"), text)
 
 
+class TypedTest(RunCase):
+    def test_counted_runs_cannot_try_a_command(self):
+        with self.assertRaises(SystemExit):
+            run.prep(self.root, ["dev1"], ["v1"], typed="/slopcheck 3")
+
+
 class CorpusTest(unittest.TestCase):
     def test_validation_can_fail(self):
         key = corpus.load(corpus.ROOT / "dev" / "dev4")

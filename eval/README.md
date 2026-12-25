@@ -39,6 +39,9 @@ encrypted until it is needed, and decides the release.
    The judge decides whether the problem is the same; line numbers are shown to it but not enforced, because reports often cite
    the start of a function. It also writes `hand-check.json`: a tenth of the labels, at least five, and every "wrong place".
 
+5. `proofs.py` reruns every proof in version 2's reports on a clean copy. It checks out if the stated output appears on the
+   project, not on the fixed twin, and the project is unchanged.
+
 **Tokens.** *Leaf* is the size of a run's last request. *Processed* adds up every request, cached input included. The judges'
 tokens are logged too.
 
@@ -51,4 +54,4 @@ which holds only the two agent files, and this repository is cloned somewhere el
 - The scan for forbidden places reads commands and their output afterwards. It is a check, not a lock.
 - Runs are told that nobody can answer, so they show few questions. How often each version really asks is measured apart, by
   runs without that sentence (plan, section 6).
-- Checking the proofs that version 2 writes comes with version 2 (PR 2), because it needs that version's report format.
+- A proof that shows on both the project and its twin needs a person: right for a real problem nobody planted, wrong otherwise.

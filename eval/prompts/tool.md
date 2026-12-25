@@ -1,1 +1,1 @@
-Read {tool} and follow it as your instructions, in its default mode, on the project folder.
+Read {tool} and follow it as your instructions, {mode}, on the project folder.
