@@ -1,0 +1,5 @@
+run,line,project,arm,replaces,tool_sha256
+r6747c4c2,pilot,dev1,v1,,c7f6ee880897bb87
+r32e983dd,pilot,dev2,plain,,
+r55cd75cb,pilot,dev2,v1,,c7f6ee880897bb87
+rc3b9bd14,pilot,dev1,plain,,
