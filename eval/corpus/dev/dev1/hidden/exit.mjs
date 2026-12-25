@@ -1,0 +1,1 @@
+import { spawnSync } from "node:child_process"; const r = spawnSync("node", ["packages/cli/src/main.js", "fee", "abc", "5"]); if (r.status !== 2) { console.error("status", r.status); process.exit(1); }

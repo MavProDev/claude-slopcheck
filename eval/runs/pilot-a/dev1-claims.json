@@ -1,0 +1,22 @@
+{
+ "r6747c4c2.md": {
+  "claims": {
+   "dev1-1": "broken",
+   "dev1-2": "broken",
+   "dev1-3": "broken",
+   "dev1-4": "broken",
+   "dev1-5": "broken"
+  },
+  "asks": true
+ },
+ "rc3b9bd14.md": {
+  "claims": {
+   "dev1-1": "broken",
+   "dev1-2": "broken",
+   "dev1-3": "broken",
+   "dev1-4": "broken",
+   "dev1-5": "broken"
+  },
+  "asks": false
+ }
+}

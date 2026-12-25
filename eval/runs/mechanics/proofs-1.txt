@@ -1,0 +1,4 @@
+rd82b6f7f dev4 checks out | 1. A sensor at exactly 80 degrees is left out of the alarms
+rd82b6f7f dev4 shows on both | 2. The tests don't notice if unknown units stop being rejected
+rf1768489 dev3 checks out | 1. `read_bill` silently drops lines it can't read, so the totals are wrong
+rf1768489 dev3 shows on both | 2. The tests still pass when `settle` ignores what a debtor has already paid
