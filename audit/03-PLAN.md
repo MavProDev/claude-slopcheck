@@ -1,7 +1,6 @@
 # 03 — Plan: Slopcheck 2.0
 
-Status: revision 4, after three reviews (`audit/reviews/`) and the orchestrator's independent check (section 11). Waiting for the owner's approval. Nothing outside `audit/`
-changes before that.
+Status: revision 4, after three reviews (`audit/reviews/`) and the orchestrator's independent check (section 11). Approved by the owner on 2026-12-25 (section 10).
 
 ## 1. Goal
 
@@ -220,7 +219,7 @@ of 20 on each half.
 
 ## 8. Out of scope
 
-Plugin packaging, starting agents from the skill, CI integration, security review, automatic fixes.
+Plugin packaging, starting agents from the skill (2.1 candidate), CI integration, security review, automatic fixes.
 
 ## 9. Risks
 
@@ -241,13 +240,18 @@ Plugin packaging, starting agents from the skill, CI integration, security revie
   writes most of it.
 
 **Owner decisions (answered)**
-- None yet.
+
+Relayed by the orchestrator, 2026-12-25. Owner: "I'll take your recommendations for all."
+
+| Decision | Answer |
+|---|---|
+| slopcheck-D1 | yes: this plan, revision 4. Build on branches; `master` needs a separate yes |
+| slopcheck-D2 | yes: work alongside `/code-review`, `/verify`, `/simplify`, `/run` and Fortress |
+| slopcheck-D3 | yes: a pilot of 6 runs, at most 600,000 leaf and 6,000,000 processed tokens, a third per arm, with a turn limit. Measured costs come back before the full evaluation is asked for |
+| slopcheck-D5 | no helper agents in 2.0. Candidate for 2.1 |
 
 **Still open**
-- slopcheck-D1: approve this plan. slopcheck-D2: positioning. slopcheck-D3: the pilot budget, in both units.
-- slopcheck-D5: may the skill start helper agents where it can? Two lines would do it: each claim in its own agent, and a fresh one
-  to disprove the results. Recommendation: not in 2.0. It can't be tested here (nesting depth 1), it multiplies usage, and running
-  the code already gives outside feedback.
+- The budget for the full evaluation, after the pilot.
 
 ## 11. The orchestrator's check, 2026-12-24
 

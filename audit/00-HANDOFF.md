@@ -8,8 +8,8 @@ Resumable record. A fresh session starts at "How to resume".
 |---|---|---|
 | 1 Audit | done 2026-12-24 | `audit/01-AUDIT.md` |
 | 2 Research | done 2026-12-24 | `audit/02-RESEARCH.md` |
-| 3 Plan | revision 4 after three reviews and the orchestrator's check, 2026-12-24; waiting for the owner's approval | `audit/03-PLAN.md` |
-| 4 Build | not started | — |
+| 3 Plan | approved 2026-12-25 (revision 4) | `audit/03-PLAN.md` |
+| 4 Build | PR 1 in progress, 2026-12-25 | integration branch `modernize/slopcheck` |
 | 5 Prove and release | not started | — |
 | 6 ClaudeSuite sync | not started | — |
 | 7 Finish | not started | — |
@@ -37,7 +37,7 @@ that holds the agent file.
 
 ## Owner decisions
 
-None yet for this tool. Program-wide words that shape it (relayed 2026-12-23): "Do good work and create a solid product
+See `03-PLAN.md` section 10. Program-wide words that shape it (relayed 2026-12-23): "Do good work and create a solid product
 without overengineering." and "they need to be useful, in today and future claudecode."
 
 ## Environment and network
