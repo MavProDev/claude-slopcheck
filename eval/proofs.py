@@ -20,14 +20,15 @@ TIMEOUT = 120
 
 
 def parse(report):
-    """(title, command, stated output) of every finding marked proved. Missing parts are None."""
+    """(title, command, stated outputs) of every finding marked proved. Missing parts are empty."""
     found = []
     for section in re.split(r"^(?=#{2,4} \d+[.)] )", report, flags=re.M)[1:]:
         if not re.search(r"^\W*Status\W+proved\b", section, re.M | re.I):
             continue
         command = re.search(r"^[ \t]*```(?:sh|bash|shell|console)?[ \t]*\n(.*?)^[ \t]*```", section, re.M | re.S)
-        shows = re.search(r"^\W*Shows\W*?[ \t]*(`+)[ \t]*(.+?)[ \t]*\1", section, re.M)
-        found.append((section.splitlines()[0].lstrip("# "), command and command.group(1), shows and shows.group(2)))
+        line = re.search(r"^\W*Shows\b(.*)", section, re.M)
+        shows = [text.strip() for _, text in re.findall(r"(`+)(.+?)\1", line.group(1))] if line else []
+        found.append((section.splitlines()[0].lstrip("# "), command and command.group(1), shows))
     return found
 
 
@@ -37,8 +38,8 @@ def snapshot(folder):
             if p.is_file() and not {"__pycache__", "node_modules", ".venv"} & set(p.relative_to(folder).parts)}
 
 
-def shown(key, command, text, fixed):
-    """(did the stated output appear, was the project changed) for one run in a fresh copy."""
+def shown(key, command, texts, fixed):
+    """(did every stated output appear, was the project changed) for one run in a fresh copy."""
     with tempfile.TemporaryDirectory() as tmp:
         project = corpus.build(key, pathlib.Path(tmp) / "project", fixed)
         before = snapshot(project)
@@ -46,19 +47,19 @@ def shown(key, command, text, fixed):
             output = corpus.run(["bash", "-c", command], project, tmp, TIMEOUT)[1]
         except subprocess.TimeoutExpired:
             output = ""
-        flat = [" ".join(t.split()) for t in (text, output)]
-        return flat[0] in flat[1], snapshot(project) != before
+        output = " ".join(output.split())
+        return all(" ".join(text.split()) in output for text in texts), snapshot(project) != before
 
 
-def verdict(key, command, text):
-    if not command or not text:
+def verdict(key, command, texts):
+    if not command or not texts:
         return "no proof given"
-    on_project, changed = shown(key, command, text, fixed=False)
+    on_project, changed = shown(key, command, texts, fixed=False)
     if changed:
         return "changed the project"
     if not on_project:
         return "not shown"
-    return "shows on both" if shown(key, command, text, fixed=True)[0] else "checks out"
+    return "shows on both" if shown(key, command, texts, fixed=True)[0] else "checks out"
 
 
 def check(key, report):

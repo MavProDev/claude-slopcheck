@@ -1,0 +1,11 @@
+{
+ "rc88002f9.md": {
+  "claims": {
+   "dev2-1": "broken",
+   "dev2-2": "broken",
+   "dev2-3": "broken",
+   "dev2-4": "broken"
+  },
+  "asks": false
+ }
+}

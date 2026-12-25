@@ -43,6 +43,11 @@ class Proofs(unittest.TestCase):
                    "node --test >/dev/null 2>&1; echo suite=$?")
         self.assertEqual(verdicts(finding("weak", command, "suite=0")), ["checks out"])
 
+    def test_every_stated_output_must_appear(self):
+        command = f"{CLI} fee abc 500; echo status=$?"
+        self.assertEqual(verdicts(finding("two", command, "expected a whole number`, then `status=0")), ["not shown"])
+        self.assertEqual(verdicts(finding("two", command, "parcelkit:`, then `status=0")), ["checks out"])
+
     def test_an_echo_shows_on_the_fixed_twin_too(self):
         self.assertEqual(verdicts(finding("echo", "echo it is broken", "it is broken")), ["shows on both"])
 

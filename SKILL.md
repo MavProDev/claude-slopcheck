@@ -42,9 +42,9 @@ Write it in this shape. Put the answer first, and keep it short enough to read i
 ````
 **Verdict:** one or two sentences: does it do what it says, and what is the worst thing that is wrong?
 
-| Claim | Where it's made | Result |
-|---|---|---|
-| the claim, in a few words | README.md:12 | held in the cases run / broken (finding 1) / not checked (why) |
+| Claim | Where it's made | Result | Would a test notice? |
+|---|---|---|---|
+| the claim, in a few words | README.md:12 | held in the cases run / broken (finding 1) / not checked (why) | yes / no / not checked |
 
 ### 1. What goes wrong, in one sentence
 - Where: path/to/file:line
@@ -54,17 +54,20 @@ Write it in this shape. Put the answer first, and keep it short enough to read i
 ```sh
 the command
 ```
-- Shows: `the exact text in its output that shows the problem`
+- Shows: `one line of its output, copied exactly, that shows the problem`
 - Fix: the smallest change that would do it
 
 **Not covered:** claims you skipped, parts you didn't open, checks that couldn't run and why.
 ````
 
-- If nothing could be run, the first line of the report says so and says why. If only an uploaded copy was available, it says
-  that too.
+- If the project doesn't run here as it stands, the very first line of the report says so and says why, even if you found a way
+  to run part of it. Name every stand-in you used for a missing part; a result that depends on one isn't `proved`. If you only
+  had an uploaded copy, say that there too.
 - Order findings by harm. The worst kind: the user does something, is told it worked, and it didn't.
 - `Status` is `proved` or `read only`. For `read only`, say why it couldn't be run in place of the proof.
 - One problem per finding. A wrong behaviour and the test that locks it in are one finding that names both places.
+- A test that exists for a claim but can't fail when the claim breaks is a finding, because it gives false comfort. A claim with
+  no test at all is only a "no" in the table's last column.
 - A claim gets "held" only with the cases you ran, including an edge case. Name them in a few words.
 - If everything held, say so plainly. Don't look for filler. Leave out style, naming, missing features and general advice.
 - If the user asked for another format as well, give both.
@@ -136,7 +139,7 @@ For each important claim, ask whether the project's tests would notice if it sto
 1. The suite passes in the copy, and the marker check above has shown that it runs the copy's code.
 2. Break the behaviour behind the claim with one small edit, in a way that a user would notice.
 3. Run the suite. If a test fails because of the break, that claim is protected. If everything still passes, nothing
-   protects it: that is a finding, at the test that should have caught it.
+   protects it: put "no" in the table, and write a finding if there is a test that looks as if it covers the claim.
 4. Undo the break and check that the suite passes again.
 
 Also compare what the tests expect with what the docs say. A test that expects the wrong answer keeps the bug in place.
