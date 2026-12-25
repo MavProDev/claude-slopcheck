@@ -258,6 +258,14 @@ Relayed by the orchestrator, 2026-12-25. Owner: "I'll take your recommendations 
 **Orchestrator rulings**
 - slopcheck-D6, 2026-12-25: up to 8 more version 2 runs on dev for the mechanics and commands, inside the approved pilot total.
   The owner was told and can veto.
+- Order of the held-out work, 2026-12-25:
+  1. Try the mechanics again on dev (3 runs) and make any last change to `SKILL.md`.
+  2. Freeze: commit the release-candidate `SKILL.md`, the ZIP, the version number and the sha256 of each installed file.
+  3. Only then may a held-out project or answer exist. From here on no installed file changes. If one has to, stop and tell the
+     orchestrator: that set can no longer be counted.
+  4. Grade the uncounted plain runs, then encrypt the answers to `eval/heldout.pub`, delete the readable copies, and commit the
+     encrypted file with its hash.
+  5. Counted runs. The orchestrator decrypts the answers when they are finished.
 
 **Taken during PR 2, 2026-12-25**
 - A judge confirms what each proof shows, as well as the rerun. Code alone accepted proofs that had nothing to do with their finding.
