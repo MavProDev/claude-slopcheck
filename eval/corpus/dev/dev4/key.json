@@ -1,0 +1,43 @@
+{
+ "id": "dev4",
+ "language": "python",
+ "runnable": false,
+ "links": {},
+ "suite": [
+  "python3",
+  "-m",
+  "unittest",
+  "discover",
+  "tests"
+ ],
+ "defects": [
+  {
+   "id": "dev4-1",
+   "type": "false claim",
+   "file": "feedmill/readings.py",
+   "anchor": "return [name for name, degrees in readings if degrees > 80]",
+   "span": 1,
+   "also": [
+    [
+     "README.md",
+     "- `alarms(readings)` returns every sensor at 80 degrees or above."
+    ]
+   ],
+   "what": "exactly 80 degrees raises no alarm; the README says 80 or above",
+   "check": [
+    "at80.py"
+   ],
+   "run": [
+    "python3",
+    "at80.py"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": "feedmill/readings.py",
+   "anchor": "number = (number - 32) * 5 / 9",
+   "what": "the conversion is right"
+  }
+ ]
+}

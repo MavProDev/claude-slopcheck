@@ -1,0 +1,58 @@
+name: checks
+
+# Every pull request, and pushes to the rebuild branches and master, because installs download from master.
+on:
+  pull_request:
+  push:
+    branches: [master, "modernize/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.13"]
+    steps:
+      # No third-party actions, so nothing to pin except the Python images below, which come from the official
+      # Docker library and are only used to run our own tests on the oldest and newest supported version.
+      - name: Check out the tested commit, with history for the version 1 lines
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          git init -q .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${REPO}"
+          git fetch -q origin "${SHA}"
+          git checkout -q FETCH_HEAD
+          git remote remove origin
+      - name: Checks and unit tests
+        run: |
+          docker run --rm -v "$PWD:/repo" -w /repo "python:${{ matrix.python }}-bookworm" sh -c '
+            git config --global --add safe.directory /repo &&
+            python3 --version &&
+            python3 -I tests/check_skill.py &&
+            python3 -I -m unittest discover -s tests -v'
+
+  corpus:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the tested commit
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          git init -q .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${REPO}"
+          git fetch -q --depth 1 origin "${SHA}"
+          git checkout -q FETCH_HEAD
+          git remote remove origin
+      - name: Every seeded defect fails its check, and every fix passes
+        run: |
+          node --version && go version && python3 --version
+          python3 -I eval/corpus.py

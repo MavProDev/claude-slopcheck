@@ -1,0 +1,7 @@
+{
+  "name": "@parcelkit/cli",
+  "version": "1.2.0",
+  "type": "module",
+  "bin": { "parcelkit": "./src/main.js" },
+  "dependencies": { "@parcelkit/core": "1.2.0" }
+}
