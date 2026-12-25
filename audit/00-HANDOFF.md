@@ -9,7 +9,7 @@ Resumable record. A fresh session starts at "How to resume".
 | 1 Audit | done 2026-12-24 | `audit/01-AUDIT.md` |
 | 2 Research | done 2026-12-24 | `audit/02-RESEARCH.md` |
 | 3 Plan | approved 2026-12-25 (revision 4) | `audit/03-PLAN.md` |
-| 4 Build | PR 1 (#3) built and reviewed, 2026-12-25; pilot next | integration branch `modernize/slopcheck`, release PR #2 |
+| 4 Build | PR 1 (#3) merged 2026-12-25; first four pilot runs next, in a session started on `bench` | integration branch `modernize/slopcheck`, release PR #2 |
 | 5 Prove and release | not started | — |
 | 6 ClaudeSuite sync | not started | — |
 | 7 Finish | not started | — |
@@ -20,7 +20,7 @@ Resumable record. A fresh session starts at "How to resume".
 |---|---|---|---|---|---|
 | `modernize/slopcheck-audit` | `modernize/slopcheck` | #1 | none (no CI yet) | three reviews in `audit/reviews/` | merged 2026-12-25 |
 | `modernize/slopcheck` | `master` | #2 | green | full review before release | stays a draft until the release |
-| `modernize/slopcheck-pr1-harness` | `modernize/slopcheck` | #3 | green | `audit/reviews/pr1-harness.md` | merge, then the pilot |
+| `modernize/slopcheck-pr1-harness` | `modernize/slopcheck` | #3 | green | `audit/reviews/pr1-harness.md` | merged 2026-12-25 |
 
 ## Key facts
 
@@ -61,8 +61,9 @@ The orchestrator holds the session ids and the event ids of the program prompt; 
 
 > Resume the Slopcheck modernization (tool 2 of 7).
 > 1. The session starts on branch `bench`, which holds only the agent files. Clone the repository into `/home/user/work/harness`, check
->    out the branch named in "Open PRs", and set `git config user.name MavProDev` and the GitHub noreply address.
+>    out `modernize/slopcheck`, or the newest open PR branch in "Open PRs", and set `git config user.name MavProDev` and the GitHub noreply address.
 > 2. Recover the program prompt with `get_event`, never from memory. Read this file, `03-PLAN.md` sections 6 and 10, and `eval/README.md`.
 > 3. Continue at the first phase in the table that isn't done. For the pilot: `run.py prep --root <scratch>/a --projects dev1 dev2
->    --arms v1 plain`, one `slop-leaf` agent per message, then `collect`, `sheets`, one `slop-judge` per message, `score`.
+>    --arms v1 plain`, one `slop-leaf` agent per message. Start with a single run and `collect` it before the other three, to
+>    see that real lean-agent logs are read correctly. Then `collect`, `sheets`, one `slop-judge` per message, `score`.
 >    Commit `eval/runs/` after every step.
