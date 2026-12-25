@@ -10,7 +10,8 @@ Books meeting rooms. Times are minutes after midnight, so 9:30 is 570.
 
 ## Package slots
 
-- `Book` returns `ErrOverlap`, `ErrLength` or `ErrDay` when a rule is broken.
+- `Book` returns `ErrOverlap`, `ErrLength` or `ErrDay` when a rule is broken, and `ErrName` for an empty name or one with
+  a line break.
 - `Cancel` returns `ErrNotFound` if there is no booking with that name.
 - `List` returns a copy in order of start time. Changing it doesn't change the calendar.
 - `Free` returns every gap in the day, including the one after the last booking.
@@ -26,4 +27,4 @@ Exits with status 1 if something was refused.
 
 ## Tests
 
-`go test ./...` covers every rule above.
+Run `go test ./...`.

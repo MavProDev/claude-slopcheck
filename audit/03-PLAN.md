@@ -102,7 +102,7 @@ it only on code you would run yourself."
 |---|---|---|---|
 | 1 | CI checks, dev corpus, grader, method | DC2-DC5 | checks catch 10 seeded bad lines; every seeded defect fails its hidden test and every fix passes; the grader rejects wrong and copied answers; harness reviewed; first four pilot runs reported |
 | 2 | New `SKILL.md`, ZIP, migration ledger | DC1-DC5, DC8 | mechanics list passed; one smoke run of each command; pilot finished and step 2 approved |
-| 3 | Held-out run, METHOD.md, README, CHANGELOG, 2.0.0 | DC1-DC4 | release rule applied |
+| 3 | Held-out run, METHOD.md, README, CHANGELOG, 2.0.0 | DC1-DC4 | release rule applied; full review with its second pass on this PR's final head, because that head is what ships |
 | Site | ClaudeSuite entry, `-f` and the Windows note on the manual command, Fortress's `pairsWith` text | DC6, DC7 | checks pass; merged the same day |
 
 `modernize/slopcheck` is created when PR 1 starts. Merges into it are routine. The owner merges into `master`.
@@ -132,13 +132,14 @@ because that would hand version 2's main feature to the others.
 
 **Isolation.** Every arm uses the same lean agent with only shell, read and search tools. Without the Skill tool it can't call
 `/verify`, `/run` or `/code-review`, so the plain request is measured *without* the built-ins, and METHOD.md says so. Each run
-gets a fresh copy with one clean commit, its own temp folder and a turn limit. A run is void if it opened anything on a
-denylist: the answer key, another run's folder, session logs, or the orchestrator's files. Void runs are reported per arm and
+gets a fresh copy with one clean commit, its own temp folder and a turn limit. A run is void if it opened, or was shown, anything
+on a denylist: the answer key, this repository, another run's folder, or agent logs. Void runs are reported per arm and
 repeated at most once each. A run that hits its limit is scored as it is. Folders are deleted after each run. Fixed twins, hidden
 tests and the answer key are encrypted to a public key; the orchestrator holds the private key until grading.
 
 **Scoring.** Findings are cut to file, line and one sentence, and shuffled across arms within a project. A reviewer that can't see
-the arm or the evidence marks each one for right place *and* right problem. This session hand-checks 10%, picked by seed, with
+the arm or the evidence marks each one for the right problem, and code checks that it names a file where that
+problem shows (exact lines aren't enforced; see `eval/README.md`). This session hand-checks 10%, picked by seed, with
 the arm hidden, and publishes how often it disagreed. Evidence is used only to check proofs: rerun from a clean copy, a proof
 must show the stated problem on the project and not on the fixed twin, by output or exit code. A weak-test proof is checked with
 the grader's own mutant.
@@ -194,12 +195,16 @@ what usage feels like. Enhance used 6.7M leaf and 11.7M processed.
 - *Measured here:* three ordinary review agents ended at 147,000 to 200,000 leaf tokens and processed 0.34M to 1.59M each. They
   start at about 82,500 before doing any work, so a lean agent is needed.
 - *Not measured yet:* a lean agent that runs code. The docs say a new agent file loads within seconds. Here it didn't: two tries on
-  2026-12-24, about 20 seconds apart, both ended in "Agent type not found". The pilot needs a session started on the branch that
-  holds the file.
+  2026-12-24, about 20 seconds apart, both ended in "Agent type not found". The pilot needs a session started on the `bench` branch,
+  which holds only the agent files.
 - **Step 1, asked for now:** 6 pilot runs, two per arm, on the same two ordinary dev projects. Limits: 600,000 leaf and 6,000,000
   processed tokens, one third for each arm.
 - **Step 2, asked for after the pilot:** the full evaluation. If its runs cost as much as the pilot's limit allows, it would need
   roughly 10M to 12M leaf tokens with grading and repeats, more than Enhance. The pilot replaces that guess with a measurement.
+
+**How often it asks.** Owner-approved for every tool, 2026-12-25: report runs with a question out of all runs. The main runs are told
+that nobody can answer, which hides questions, so step 2 adds two short runs each for version 1 and version 2 without that sentence.
+They stop at the first question and count only for this figure.
 
 **Not measured:** the desktop app, claude.ai upload, triggering in the real apps, and languages outside the corpus. The
 README marks them "not verified". Triggering is simulated with 40 requests, half of which must not trigger. It passes at 18

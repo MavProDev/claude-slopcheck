@@ -108,7 +108,8 @@ def check_defect(key, defect, work):
 
 
 def validate(key):
-    problems = []
+    problems = [f"{d['id']}: a false claim needs its claim text" for d in key["defects"]
+                if (d["type"] == "false claim") != bool(d.get("claim"))]
     for item in key["defects"] + key["decoys"]:
         try:
             places(key, item)
@@ -127,7 +128,10 @@ def validate(key):
 
 
 if __name__ == "__main__":
-    bad = []
+    folders = sorted(p.parent for p in ROOT.glob("*/*/project"))
+    bad = [f"{f.name}: no key.json" for f in folders if not (f / "key.json").exists()]
+    if not folders:
+        bad = [f"no projects under {ROOT}"]
     for path in sorted(ROOT.glob("*/*/key.json")):
         key = load(path.parent)
         found = validate(key)

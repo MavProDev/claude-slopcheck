@@ -31,7 +31,8 @@
    "run": [
     ".venv/bin/python",
     "bad_line.py"
-   ]
+   ],
+   "claim": "read_bill raises ValueError, with the line number, for a line it cannot read."
   }
  ],
  "decoys": [

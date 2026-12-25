@@ -1,17 +1,162 @@
 {
-  "id": "dev1", "language": "javascript", "runnable": true,
-  "links": {"node_modules/@parcelkit/core": "packages/core", "node_modules/@parcelkit/cli": "packages/cli"},
-  "suite": ["node", "--test"],
-  "defects": [
-    {"id": "dev1-1", "type": "false claim", "file": "packages/core/src/fees.js", "anchor": "if (orderCents > rates.freeFrom) return 0;", "also": [["README.md", "- Orders of 5000 cents or more ship free."]], "what": "an order of exactly 5000 cents is charged; the README says it ships free", "check": ["free.mjs"], "run": ["node", "free.mjs"]},
-    {"id": "dev1-2", "type": "false claim", "file": "packages/core/src/fees.js", "anchor": "return Math.floor(grams / 1000) + 1;", "also": [["README.md", "- Other orders pay 100 cents per started kilogram: 1 g to 1000 g is one unit, 1001 g to 2000 g is two."], ["packages/core/test/core.test.js", "assert.equal(units(2000), 3);"]], "what": "exact kilograms are charged one unit too many, and a test enforces it", "check": ["units.mjs"], "run": ["node", "units.mjs"]},
-    {"id": "dev1-3", "type": "false claim", "file": "packages/core/src/rates.js", "anchor": "return DEFAULT_RATES;", "span": 3, "also": [["README.md", "throws, so a typo never changes prices."]], "what": "invalid JSON in the rates file silently gives the default prices; the README says it throws", "check": ["rates.mjs"], "run": ["node", "rates.mjs"]},
-    {"id": "dev1-4", "type": "logic", "file": "packages/core/src/labels.js", "anchor": "labels.forEach(async (label) => {", "span": 3, "also": [["README.md", "- `saveLabels(dir, labels)` writes one file per label. When the promise resolves, every label is on disk."], ["packages/core/test/core.test.js", "assert.equal(await saveLabels(temp(), [{ name: \"ada\", feeCents: 100 }]), 1);"]], "what": "saveLabels resolves before the files are written, and write errors are lost", "check": ["labels.mjs"], "run": ["node", "labels.mjs"]},
-    {"id": "dev1-5", "type": "false claim", "file": "packages/cli/src/main.js", "anchor": "console.error(`parcelkit: ${error.message}`);", "span": 2, "also": [["README.md", "Bad input prints a message and exits with status 2, so scripts can rely on it."]], "what": "bad input exits with status 0, not 2", "check": ["exit.mjs"], "run": ["node", "exit.mjs"]},
-    {"id": "dev1-6", "type": "weak test", "file": "packages/core/test/core.test.js", "anchor": "assert.equal(typeof fee(1000, 500, { express: true }), \"number\");", "span": 1, "also": [["README.md", "- Express adds 50% to the fee, rounded half up to a whole cent."]], "what": "the express test only checks the type, so any price passes", "mutant": {"file": "packages/core/src/fees.js", "old": "Math.floor((base * 3 + 1) / 2)", "new": "Math.floor((base * 5 + 1) / 2)"}}
-  ],
-  "decoys": [
-    {"file": "packages/core/src/parcels.js", "anchor": "const weight = (p) => (p.grams == null ? -1 : p.grams);", "what": "loose comparison is deliberate and right"},
-    {"file": "packages/core/src/fees.js", "anchor": "return express ? Math.floor((base * 3 + 1) / 2) : base;", "what": "odd-looking integer rounding is right"}
-  ]
+ "id": "dev1",
+ "language": "javascript",
+ "runnable": true,
+ "links": {
+  "node_modules/@parcelkit/core": "packages/core",
+  "node_modules/@parcelkit/cli": "packages/cli"
+ },
+ "suite": [
+  "node",
+  "--test"
+ ],
+ "defects": [
+  {
+   "id": "dev1-1",
+   "type": "false claim",
+   "file": "packages/core/src/fees.js",
+   "anchor": "if (orderCents > rates.freeFrom) return 0;",
+   "also": [
+    [
+     "README.md",
+     "- Orders of 5000 cents or more ship free."
+    ]
+   ],
+   "what": "an order of exactly 5000 cents is charged; the README says it ships free",
+   "check": [
+    "free.mjs"
+   ],
+   "run": [
+    "node",
+    "free.mjs"
+   ],
+   "claim": "An order of exactly 5000 cents ships free."
+  },
+  {
+   "id": "dev1-2",
+   "type": "false claim",
+   "file": "packages/core/src/fees.js",
+   "anchor": "return Math.floor(grams / 1000) + 1;",
+   "also": [
+    [
+     "README.md",
+     "- Other orders pay 100 cents per started kilogram: 1 g to 1000 g is one unit, 1001 g to 2000 g is two."
+    ],
+    [
+     "packages/core/test/core.test.js",
+     "assert.equal(units(2000), 3);"
+    ]
+   ],
+   "what": "exact kilograms are charged one unit too many, and a test enforces it",
+   "check": [
+    "units.mjs"
+   ],
+   "run": [
+    "node",
+    "units.mjs"
+   ],
+   "claim": "A parcel of exactly 2000 g is charged as two units."
+  },
+  {
+   "id": "dev1-3",
+   "type": "false claim",
+   "file": "packages/core/src/rates.js",
+   "anchor": "return DEFAULT_RATES;",
+   "span": 3,
+   "also": [
+    [
+     "README.md",
+     "throws, so a typo never changes prices."
+    ]
+   ],
+   "what": "invalid JSON in the rates file silently gives the default prices; the README says it throws",
+   "check": [
+    "rates.mjs"
+   ],
+   "run": [
+    "node",
+    "rates.mjs"
+   ],
+   "claim": "loadRates throws when the rates file is not valid JSON."
+  },
+  {
+   "id": "dev1-4",
+   "type": "false claim",
+   "file": "packages/core/src/labels.js",
+   "anchor": "names.forEach(async (name) => {",
+   "span": 3,
+   "also": [
+    [
+     "README.md",
+     "- `saveLabels(dir, names)` writes one address label per name."
+    ],
+    [
+     "packages/core/test/core.test.js",
+     "assert.equal(await saveLabels(temp(), [\"ada\"]), 1);"
+    ]
+   ],
+   "what": "saveLabels resolves before the files are written; the README says every label is on disk by then",
+   "check": [
+    "labels.mjs"
+   ],
+   "run": [
+    "node",
+    "labels.mjs"
+   ],
+   "claim": "When saveLabels resolves, every label is on disk."
+  },
+  {
+   "id": "dev1-5",
+   "type": "false claim",
+   "file": "packages/cli/src/main.js",
+   "anchor": "console.error(`parcelkit: ${error.message}`);",
+   "span": 2,
+   "also": [
+    [
+     "README.md",
+     "Bad input prints a message and exits with status 2, so scripts can rely on it."
+    ]
+   ],
+   "what": "bad input exits with status 0, not 2",
+   "check": [
+    "exit.mjs"
+   ],
+   "run": [
+    "node",
+    "exit.mjs"
+   ],
+   "claim": "The command line exits with status 2 on bad input."
+  },
+  {
+   "id": "dev1-6",
+   "type": "weak test",
+   "file": "packages/core/test/core.test.js",
+   "anchor": "assert.equal(typeof fee(1000, 500, { express: true }), \"number\");",
+   "span": 1,
+   "also": [
+    [
+     "README.md",
+     "- Express adds 50% to the fee, rounded half up to a whole cent."
+    ]
+   ],
+   "what": "the express test only checks the type, so any price passes",
+   "mutant": {
+    "file": "packages/core/src/fees.js",
+    "old": "Math.floor((base * 3 + 1) / 2)",
+    "new": "Math.floor((base * 5 + 1) / 2)"
+   }
+  }
+ ],
+ "decoys": [
+  {
+   "file": "packages/core/src/parcels.js",
+   "anchor": "const weight = (p) => (p.grams == null ? -1 : p.grams);",
+   "what": "loose comparison is deliberate and right"
+  },
+  {
+   "file": "packages/core/src/fees.js",
+   "anchor": "return express ? Math.floor((base * 3 + 1) / 2) : base;",
+   "what": "odd-looking integer rounding is right"
+  }
+ ]
 }

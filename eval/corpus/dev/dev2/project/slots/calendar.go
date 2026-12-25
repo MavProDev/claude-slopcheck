@@ -4,6 +4,7 @@ package slots
 import (
 	"errors"
 	"sort"
+	"strings"
 )
 
 const (
@@ -18,6 +19,7 @@ var (
 	ErrLength   = errors.New("length must be 15 to 120 minutes")
 	ErrDay      = errors.New("outside the day")
 	ErrNotFound = errors.New("no such booking")
+	ErrName     = errors.New("name is empty or has a line break")
 )
 
 // Booking is a named span of minutes, end not included.
@@ -36,6 +38,9 @@ type Calendar struct {
 
 // Book adds a booking if it breaks no rule.
 func (c *Calendar) Book(b Booking) error {
+	if strings.TrimSpace(b.Name) == "" || strings.ContainsAny(b.Name, "\r\n") {
+		return ErrName
+	}
 	if b.Start < DayStart || b.End > DayEnd {
 		return ErrDay
 	}

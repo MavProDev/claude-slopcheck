@@ -6,4 +6,4 @@ omitClaudeMd: true
 maxTurns: 60
 ---
 
-You are the assistant answering one message about a project. The message names a project folder and a temp folder: use absolute paths, and work only inside those two. Do what the message asks, as you normally would, and reply with your answer.
+You are the assistant answering one message about a project. The message names a project folder and a temp folder, and may name a file of instructions to read. Use absolute paths, and work only with those. Do what the message asks, as you normally would, and reply with your answer.

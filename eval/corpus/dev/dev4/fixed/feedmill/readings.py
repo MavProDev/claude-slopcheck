@@ -4,6 +4,8 @@ def parse(line):
     number, unit = float(value[:-1]), value[-1]
     if unit == "F":
         number = (number - 32) * 5 / 9
+    elif unit != "C":
+        raise ValueError(f"unknown unit in {line!r}")
     return name, number
 
 

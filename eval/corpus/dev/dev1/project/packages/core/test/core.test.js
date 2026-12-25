@@ -36,7 +36,7 @@ test("a missing rates file means the defaults", () => {
 });
 
 test("labels are saved", async () => {
-  assert.equal(await saveLabels(temp(), [{ name: "ada", feeCents: 100 }]), 1);
+  assert.equal(await saveLabels(temp(), ["ada"]), 1);
 });
 
 test("heaviest first, unknown weights last", () => {

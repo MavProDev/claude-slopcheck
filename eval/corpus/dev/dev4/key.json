@@ -30,7 +30,8 @@
    "run": [
     "python3",
     "at80.py"
-   ]
+   ],
+   "claim": "A sensor at exactly 80 degrees raises an alarm."
   }
  ],
  "decoys": [

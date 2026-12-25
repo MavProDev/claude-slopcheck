@@ -26,19 +26,29 @@ encrypted until it is needed, and decides the release.
 
 1. `run.py prep` copies a project under a random name, commits it once, and prints the message for a fresh `slop-leaf` agent.
    That agent has a shell, read and search tools, 60 turns, and no skills. The three arms get the same opening and closing.
-2. `run.py collect` reads the agent's log: findings, tokens, files changed, and whether it opened anything it must not. Such a
-   run is void.
-3. `run.py sheets` shuffles the findings of all arms. A `slop-judge` agent sees file, line and problem, but not the arm or the
-   evidence. A second one reads the full reports and says which false claims each calls true. Reports can give their arm away by
-   their style, so that second verdict isn't fully blind.
-4. `run.py score` counts a hit when the judge names the defect and the code confirms the place, within 3 lines.
+   Every prepared run counts against the approved budget, and `runs/prepared.csv` records the exact tool text it got.
+2. `run.py collect` reads the logs of finished agents: findings, tokens, changed files, and rule breaks.
+   - An agent that finished without a readable list is asked for it once, with `prompts/again.md`. After that it is scored as
+     it is and marked "no block".
+   - A run that hit the turn limit is scored as it is and marked "capped".
+   - A run that failed, or that opened or was shown something it must not see, is void. It can be replaced once.
+3. `run.py sheets` makes two separate folders per project. The findings judge sees file, line and problem for all arms, shuffled.
+   The claims judge reads the full reports and says which false claims each calls true, and whether the report asks its reader
+   something. Reports can give their arm away by their style, so that second verdict isn't fully blind.
+4. `run.py score` counts a hit when the judge names the defect and the code confirms the finding names a file where it shows.
+   The judge decides whether the problem is the same; line numbers are shown to it but not enforced, because reports often cite
+   the start of a function. It also writes `hand-check.json`: a tenth of the labels, at least five, and every "wrong place".
 
-**Tokens.** *Leaf* is the size of a run's last request. *Processed* adds up every request, cached input included.
+**Tokens.** *Leaf* is the size of a run's last request. *Processed* adds up every request, cached input included. The judges'
+tokens are logged too.
+
+**Where agents start.** An agent knows the folder its session started in. So evaluation sessions start on the `bench` branch,
+which holds only the two agent files, and this repository is cloned somewhere else.
 
 ## Known limits
 
-- The judges are the same kind of model as the agents they judge. A tenth of the labels is checked by hand.
-- The scan for forbidden places reads commands, not results. It is a check afterwards, not a lock.
-- An agent starts in this repository's folder, not in its project. The message gives absolute paths, and a command that
-  names the repository voids the run, but a bare `ls` would not be noticed.
+- The judges are the same kind of model as the agents they judge.
+- The scan for forbidden places reads commands and their output afterwards. It is a check, not a lock.
+- Runs are told that nobody can answer, so they show few questions. How often each version really asks is measured apart, by
+  runs without that sentence (plan, section 6).
 - Checking the proofs that version 2 writes comes with version 2 (PR 2), because it needs that version's report format.

@@ -31,7 +31,8 @@
     "-run",
     "TestHidden",
     "./slots"
-   ]
+   ],
+   "claim": "A booking may start in the minute another one ends."
   },
   {
    "id": "dev2-2",
@@ -55,7 +56,8 @@
     "-run",
     "TestHidden",
     "./slots"
-   ]
+   ],
+   "claim": "Cancel returns ErrNotFound for a name that has no booking."
   },
   {
    "id": "dev2-3",
@@ -79,7 +81,8 @@
     "-run",
     "TestHidden",
     "./slots"
-   ]
+   ],
+   "claim": "Changing the list that List returns does not change the calendar."
   },
   {
    "id": "dev2-4",
@@ -103,7 +106,8 @@
     "-run",
     "TestHidden",
     "./slots"
-   ]
+   ],
+   "claim": "Free includes the gap after the last booking."
   },
   {
    "id": "dev2-5",
