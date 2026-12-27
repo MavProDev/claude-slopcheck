@@ -288,6 +288,14 @@ class TypedTest(RunCase):
             run.prep(self.root, ["dev1"], ["v1"], typed="/slopcheck 3")
 
 
+class QuestionRunTest(RunCase):
+    def test_nothing_in_the_message_stops_a_question(self):
+        message = run.prep(self.root, ["dev1"], ["v2"], line="questions")[0]
+        for hint in ("Nobody can answer", "approved", "safe to run", "json"):
+            self.assertNotIn(hint, message)
+        self.assertIn("there is no network", message)
+
+
 class CorpusTest(unittest.TestCase):
     def test_validation_can_fail(self):
         key = corpus.load(corpus.ROOT / "dev" / "dev4")

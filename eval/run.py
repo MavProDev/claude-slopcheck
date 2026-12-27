@@ -98,7 +98,10 @@ def prep(root, projects, arms, runs=1, line="pilot", replaces="", typed=""):
             (folder / "tool.md").write_text(text)
         mode = f"as if the user had typed `{typed}`" if typed else "in its default mode"
         middle = prompt("tool", tool=folder / "tool.md", mode=mode) if text else prompt("plain")
-        messages.append("\n\n".join([prompt("opening", project=dest, temp=folder / "temp"), middle, prompt("closing")]))
+        # Question runs aren't told that nobody can answer, and aren't asked for findings: both would hide a question.
+        asking = line == "questions"
+        opening = prompt("opening-questions" if asking else "opening", project=dest, temp=folder / "temp")
+        messages.append("\n\n".join([opening, middle] + ([] if asking else [prompt("closing")])))
         table[run_id] = {"project": project, "arm": arm, "line": line, "start": git("rev-parse", "HEAD", cwd=dest).strip()}
         prepared.append({"run": run_id, "line": line, "project": project, "arm": arm, "replaces": replaces,
                          "tool_sha256": hashlib.sha256((text or "").encode()).hexdigest()[:16] if text else ""})
