@@ -284,6 +284,10 @@ In the one that holds, it is also better on more projects than it is worse. And 
 logic defects (27 chances: at most 2 fewer), or raise over 11 more false alarms. Proofs don't count here, because the plain request
 isn't asked for them. This only decides whether version 1 runs. A public "better than" needs the stricter rule in section 6.
 
+*To be tightened before any counted run.* The orchestrator asked how often an equal version 2 would pass by luck. With guessed
+rates, `audit/design/gate.py` says about 24%, which is too often, because there are three ways to win. Margins of 8, 5 and 8 bring
+it to about 10%. The final margins are picked with the real rates of the uncounted plain runs, for at most 10%.
+
 **Taken during PR 2, 2026-12-25**
 - A judge confirms what each proof shows, as well as the rerun. Code alone accepted proofs that had nothing to do with their finding.
 - A claim with no test at all is a "no" in the claims table, not a finding, to keep reports short.
