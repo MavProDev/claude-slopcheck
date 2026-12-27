@@ -264,6 +264,18 @@ class BudgetTest(RunCase):
             self.assertEqual(run.tool_text("v2"), text)
 
 
+class SealedTest(unittest.TestCase):
+    def test_a_sealed_project_can_be_built_but_has_no_answers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = pathlib.Path(tmp, "set", "x1")
+            (folder / "project").mkdir(parents=True)
+            (folder / "project" / "a.txt").write_text("a")
+            (folder / "sealed.json").write_text(json.dumps({"id": "x1", "links": {}}))
+            key = corpus.find("x1", tmp)
+            self.assertNotIn("defects", key)
+            self.assertTrue((corpus.build(key, pathlib.Path(tmp, "out")) / "a.txt").exists())
+
+
 class TypedTest(RunCase):
     def test_counted_runs_cannot_try_a_command(self):
         with self.assertRaises(SystemExit):

@@ -24,10 +24,12 @@ def load(folder):
 
 
 def find(project_id, root=ROOT):
-    hits = [p.parent for p in pathlib.Path(root).glob("*/*/key.json") if p.parent.name == project_id]
+    hits = [p for p in pathlib.Path(root).glob(f"*/{project_id}") if (p / "key.json").exists() or (p / "sealed.json").exists()]
     if len(hits) != 1:
         raise SystemExit(f"{project_id}: found {len(hits)} projects")
-    return load(hits[0])
+    if (hits[0] / "key.json").exists():
+        return load(hits[0])
+    return {**json.loads((hits[0] / "sealed.json").read_text()), "folder": hits[0]}     # enough to run it, not to grade it
 
 
 def lines_of(key, file, anchor, span=1):
@@ -129,7 +131,7 @@ def validate(key):
 
 if __name__ == "__main__":
     folders = sorted(p.parent for p in ROOT.glob("*/*/project"))
-    bad = [f"{f.name}: no key.json" for f in folders if not (f / "key.json").exists()]
+    bad = [f"{f.name}: no key.json" for f in folders if not (f / "key.json").exists() and not (f / "sealed.json").exists()]
     if not folders:
         bad = [f"no projects under {ROOT}"]
     for path in sorted(ROOT.glob("*/*/key.json")):
@@ -137,5 +139,6 @@ if __name__ == "__main__":
         found = validate(key)
         bad += found
         print(f"{key['id']}: {len(key['defects'])} defects, {len(key['decoys'])} decoys, {'ok' if not found else 'FAILED'}")
+    print(*(f"{f.name}: answers are sealed, not checked" for f in folders if not (f / "key.json").exists()), sep="\n")
     print("\n".join(bad))
     sys.exit(bool(bad))

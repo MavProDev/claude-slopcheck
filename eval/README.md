@@ -43,6 +43,8 @@ encrypted until it is needed, and decides the release.
    stay unchanged. With `--sheets`, a judge then says whether each command really runs the project's code and shows the stated
    problem. With `--count`, a result marked proved counts only if both hold. One that can't be read counts as failed.
 
+6. `labels.py` saves the judges' answers for scoring. `decide.py` applies the staged rule for "version 2 beats plain".
+
 **Tokens.** *Leaf* is the size of a run's last request. *Processed* adds up every request, cached input included. The judges'
 tokens are logged too.
 

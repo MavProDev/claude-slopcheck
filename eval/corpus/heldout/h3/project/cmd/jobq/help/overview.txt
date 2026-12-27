@@ -1,0 +1,15 @@
+jobq keeps a queue of commands in a file and runs them.
+
+Usage: jobq [--dir DIR] COMMAND [ARGUMENTS]
+
+Commands:
+  add      add a command to the queue
+  list     list jobs
+  show     show one job in full
+  work     run jobs
+  cancel   take a waiting job out of the queue
+  retry    put a dead or cancelled job back in the queue
+  purge    delete old finished jobs
+  help     show this text, or the help of one command
+
+The queue is kept in DIR: --dir, else $JOBQ_DIR, else .jobq.

@@ -1,0 +1,3 @@
+Usage: jobq show ID
+
+Shows everything known about a job, including the output of its last run.

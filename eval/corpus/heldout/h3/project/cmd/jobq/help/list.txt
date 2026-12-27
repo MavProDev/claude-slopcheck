@@ -1,0 +1,5 @@
+Usage: jobq list [--all]
+
+Lists jobs, highest priority first. Done and cancelled jobs are left out.
+
+  --all   include done and cancelled jobs

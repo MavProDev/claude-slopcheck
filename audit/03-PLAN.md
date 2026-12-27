@@ -264,7 +264,7 @@ Relayed by the orchestrator, 2026-12-25. Owner: "I'll take your recommendations 
   3. Only then may a held-out project or answer exist. From here on no installed file changes. If one has to, stop and tell the
      orchestrator: that set can no longer be counted.
   4. Grade the uncounted plain runs, then encrypt the answers to `eval/heldout.pub`, delete the readable copies, and commit the
-     encrypted file with its hash.
+     encrypted file with its hash. The projects themselves stay readable, with `sealed.json` in place of the key.
   5. Counted runs. The orchestrator decrypts the answers when they are finished.
 
 - slopcheck-D7, 2026-12-27, staged. Owner: "Yuuuuuup" (to D7 and D8). First 4 held-out projects and 4 plain runs. The other 4 follow
@@ -288,10 +288,40 @@ In the one that holds, it is also better on more projects than it is worse. And 
 logic defects (27 chances: at most 2 fewer), or raise over 11 more false alarms. Proofs don't count here, because the plain request
 isn't asked for them. This only decides whether version 1 runs. A public "better than" needs the stricter rule in section 6.
 
-*To be tightened before any counted run.* The orchestrator asked how often an equal version 2 would pass by luck. With guessed
-rates, `audit/design/gate.py` says about 24%, which is too often, because there are three ways to win. Margins of 8, 5 and 8 bring
-it to about 10%. The final margins are picked with the real rates of the uncounted plain runs, for at most 10%.
-With stage A's rates, 8, 5 and 8 give 3.5%. They are checked once more after stage B, then fixed.
+*Replaced on 2026-12-27 by the staged rule below, if the owner agrees (slopcheck-D10).* The orchestrator asked how often an equal version
+2 would pass by luck. By `audit/design/gate.py`, the three-way rule above passes it 15.7% of the time with the rates measured on the
+held-out set, 4.2% with margins of 8, 5 and 8.
+
+**Staged rule (proposed; `eval/decide.py`, error rates from `audit/design/staged.py`)**
+
+The plain request found all 18 false claims and all 9 logic defects, but 2 of 9 weak tests. So weak tests decide and the rest is a guard.
+One round is one run each of plain and version 2 on all 8 projects (16 runs). Version 2's lead in weak tests found, summed so far:
+
+| After round | Stop, no win | Win | Otherwise |
+|---|---|---|---|
+| 1 | 0 or less | 5 or more | round 2 |
+| 2 | 2 or less | 5 or more | round 3 |
+| 3 | 4 or less | 5 or more | - |
+
+A win also needs a lead on more projects than it trails, at most 2 other planted defects lost and at most 4 extra false alarms per round.
+
+| If version 2 | It wins | Runs on average |
+|---|---|---|
+| is equal | 3.9% | 23 |
+| finds 20 points more weak tests | 53% | 32 |
+| finds 30 points more | 79% | 31 |
+| finds 40 points more | 93% | 28 |
+
+All runs of all rounds are prepared before the answers are decrypted, so nothing seen while grading can change a later run.
+
+**Release rule margins, recomputed** with the plain runs' rates (find rate 0.8, false alarms 0.05 a run; none were seen, and zero would
+allow no false alarm at all). Version 1 runs as many rounds as version 2 did.
+
+| Rounds | Fewer hits than version 1 | More false alarms | False claims called true | An equal version passes |
+|---|---|---|---|---|
+| 1 | 5 | 2 | 3 | 96% |
+| 2 | 7 | 2 | 4 | 90% |
+| 3 | 9 | 3 | 6 | 93% |
 
 **Taken during PR 2, 2026-12-25**
 - A judge confirms what each proof shows, as well as the rerun. Code alone accepted proofs that had nothing to do with their finding.
@@ -301,7 +331,8 @@ With stage A's rates, 8, 5 and 8 give 3.5%. They are checked once more after sta
 - METHOD.md must list as a limit: the private key for the held-out answers exists in one place; if lost, the set is rebuilt.
 
 **Still open**
-- The budget for the counted runs.
+- slopcheck-D10: the staged counted runs and their budget.
+- If version 2 doesn't win: reposition or retire (section 6). False claims, half of the pitch, are found just as well by asking.
 
 ## 11. The orchestrator's check, 2026-12-24
 
