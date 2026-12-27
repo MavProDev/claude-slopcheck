@@ -136,7 +136,8 @@ def read_transcript(path):
     """One agent log. Agents finish with a SubagentHandback call, or with text and stop reason end_turn."""
     log = {"prompt": None, "reply": None, "inputs": [], "results": [], "tools": [], "error": False}
     usage = {}
-    for row in map(json.loads, pathlib.Path(path).read_text().splitlines()):
+    lines = pathlib.Path(path).read_text().split("\n")     # not splitlines(): text in a log may hold U+2028
+    for row in map(json.loads, filter(None, lines)):
         message = row.get("message")
         if not isinstance(message, dict):
             continue

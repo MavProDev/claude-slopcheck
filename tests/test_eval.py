@@ -84,6 +84,12 @@ class RunCase(unittest.TestCase):
 
 
 class CollectTest(RunCase):
+    def test_a_log_line_ends_only_at_a_newline(self):
+        # Logs keep characters such as U+2028 as they are, and str.splitlines() would break the line there.
+        path = self.logs / "agent-odd.jsonl"
+        path.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in log_rows("hi", "one\u2028two\x85three")) + "\n")
+        self.assertEqual(run.read_transcript(path)["reply"], "one\u2028two\x85three")
+
     def test_both_ways_of_finishing_are_read_and_each_message_counts_once(self):
         for as_text in (False, True):
             run_id = self.prepared(("plain" if as_text else "v1",))["plain" if as_text else "v1"]
