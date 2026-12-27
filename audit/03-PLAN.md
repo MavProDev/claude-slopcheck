@@ -288,11 +288,11 @@ In the one that holds, it is also better on more projects than it is worse. And 
 logic defects (27 chances: at most 2 fewer), or raise over 11 more false alarms. Proofs don't count here, because the plain request
 isn't asked for them. This only decides whether version 1 runs. A public "better than" needs the stricter rule in section 6.
 
-*Replaced on 2026-12-27 by the staged rule below, if the owner agrees (slopcheck-D10).* The orchestrator asked how often an equal version
+*Replaced on 2026-12-27 by the staged rule below (slopcheck-D10).* The orchestrator asked how often an equal version
 2 would pass by luck. By `audit/design/gate.py`, the three-way rule above passes it 15.7% of the time with the rates measured on the
 held-out set, 4.2% with margins of 8, 5 and 8.
 
-**Staged rule (proposed; `eval/decide.py`, error rates from `audit/design/staged.py`)**
+**Staged rule (approved as slopcheck-D10; `eval/decide.py`, error rates from `audit/design/staged.py`)**
 
 The plain request found all 18 false claims and all 9 logic defects, but 2 of 9 weak tests. So weak tests decide and the rest is a guard.
 One round is one run each of plain and version 2 on all 8 projects (16 runs). Version 2's lead in weak tests found, summed so far:
@@ -330,9 +330,15 @@ allow no false alarm at all). Version 1 runs as many rounds as version 2 did.
   Branch `bench` keeps the loadable copies. Suggested by the orchestrator.
 - METHOD.md must list as a limit: the private key for the held-out answers exists in one place; if lost, the set is rebuilt.
 
+- slopcheck-D10, 2026-12-27. Owner: "I'll take your recommendations yes". The staged rounds, at most 3, with a cap of 4,400,000 leaf and
+  14,500,000 processed tokens for all rounds with judging. Result: version 2 wins after round 2 (`eval/runs/counted/README.md`).
+
 **Still open**
-- slopcheck-D10: the staged counted runs and their budget.
-- If version 2 doesn't win: reposition or retire (section 6). False claims, half of the pitch, are found just as well by asking.
+- slopcheck-D11: whether version 1 still has to run. Two release checks compare with it: at most 7 fewer hits and at most 2 more false alarms
+  after two rounds. Version 2 has 68 of 72 hits and no false alarms, so no version 1 score can fail them. Also the four short runs that
+  measure how often each version asks.
+- Candidates for 2.1: list harmful behaviour that no document mentions as a finding, not as a side note; put only the output on the "Shows"
+  line.
 
 ## 11. The orchestrator's check, 2026-12-24
 

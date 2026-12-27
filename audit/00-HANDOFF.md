@@ -9,7 +9,7 @@ Resumable record. A fresh session starts at "How to resume".
 | 1 Audit | done 2026-12-24 | `audit/01-AUDIT.md` |
 | 2 Research | done 2026-12-24 | `audit/02-RESEARCH.md` |
 | 3 Plan | approved 2026-12-25 (revision 4) | `audit/03-PLAN.md` |
-| 4 Build | PR 1 (#3) and PR 2 (#4, new `SKILL.md`) merged 2026-12-25; pilot done. Version 2 frozen and the held-out set finished and sealed 2026-12-27, on the PR 3 branch. Next: the staged counted runs, waiting on slopcheck-D10 | integration branch `modernize/slopcheck`, release PR #2 |
+| 4 Build | PR 1 (#3) and PR 2 (#4, new `SKILL.md`) merged 2026-12-25; pilot done. Version 2 frozen and the held-out set finished and sealed 2026-12-27, on the PR 3 branch. The counted runs are done: version 2 wins after round 2. Next: slopcheck-D11 | integration branch `modernize/slopcheck`, release PR #2 |
 | 5 Prove and release | not started | — |
 | 6 ClaudeSuite sync | not started | — |
 | 7 Finish | not started | — |
@@ -22,7 +22,7 @@ Resumable record. A fresh session starts at "How to resume".
 | `modernize/slopcheck` | `master` | #2 | green | full review before release | stays a draft until the release |
 | `modernize/slopcheck-pr1-harness` | `modernize/slopcheck` | #3 | green | `audit/reviews/pr1-harness.md` | merged 2026-12-25 |
 | `modernize/slopcheck-pr2-skill` | `modernize/slopcheck` | #4 | green | `audit/reviews/pr2-skill.md`, all 15 findings resolved | merged 2026-12-25 |
-| `modernize/slopcheck-pr3-evaluation` | `modernize/slopcheck` | #5 | see the PR | not started | draft; **work here**; waits for slopcheck-D10 |
+| `modernize/slopcheck-pr3-evaluation` | `modernize/slopcheck` | #5 | see the PR | not started | draft; **work here**; waits for slopcheck-D11 |
 
 ## Key facts
 
@@ -75,28 +75,19 @@ Written at the end.
 
 The orchestrator holds the session ids and the event ids of the program prompt; they aren't recorded in this public repo.
 
-> Resume the Slopcheck modernization (tool 2 of 7) at the counted runs.
-> 1. The session must start on branch `bench`, so that `slop-leaf` and `slop-judge` load. Check that both are listed. Clone the repository into
->    `/home/user/work/harness`, check out `modernize/slopcheck-pr3-evaluation`, and set `git config user.name MavProDev` and the GitHub noreply
->    address.
-> 2. Read this file, `03-PLAN.md` sections 6 and 10, `eval/README.md` and `eval/runs/difficulty/README.md`. Don't read the held-out projects.
->    Run `python3 -I tests/check_skill.py`: it fails if a frozen file changed. No installed file may change. If one has to, stop and ask.
-> 3. Wait for the owner's answer to slopcheck-D10. Then add a line `"counted"` to `eval/budget.json`: projects h1 to h8, 24 runs per arm, and
->    the approved limits. The limits are checked per arm, so also add up the whole ledger after every round.
-> 4. Prepare every run of every round before anything is decrypted. For N = 1, 2, 3:
->    `python3 -I eval/run.py prep --root <scratch>/cN --projects h1 h2 h3 h4 h5 h6 h7 h8 --arms plain v2 --line counted > <scratch>/cN.txt`.
->    Commit `eval/runs/prepared.csv`.
-> 5. Round 1: send each of the 16 messages word for word to one fresh `slop-leaf` agent, at most four at a time. Then
->    `run.py collect --root <scratch>/c1 --transcripts <this session's subagents folder under ~/.claude/projects>`. A void run is replaced once,
->    with `prep --replaces`. Commit the ledger. Don't commit reports or labels in readable form: they give the answers away.
-> 6. Ask the orchestrator for the private key. Decrypt `eval/heldout.tar.gz.age` with `age -d` into `eval/corpus/heldout/` (git ignores the
->    answers) and run `python3 -I eval/corpus.py`. `run.py sheets`, write down hand-check labels for a seeded tenth, then one `slop-judge` per
->    `judging/` message. `labels.py`, `collect`, `run.py score --no-claims`, and `decide.py --roots <scratch>/c1`.
-> 7. "another round": repeat steps 5 and 6 with c2, then c3, giving `decide.py` all roots so far. Report cost and result after each round.
-> 8. "stop": send the numbers and a recommendation to reposition or retire. Nothing ships. "win": judge the `claims/` messages and the proofs
->    (`proofs.py --sheets`, one judge per message, `labels.py`, `proofs.py --count`), then ask for version 1's runs, as many rounds as version 2
->    had, plus two short question runs each for version 1 and version 2 (plan, section 6).
-> 9. METHOD.md must say: the second half's difficulty was adjusted from plain runs only; version 2 was frozen at `ac7db26` before any held-out
->    project existed; version 1 was graded later and less blind; the staged rule and its error rates; the lost-key limit; both "clean" projects
->    turned out to hold real problems.
-> 10. Update the README, the changelog and the Fortress and ClaudeSuite texts only with results that hold. False claims can't be claimed as better.
+> Resume the Slopcheck modernization (tool 2 of 7) after the counted runs.
+> 1. Clone the repository into `/home/user/work/harness`, check out `modernize/slopcheck-pr3-evaluation`, and set `git config user.name
+>    MavProDev` and the GitHub noreply address. Start on branch `bench` only if more evaluation agents have to run.
+> 2. Read this file, `eval/runs/counted/README.md` and `03-PLAN.md` sections 6 and 10. Run `python3 -I tests/check_skill.py`: it fails if a
+>    frozen file changed. No installed file may change. If one has to, stop and ask.
+> 3. Wait for the owner's answer to slopcheck-D11 (version 1's runs, and four short question runs). Round 3 was prepared but never run, and
+>    isn't needed.
+> 4. When no more held-out runs are planned: ask the orchestrator for the private key, decrypt `eval/heldout.tar.gz.age`,
+>    `eval/difficulty.tar.gz.age` and `eval/counted.tar.gz.age`, and commit keys, reports and labels in readable form, scrubbed.
+> 5. Write METHOD.md. It must say: the second half's difficulty was adjusted from plain runs only; version 2 was frozen at `ac7db26` before any
+>    held-out project existed; the staged rule and its error rates; the lost-key limit; both "clean" projects turned out to hold real problems;
+>    the void run and its replacement; the logic defect version 2 mentioned but didn't list. If version 1 didn't run, it says why, and nothing
+>    claims "better than version 1".
+> 6. Update the README, the changelog and the Fortress and ClaudeSuite texts only with results that hold. Lead with "would your tests
+>    notice?". False claims can't be claimed as better.
+> 7. Then review PR 3, and go on with Phase 5, step 3 of the program prompt.
