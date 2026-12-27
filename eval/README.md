@@ -16,7 +16,7 @@ prove it", and is it no worse than version 1?
 | `fixed/` | the files that differ in the corrected twin |
 | `hidden/` | one check per defect |
 
-`python3 -I eval/corpus.py` proves the key: every check fails on the project and passes on the twin. A weak test is proven by
+`python3 -I eval/corpus.py` proves the key (use Go 1.27.5; h5 depends on it): every check fails on the project and passes on the twin. A weak test is proven by
 breaking the code: the project's suite still passes, and the twin's suite fails.
 
 The dev set guides the work and proves nothing. The held-out set was written by separate agents, and its answers stayed encrypted until

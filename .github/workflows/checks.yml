@@ -52,6 +52,10 @@ jobs:
           git fetch -q --depth 1 origin "${SHA}"
           git checkout -q FETCH_HEAD
           git remote remove origin
+      # One test project expects a gzip file of an exact size, and that differs between Go versions. So this uses the version
+      # the evaluation used. Go downloads it itself and checks it against its public checksum database.
+      - name: Use the Go version of the evaluation
+        run: echo "$(GOTOOLCHAIN=go1.27.5 go env GOROOT)/bin" >> "$GITHUB_PATH"
       - name: Every seeded defect fails its check, and every fix passes
         run: |
           node --version && go version && python3 --version

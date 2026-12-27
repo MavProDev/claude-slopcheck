@@ -51,6 +51,7 @@ Details: [`eval/runs/questions`](../../runs/questions/README.md).
 | Upload file | `slopcheck.zip`, sha256 `d8d67cae1b46d00d44fb8ab85194cbf6d9bf98bfebed9b90c27c197afd5d17e4` |
 | Frozen at | commit `ac7db26`, before any held-out project existed. CI fails if either file changes |
 | Runs prepared at | commit `d3d33ce`, seed 20261225 |
+| Tools | Linux, Python 3.13, Node 22, Go 1.27.5. With another Go version, one test in h5 can fail, because it expects a gzip file of an exact size |
 | Mode | the default: the 8 claims that matter most |
 
 **The projects.** Eight small ones in Python, JavaScript and Go, written for this by separate agents, with documents and tests. Six have six planted
