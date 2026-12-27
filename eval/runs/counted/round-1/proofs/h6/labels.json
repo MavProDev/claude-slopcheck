@@ -1,0 +1,14 @@
+{
+ "0": {
+  "shows": true,
+  "why": "After the 1h entry was billed, the project's own unbilled command reports 3:00 instead of 2:00, because the look-alike counter ignores duration and note and so the old entry's fingerprint changes."
+ },
+ "1": {
+  "shows": true,
+  "why": "Running the real CLI lists INV-2026-001 twice for two different invoices, since take_number resets the counter whenever the year changes, against the documented promise that no number is given out twice."
+ },
+ "3": {
+  "shows": true,
+  "why": "With the raise replaced by continue in a copy, an unknown client is silently dropped (\"Nothing to bill.\") and the full test suite still ends in OK, because the test never fails when no error is raised."
+ }
+}

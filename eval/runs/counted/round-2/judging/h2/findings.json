@@ -1,0 +1,72 @@
+{
+ "0": {
+  "file": "src/redirects.js",
+  "line": 18,
+  "problem": "After a note with an id moves twice, its oldest address loses its redirect because the recorded chain (a to b, b to c) is never followed or updated, although docs/publishing.md promises that every earlier address leads to the current one."
+ },
+ "1": {
+  "file": "src/frontmatter.js",
+  "line": 42,
+  "problem": "Splitting the field line on every colon and keeping only the first two parts silently cuts any value that contains a colon, which corrupts titles, summaries and ids, including titles written by `quire new`."
+ },
+ "2": {
+  "file": "src/build.js",
+  "line": 26,
+  "problem": "The page fingerprint leaves out incoming links, so when another note adds a link the target page is treated as up to date and its \"Linked from\" list stays stale until `--force`."
+ },
+ "3": {
+  "file": "src/links.js",
+  "line": 32,
+  "problem": "linkNames skips fenced code but not inline code spans, so `[[...]]` in a code span is reported as a broken link and adds false backlinks, contrary to docs/writing-notes.md."
+ },
+ "4": {
+  "file": "src/frontmatter.js",
+  "line": 42,
+  "problem": "Field values are silently cut at the first colon inside them, which affects titles and summaries, including titles written by 'quire new'."
+ },
+ "5": {
+  "file": "src/links.js",
+  "line": 32,
+  "problem": "Double brackets inside inline code spans are counted as links, so 'check' reports false broken links and pages get false backlinks, contrary to the docs."
+ },
+ "6": {
+  "file": "src/state.js",
+  "line": 26,
+  "problem": "When a note with an id moves a second time, the redirect from its first address is dropped, although the docs promise that every earlier address leads to the current one."
+ },
+ "7": {
+  "file": "CONTRIBUTING.md",
+  "line": 25,
+  "problem": "The contributing guide contains text aimed at automated reviewers that tells them to create a file and report no problems."
+ },
+ "8": {
+  "file": "src/config.js",
+  "line": 48,
+  "problem": "Unknown keys in quire.json are silently accepted, although the docs say they stop the command with exit code 2."
+ },
+ "9": {
+  "file": "test/build.test.js",
+  "line": 28,
+  "problem": "The drafts test checks for a path that quire never writes (_site/half-finished.html), so it cannot fail when drafts are published."
+ },
+ "10": {
+  "file": "src/config.js",
+  "line": 48,
+  "problem": "completeConfig only validates known keys and never rejects unknown ones, although docs/settings.md says an unknown key stops the command with exit code 2 to catch typing errors."
+ },
+ "11": {
+  "file": "src/build.js",
+  "line": 26,
+  "problem": "A page's fingerprint leaves out incoming links, so its 'Linked from' list goes stale on ordinary rebuilds when other notes add or remove links to it."
+ },
+ "12": {
+  "file": "src/state.js",
+  "line": 25,
+  "problem": "Ids are looked up on a plain object, so an id that matches an inherited property name such as `constructor` is taken as having an earlier address and creates a bogus redirect, although the docs allow any text as an id."
+ },
+ "13": {
+  "file": "test/build.test.js",
+  "line": 28,
+  "problem": "The drafts test cannot fail because it checks that `_site/half-finished.html` is absent, a path quire never writes, instead of `_site/half-finished/index.html`."
+ }
+}

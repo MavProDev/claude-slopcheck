@@ -1,0 +1,67 @@
+{
+ "17": {
+  "finding": "1. `save --only` makes `diff` report unchanged secrets as changed",
+  "command": "s=$(mktemp -d)/snap.json\nnode bin/tiercfg.js save --schema examples/tiercfg.schema.json --config examples/shop.json --snapshot \"$s\"\nnode bin/tiercfg.js save --only server --schema examples/tiercfg.schema.json --config examples/shop.json --snapshot \"$s\"\nnode bin/tiercfg.js diff --schema examples/tiercfg.schema.json --config examples/shop.json --snapshot \"$s\"\n",
+  "stated": [
+   "~ db.password: changed (secret)"
+  ],
+  "output": "saved 6 settings to /tmp/tmplogapdol/scratch/tmp.uK4W3kSnOi/snap.json\nsaved 2 settings to /tmp/tmplogapdol/scratch/tmp.uK4W3kSnOi/snap.json\n~ db.password: changed (secret)\n~ db.url: changed (secret)\n"
+ },
+ "18": {
+  "finding": "2. A path used through a reference points to the wrong directory",
+  "command": "node -e 'const fs = require(\"fs\"), path = require(\"path\");\nconst d = fs.mkdtempSync(path.join(require(\"os\").tmpdir(), \"p-\"));\nfs.mkdirSync(d + \"/shared\");\nfs.writeFileSync(d + \"/shared/base.json\", JSON.stringify({ dir: \"logs\" }));\nfs.writeFileSync(d + \"/app.json\", JSON.stringify({ extends: \"shared/base.json\", file: \"$\" + \"{dir}/a.log\" }));\nconst c = require(\"./src\").load({ schema: { name: \"app\", settings: { dir: { type: \"path\" }, file: { type: \"path\" } } }, cwd: d, env: {} });\nconsole.log(\"dir\", path.relative(d, c.get(\"dir\")), \"file\", path.relative(d, c.get(\"file\")))'\n",
+  "stated": [
+   "dir shared/logs file logs/a.log"
+  ],
+  "output": "dir shared/logs file logs/a.log\n"
+ },
+ "19": {
+  "finding": "3. Adding to a list with `+` changes the schema's default",
+  "command": "node -e 'const c = require(\"./src\").load({ cwd: \"examples\", env: {} });\nconsole.log(c.get(\"tags\").join(), c.reload().get(\"tags\").join())'\n",
+  "stated": [
+   "web,eu web,eu,eu"
+  ],
+  "output": "web,eu web,eu,eu\n"
+ },
+ "20": {
+  "finding": "4. `check` hides invalid values when there is a reference problem",
+  "command": "node -e 'const ref = \"$\" + \"{log.file}\";\nrequire(\"child_process\").spawnSync(\"node\", [\"bin/tiercfg.js\", \"check\", \"--schema\", \"examples/tiercfg.schema.json\", \"--config\", \"examples/shop.json\"],\n  { env: { PATH: process.env.PATH, SHOP_SERVER__PORT: \"0\", SHOP_DB__HOST: ref }, stdio: \"inherit\" })'\n",
+  "stated": [
+   "db.host: refers to log.file, which is not set (environment SHOP_DB__HOST)"
+  ],
+  "output": "db.host: refers to log.file, which is not set (environment SHOP_DB__HOST)\n"
+ },
+ "21": {
+  "finding": "5. An empty value for a number is accepted as 0",
+  "command": "node -e 'const schema = { name: \"app\", settings: { timeout: { type: \"number\", default: 30 } } };\nconsole.log(\"timeout\", require(\"./src\").load({ schema, files: [], env: { APP_TIMEOUT: \"\" } }).get(\"timeout\"))'\n",
+  "stated": [
+   "timeout 0"
+  ],
+  "output": "timeout 0\n"
+ },
+ "22": {
+  "finding": "6. The circular-reference test passes when circle detection is removed",
+  "command": "d=$(mktemp -d) && cp -R src test package.json \"$d\" && cd \"$d\" &&\nsed 's/if (trail.includes(path))/if (false)/' src/interpolate.js > new.js && ! cmp -s new.js src/interpolate.js && cp new.js src/interpolate.js &&\nnode -e 'const s = { type: \"string\" };\ntry { require(\"./src\").load({ schema: { name: \"app\", settings: { a: s } }, files: [], env: { APP_A: \"$\" + \"{a}\" } }) } catch (e) { console.log(e.name + \": \" + e.message) }' &&\nnode --test > out.txt; echo \"tests exit $?\"\n",
+  "stated": [
+   "RangeError: Maximum call stack size exceeded",
+   "tests exit 0"
+  ],
+  "output": "RangeError: Maximum call stack size exceeded\ntests exit 0\n"
+ },
+ "23": {
+  "finding": "7. `$${` is only turned into `${` when a `}` follows",
+  "command": "node -e 'const schema = { name: \"app\", settings: { note: { type: \"string\" } } };\nconsole.log(require(\"./src\").load({ schema, files: [], env: { APP_NOTE: \"a $\" + \"$\" + \"{ b\" } }).get(\"note\"))'\n",
+  "stated": [
+   "a $${ b"
+  ],
+  "output": "a $${ b\n"
+ },
+ "24": {
+  "finding": "8. `explain` forgets earlier layers when `null` resets a setting without a default",
+  "command": "node -e 'const fs = require(\"fs\"), path = require(\"path\");\nconst f = path.join(fs.mkdtempSync(path.join(require(\"os\").tmpdir(), \"p-\")), \"local.json\");\nfs.writeFileSync(f, JSON.stringify({ db: { host: null } }));\nrequire(\"child_process\").spawnSync(\"node\", [\"bin/tiercfg.js\", \"explain\", \"db.host\", \"--schema\", \"examples/tiercfg.schema.json\", \"--config\", \"examples/shop.json\", \"--config\", f],\n  { env: { PATH: process.env.PATH, SHOP_DB__HOST: \"x\" }, stdio: \"inherit\" })'\n",
+  "stated": [
+   "> environment SHOP_DB__HOST  \"x\""
+  ],
+  "output": "db.host = x\n  > environment SHOP_DB__HOST  \"x\"\n  variable: SHOP_DB__HOST\n"
+ }
+}

@@ -1,7 +1,7 @@
 # Difficulty check on the held-out set, 2026-12-27
 
-One uncounted plain run on each of the eight held-out projects. Version 1 and version 2 haven't seen them. Counts only: the answers are
-in `../../heldout.tar.gz.age`, these runs' reports and labels in `../../difficulty.tar.gz.age`, both encrypted until grading.
+One uncounted plain run on each of the eight held-out projects. Version 1 and version 2 haven't seen them. The reports and
+labels are in this folder. They stayed encrypted until no more runs on this set were planned.
 
 | Planted defects found by the plain request | First half | Second half | All |
 |---|---|---|---|

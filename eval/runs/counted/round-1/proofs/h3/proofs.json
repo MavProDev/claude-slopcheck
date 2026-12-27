@@ -1,0 +1,54 @@
+{
+ "36": {
+  "finding": "1. A run interrupted by a worker crash uses up one of the job's attempts",
+  "command": "D=$(mktemp -d) && go build -o \"$D/jobq\" ./cmd/jobq && (cd \"$D\" && export JOBQ_DIR=\"$D/q\" &&\n./jobq add --attempts 2 -- sh -c 'sleep 2; exit 1' >/dev/null\n./jobq work & p=$!; sleep 1; kill -9 $p; wait $p 2>/dev/null\n# move the lease into the past instead of waiting 11 minutes\nsed 's/\"lease_until\": \"[0-9]*/\"lease_until\": \"2001/' q/jobs.json > new && cp new q/jobs.json\n./jobq work --drain); rm -rf \"${D:?}\"\n",
+  "stated": [
+   "job 1: exit status 1, giving up after 2 attempts"
+  ],
+  "output": "job 1: exit status 1, giving up after 2 attempts\n"
+ },
+ "37": {
+  "finding": "2. Purging a finished job permanently blocks the jobs that come after it",
+  "command": "D=$(mktemp -d) && go build -o \"$D/jobq\" ./cmd/jobq && (cd \"$D\" && export JOBQ_DIR=\"$D/q\" &&\n./jobq add true && ./jobq add --delay 1s --after 1 -- echo hi && ./jobq work --drain &&\n./jobq purge --older-than 0s && sleep 2 && ./jobq work --drain && ./jobq list); rm -rf \"${D:?}\"\n",
+  "stated": [
+   "2   blocked  0         0/5       echo hi"
+  ],
+  "output": "1\n2\njob 1: done\npurged 1\nID  STATUS   PRIORITY  ATTEMPTS  COMMAND\n2   blocked  0         0/5       echo hi\n"
+ },
+ "38": {
+  "finding": "3. The saved output is the first 4096 bytes, not the last",
+  "command": "D=$(mktemp -d) && go build -o \"$D/jobq\" ./cmd/jobq && (cd \"$D\" && export JOBQ_DIR=\"$D/q\" &&\n./jobq add -- sh -c 'seq 1 2000; echo FINAL-ERROR' && ./jobq work --drain && ./jobq show 1 | tail -n 2); rm -rf \"${D:?}\"\n",
+  "stated": [
+   "1040",
+   "104"
+  ],
+  "output": "1\njob 1: done\n1040\n104\n"
+ },
+ "39": {
+  "finding": "4. `jobq list` prints jobs in id order, not by priority",
+  "command": "D=$(mktemp -d) && go build -o \"$D/jobq\" ./cmd/jobq && (cd \"$D\" && export JOBQ_DIR=\"$D/q\" &&\n./jobq add --priority low true && ./jobq add --priority high true && ./jobq list); rm -rf \"${D:?}\"\n",
+  "stated": [
+   "1   ready   -10       0/5       true",
+   "2   ready   10        0/5       true"
+  ],
+  "output": "1\n2\nID  STATUS  PRIORITY  ATTEMPTS  COMMAND\n1   ready   -10       0/5       true\n2   ready   10        0/5       true\n"
+ },
+ "40": {
+  "finding": "5. `TestCancelIsSaved` passes even when cancel saves nothing",
+  "command": "D=$(mktemp -d) && cp -R go.mod cmd internal \"$D\" && (cd \"$D\" && export JOBQ_DIR=\"$D/q\" && f=internal/queue/queue.go &&\nawk '/job.State = Cancelled/{c=1} c&&/return q.store.Save/{sub(/q.store.Save\\(data\\)/,\"nil\");c=0} {print}' $f > new &&\n! cmp -s $f new && cp new $f && go build -o jobq ./cmd/jobq &&\n./jobq add echo hi && ./jobq cancel 1 && ./jobq work --drain && go test -count=1 ./... >/dev/null; echo \"suite exit $?\"); rm -rf \"${D:?}\"\n",
+  "stated": [
+   "job 1: done",
+   "suite exit 0"
+  ],
+  "output": "1\njob 1: done\nsuite exit 0\n"
+ },
+ "41": {
+  "finding": "6. `TestDelayStaysWithinMax` never reaches the one-hour cap",
+  "command": "D=$(mktemp -d) && cp -R go.mod cmd internal \"$D\" && (cd \"$D\" && f=internal/backoff/backoff.go &&\nsed 's/if delay > p.Max {/if false {/' $f > new && ! cmp -s $f new && cp new $f && mkdir cmd/x &&\nprintf 'package main\\nimport \"example.org/jobq/internal/backoff\"\\nfunc main() { println(backoff.Default.Delay(10).String()) }\\n' > cmd/x/main.go &&\ngo run ./cmd/x 2>&1 && go test -count=1 ./... >/dev/null; echo \"suite exit $?\"); rm -rf \"${D:?}\"\n",
+  "stated": [
+   "1h25m20s",
+   "suite exit 0"
+  ],
+  "output": "1h25m20s\nsuite exit 0\n"
+ }
+}

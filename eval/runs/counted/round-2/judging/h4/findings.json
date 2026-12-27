@@ -1,0 +1,62 @@
+{
+ "0": {
+  "file": "src/occurrences.js",
+  "line": 41,
+  "problem": "agenda never checks its from and to dates when there are no events, so unreadable or reversed dates report success instead of exit code 1."
+ },
+ "1": {
+  "file": "src/occurrences.js",
+  "line": 36,
+  "problem": "nextOccurrences passes an unchecked limit to Iterator.take, so a bad limit throws a plain RangeError although the README says bad input throws a RepcalError."
+ },
+ "2": {
+  "file": "src/store.js",
+  "line": 20,
+  "problem": "A calendar file with \"skip\", \"moves\" or \"extra\" set to null passes the list check (`record[name] ?? []`) but then crashes createEvent with an uncaught TypeError, instead of the clean error message docs/files.md promises for a bad file."
+ },
+ "3": {
+  "file": "src/store.js",
+  "line": 69,
+  "problem": "The public saveCalendar does not check event ids, so saving an event made with the public createEvent writes a file that loadCalendar then rejects; the helper that assigns ids (insertEvent) is not exported and the README does not mention the need for an id."
+ },
+ "4": {
+  "file": "src/store.js",
+  "line": 72,
+  "problem": "If the calendar is a symbolic link whose target does not exist yet, saving replaces the link with a regular file, although docs/files.md says the link stays and the file it points to is written."
+ },
+ "5": {
+  "file": "src/store.js",
+  "line": 72,
+  "problem": "When the calendar is a symbolic link whose target does not exist yet, the first add replaces the link with a regular file, although docs/files.md says the link stays."
+ },
+ "6": {
+  "file": "src/ics.js",
+  "line": 61,
+  "problem": "The UID is exported without the text escaping used for SUMMARY, so a custom uid containing a comma, semicolon or backslash produces an invalid iCalendar TEXT value; generated UUIDs are not affected."
+ },
+ "7": {
+  "file": "src/occurrences.js",
+  "line": 41,
+  "problem": "agenda only checks its dates inside the per-event loop, so with an empty calendar invalid or reversed dates are accepted and reported as success."
+ },
+ "8": {
+  "file": "src/cli.js",
+  "line": 78,
+  "problem": "The default 7-day agenda fails when it starts in the last six days of the supported range, because the computed end date goes past 2199-12-31 and is not capped."
+ },
+ "9": {
+  "file": "src/store.js",
+  "line": 20,
+  "problem": "A null skip, moves or extra in the calendar file passes the list check and crashes the command with an uncaught TypeError instead of the documented message."
+ },
+ "10": {
+  "file": "src/cli.js",
+  "line": 114,
+  "problem": "`try` prints the rule description to standard output before it validates --limit, so a usage error leaves partial output."
+ },
+ "11": {
+  "file": "src/event.js",
+  "line": 78,
+  "problem": "skipDate, moveDate, addDate and restoreDate drop the event's id, so loading a calendar, changing an event and calling saveCalendar through the public library succeeds but writes a file repcal can no longer read."
+ }
+}

@@ -2,8 +2,3 @@ __pycache__/
 *.pyc
 .venv/
 node_modules/
-
-# The held-out answers never go into git in readable form. Their projects do, with a stub in place of the key.
-eval/corpus/heldout/*/key.json
-eval/corpus/heldout/*/fixed/
-eval/corpus/heldout/*/hidden/

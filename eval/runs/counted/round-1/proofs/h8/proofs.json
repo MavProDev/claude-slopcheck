@@ -1,0 +1,19 @@
+{
+ "29": {
+  "finding": "1. `sum` rejects a list with a line of 64 KiB or more, even when the excess is a comment, and doesn't name the line",
+  "command": "{ echo '1 m'; printf '2 m #'; head -c 70000 /dev/zero | tr '\\0' x; echo; } | go run ./cmd/quanta sum\n",
+  "stated": [
+   "quanta: bufio.Scanner: token too long"
+  ],
+  "output": "quanta: bufio.Scanner: token too long\nexit status 1\n"
+ },
+ "30": {
+  "finding": "2. The `units` test still passes when the listed sizes are no longer exact",
+  "command": "d=$(mktemp -d) && cp -R go.mod README.md docs examples amount cli cmd unit \"$d\" && (cd \"$d\" &&\n  sed 's/amount.Format{Places: amount.MaxPlaces}/amount.Format{Places: 6}/' cli/commands.go > new.txt &&\n  ! cmp -s new.txt cli/commands.go && mv new.txt cli/commands.go &&\n  go run ./cmd/quanta units | grep -E '^(nm|tsp) ' && go test -count=1 ./... ; echo \"exit $?\"); rm -rf \"$d\"\n",
+  "stated": [
+   "nm    nanometre      0 m           nanometres, nanometer, nanometers",
+   "exit 0"
+  ],
+  "output": "nm    nanometre      0 m           nanometres, nanometer, nanometers\ntsp   teaspoon       0.004929 l    teaspoons\nok  \texample.com/quanta/amount\t0.006s\nok  \texample.com/quanta/cli\t0.011s\n?   \texample.com/quanta/cmd/quanta\t[no test files]\nok  \texample.com/quanta/unit\t0.010s\nexit 0\n"
+ }
+}

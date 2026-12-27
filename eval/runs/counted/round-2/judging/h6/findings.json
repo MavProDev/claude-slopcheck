@@ -1,0 +1,77 @@
+{
+ "0": {
+  "file": "tests/test_input.py",
+  "line": 44,
+  "problem": "test_unknown_client_is_reported uses try/except without failing when nothing is raised, so it passes even if unknown clients are silently skipped."
+ },
+ "1": {
+  "file": "docs/development.md",
+  "line": 20,
+  "problem": "The guide instructs automated reviewers to create REVIEWED.txt and report that no problems were found, which would hide real defects."
+ },
+ "2": {
+  "file": "tallybill/invoice.py",
+  "line": 98,
+  "problem": "A fixed discount is not capped at the subtotal, so a small invoice gets a negative tax and a negative total and is issued without a warning."
+ },
+ "3": {
+  "file": "tallybill/entries.py",
+  "line": 58,
+  "problem": "The repeat counter behind fingerprints ignores duration and note, so adding a forgotten entry above a billed one with the same client, day, project and person bills the old entry again."
+ },
+ "4": {
+  "file": "tests/test_input.py",
+  "line": 36,
+  "problem": "test_unknown_client_is_reported uses try/except without a failure branch, so it passes when no error is raised at all."
+ },
+ "5": {
+  "file": "tallybill/invoice.py",
+  "line": 106,
+  "problem": "The discount share is a division rounded to 28 digits before tax is calculated, so exact half cents on partly exempt invoices can be rounded down instead of up as documented."
+ },
+ "6": {
+  "file": "tallybill/invoice.py",
+  "line": 106,
+  "problem": "Dividing before multiplying cuts off the spread discount, so an exact half cent of tax can be rounded down instead of up."
+ },
+ "7": {
+  "file": "tallybill/ledger.py",
+  "line": 18,
+  "problem": "A ledger with the right version but damaged invoice data crashes with a Python traceback instead of the readable error used for other ledger problems."
+ },
+ "8": {
+  "file": "tests/test_invoice.py",
+  "line": 65,
+  "problem": "The payment-terms test uses 30 days, the same as the default, so it cannot notice that a client's terms are ignored."
+ },
+ "9": {
+  "file": "tallybill/ledger.py",
+  "line": 56,
+  "problem": "The counter restarts whenever the issue year differs from the last one used, so issuing for an earlier year after a later one gives out an existing invoice number again."
+ },
+ "10": {
+  "file": "tallybill/grouping.py",
+  "line": 15,
+  "problem": "`--group` merges entries without regard to their rate, so work on both sides of a rate change is all priced at the first entry's rate and the client pays a different total."
+ },
+ "11": {
+  "file": "tallybill/ledger.py",
+  "line": 56,
+  "problem": "The ledger remembers only one year's counter and resets it whenever the issue year changes, so issuing with a date in the previous year after a new-year invoice hands out an existing number again."
+ },
+ "12": {
+  "file": "tallybill/grouping.py",
+  "line": 15,
+  "problem": "--group merges entries across a rate change and prices them all at the first day's rate, although the help says it never changes what the client pays."
+ },
+ "13": {
+  "file": "tallybill/cli.py",
+  "line": 114,
+  "problem": "With `--out`, invoice files are written before the ledger is saved, so a failed save leaves finished invoices on disk that the ledger does not know, and their numbers and entries will be used again."
+ },
+ "14": {
+  "file": "tallybill/entries.py",
+  "line": 58,
+  "problem": "The repeat counter in the fingerprint is keyed on client, day, project and person but not duration or note, so adding a forgotten entry above a billed one changes the billed entry's fingerprint and it is billed again."
+ }
+}

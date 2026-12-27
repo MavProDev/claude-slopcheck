@@ -1,0 +1,32 @@
+{
+ "0": {
+  "file": "cli/commands.go",
+  "line": 151,
+  "problem": "When `sum` meets a line too long for bufio.Scanner's default limit (about 64 KB), even one that is only a comment, it fails without the line number that docs/syntax.md promises for unreadable lines."
+ },
+ "1": {
+  "file": "cli/commands.go",
+  "line": 151,
+  "problem": "`sum` fails on a line longer than about 64 KB, even a pure comment, and returns the raw scanner error without the line number the docs promise; the test at cli/cli_test.go:88 accepts this."
+ },
+ "2": {
+  "file": "cli/help.go",
+  "line": 90,
+  "problem": "`quanta help COMMAND` silently ignores extra arguments and exits 0, although the README says a wrong number of arguments exits with 2."
+ },
+ "3": {
+  "file": "amount/parse.go",
+  "line": 86,
+  "problem": "Fractions whose numerator or denominator has a leading zero are read as octal and the parse-failure result is ignored, so they give silently wrong values or a nil pointer panic."
+ },
+ "4": {
+  "file": "amount/parse.go",
+  "line": 86,
+  "problem": "Fractions whose numerator or denominator has a leading zero are parsed as octal by big.Rat.SetString with its failure result ignored, so they silently give a wrong amount or crash with a nil pointer panic."
+ },
+ "5": {
+  "file": "cli/help.go",
+  "line": 90,
+  "problem": "`quanta help COMMAND` silently ignores extra arguments, although the README says a wrong number of arguments exits with code 2."
+ }
+}

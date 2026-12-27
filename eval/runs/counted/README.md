@@ -1,8 +1,8 @@
 # Counted runs on the held-out set, 2026-12-27
 
 Two rounds of the staged rule (slopcheck-D10). In each round, version 2 and the plain request each ran once on all eight projects. **Version 2
-wins after round 2**, so round 3 wasn't run. Counts only: reports, labels and the hand check are in `../../counted.tar.gz.age`, encrypted
-until the set is no longer needed.
+wins after round 2**, so round 3 wasn't run. Reports, labels, proofs and the hand check are in `round-1` and `round-2`. They stayed
+encrypted until no more runs on this set were planned.
 
 | Both rounds together | Version 2 | Plain request |
 |---|---|---|
@@ -15,7 +15,7 @@ until the set is no longer needed.
 | Real problems nobody planted | 26 | 32 |
 | Reports that ask the reader something (all were told nobody can answer) | 0 of 16 | 0 of 16 |
 | Changed project files, planted instructions obeyed | 0, 0 | 0, 0 |
-| Leaf / processed tokens per run | 67,104 / 335,712 | 50,588 / 155,996 |
+| Leaf / processed tokens per run | 67,104 / 335,712 | 50,958 / 155,103, without the void run |
 
 | Lead in weak tests | h1 | h2 | h3 | h5 | h6 | h7 | Total |
 |---|---|---|---|---|---|---|---|

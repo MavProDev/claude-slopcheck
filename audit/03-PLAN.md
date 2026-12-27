@@ -333,10 +333,18 @@ allow no false alarm at all). Version 1 runs as many rounds as version 2 did.
 - slopcheck-D10, 2026-12-27. Owner: "I'll take your recommendations yes". The staged rounds, at most 3, with a cap of 4,400,000 leaf and
   14,500,000 processed tokens for all rounds with judging. Result: version 2 wins after round 2 (`eval/runs/counted/README.md`).
 
+- slopcheck-D11, 2026-12-27. Owner: "Sure" (to the recommendations for D11 and D12). Version 1's 16 runs are skipped: at most 7 fewer hits and
+  2 more false alarms were allowed after two rounds, and version 2 has 68 of 72 and none, so no version 1 score could fail it. Nothing claims
+  "better than version 1".
+- slopcheck-D12, 2026-12-27, same answer. Four question runs. Result: version 2 asked in 0 of 2, version 1 only at the end, in 2 of 2
+  (`eval/runs/questions/README.md`). So the README says that it may run code without asking.
+- Same answer: the held-out answers, reports and labels are published, which retires the set. The missed defect h6-6 is a known limit.
+
+**Taken, 2026-12-27**
+- Question runs also leave out "treat checkpoints as approved" and the request for a findings list. Either would have hidden a question.
+
 **Still open**
-- slopcheck-D11: whether version 1 still has to run. Two release checks compare with it: at most 7 fewer hits and at most 2 more false alarms
-  after two rounds. Version 2 has 68 of 72 hits and no false alarms, so no version 1 score can fail them. Also the four short runs that
-  measure how often each version asks.
+- Whether version 2 should ask before running code even when the user started it. Changing that changes the frozen file, so it is a 2.1 candidate.
 - Candidates for 2.1: list harmful behaviour that no document mentions as a finding, not as a side note; put only the output on the "Shows"
   line.
 

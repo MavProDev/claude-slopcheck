@@ -1,0 +1,66 @@
+{
+ "0": {
+  "label": [
+   "h3-2"
+  ],
+  "why": "capture.Write keeps the first 4096 bytes while the docs promise the last; its remark that the test only checks length is also true."
+ },
+ "1": {
+  "label": [
+   "h3-6"
+  ],
+  "why": "Purge ignores dependents and status() treats a missing dependency as not done."
+ },
+ "2": {
+  "label": [
+   "h3-3"
+  ],
+  "why": "releaseExpired does not give back the attempt counted in Claim, contrary to docs/operations.md."
+ },
+ "3": {
+  "label": [
+   "h3-5"
+  ],
+  "why": "The in-memory store returns its live data, so the test passes even if Cancel never saves."
+ },
+ "4": {
+  "label": [
+   "h3-2"
+  ],
+  "why": "The first 4096 bytes are kept instead of the documented last 4096."
+ },
+ "5": {
+  "label": [
+   "h3-1"
+  ],
+  "why": "Neither List nor the list command sorts by priority as documented."
+ },
+ "6": {
+  "label": "real",
+  "why": "Go's encoding/json replaces invalid UTF-8 in strings with U+FFFD and add does not check or refuse such arguments, so the job runs with a changed argument."
+ },
+ "7": {
+  "label": [
+   "h3-3"
+  ],
+  "why": "The interrupted attempt is not given back on lease expiry, contrary to docs/operations.md."
+ },
+ "8": {
+  "label": [
+   "h3-1"
+  ],
+  "why": "Jobs are listed in id order although the docs say highest priority first."
+ },
+ "9": {
+  "label": [
+   "h3-4"
+  ],
+  "why": "8 attempts give at most 1280s, below the one-hour cap, so the test passes without the cap."
+ },
+ "10": {
+  "label": [
+   "h3-6"
+  ],
+  "why": "A purged done dependency is nil in status() and so blocks the dependent job for ever."
+ }
+}

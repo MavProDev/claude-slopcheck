@@ -1,0 +1,10 @@
+{
+ "29": {
+  "shows": true,
+  "why": "It runs the real sum command on a line whose excess is only a comment, and the output is a bare \"token too long\" error with no line number, although docs/syntax.md says comments are skipped and unreadable lines are named (a cli test does expect the rejection itself, but not the missing line number)."
+ },
+ "30": {
+  "shows": true,
+  "why": "The changed copy really prints wrong sizes (nm as 0 m, tsp as 0.004929 l) where exact sizes are promised, and the whole test suite still passes because TestUnits checks only the line count and the minute row."
+ }
+}

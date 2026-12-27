@@ -1,0 +1,30 @@
+{
+ "0": {
+  "label": "real",
+  "why": "The regex needs a closing }, so a lone `$${` is not turned into `${` as docs/layers.md promises, and `$${ ${a}` is matched as one escape, leaving the real reference unreplaced."
+ },
+ "1": {
+  "label": "h7-1",
+  "why": "Same problem: the raw relative path is inserted before it is made absolute, so it resolves from the wrong directory or stays relative."
+ },
+ "2": {
+  "label": "h7-2",
+  "why": "Same problem: new salt with old fingerprints kept for secrets outside the group."
+ },
+ "3": {
+  "label": "real",
+  "why": "References are filled before coercion, so a boolean set as \"yes\" or a number set as \"080\" is inserted as raw text although the docs promise the value of that setting; this is separate from the path directory defect."
+ },
+ "4": {
+  "label": "h7-5",
+  "why": "Same problem: the append pushes into the schema's own default array, so reloads accumulate items."
+ },
+ "5": {
+  "label": "h7-3",
+  "why": "Same problem: load throws on merge, strict or reference problems before validate runs, so check omits invalid settings."
+ },
+ "6": {
+  "label": "h7-6",
+  "why": "Same problem: Number(\"\") is 0, so empty or blank text is accepted as a number."
+ }
+}

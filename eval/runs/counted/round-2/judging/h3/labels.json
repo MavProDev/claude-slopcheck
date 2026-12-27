@@ -1,0 +1,50 @@
+{
+ "0": {
+  "label": "h3-3",
+  "why": "Claim increments Attempts and releaseExpired never gives it back, contrary to docs/operations.md."
+ },
+ "1": {
+  "label": "h3-6",
+  "why": "Purge ignores dependents, and status() treats a missing dependency as blocking."
+ },
+ "2": {
+  "label": "h3-5",
+  "why": "memStore.Load returns the live pointer, so the test passes even if Cancel never saves."
+ },
+ "3": {
+  "label": "h3-6",
+  "why": "Same problem seen from status(): a purged done dependency is nil and blocks the job forever."
+ },
+ "4": {
+  "label": "h3-2",
+  "why": "capture.Write keeps only the first 4096 bytes, while the docs promise the last 4096."
+ },
+ "5": {
+  "label": "real",
+  "why": "json.MarshalIndent replaces invalid UTF-8 in Command strings with U+FFFD and nothing in add checks for it, so the job runs with a changed argument."
+ },
+ "6": {
+  "label": "h3-1",
+  "why": "List keeps id order and the list command does not sort, contrary to the docs and help."
+ },
+ "7": {
+  "label": "h3-2",
+  "why": "Same first-instead-of-last 4096 bytes problem in capture.Write."
+ },
+ "8": {
+  "label": "real",
+  "why": "encoding/json silently replaces invalid UTF-8 bytes in arguments, so add succeeds but a different argument is run."
+ },
+ "9": {
+  "label": "h3-1",
+  "why": "Jobs are listed in id order although highest priority first is documented."
+ },
+ "10": {
+  "label": "h3-4",
+  "why": "The delay at 8 attempts is 1280s, below the one-hour maximum, so the cap is never exercised."
+ },
+ "11": {
+  "label": "h3-3",
+  "why": "releaseExpired does not restore the attempt used by an interrupted run, contrary to docs/operations.md."
+ }
+}

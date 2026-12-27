@@ -1,0 +1,37 @@
+{
+ "0": {
+  "file": "src/interpolate.js",
+  "line": 3,
+  "problem": "The `$${` escape is only recognised when a closing `}` follows, and then swallows everything up to it, so a lone `$${` stays unchanged and a real reference after it is not replaced."
+ },
+ "1": {
+  "file": "src/interpolate.js",
+  "line": 40,
+  "problem": "A reference to a relative `path` setting inserts the unresolved text, so the result is resolved against the referring setting's directory (or stays relative in a string) instead of the directory of the file that set the path."
+ },
+ "2": {
+  "file": "src/snapshot.js",
+  "line": 46,
+  "problem": "`save --only` creates a new random salt but copies the old secret fingerprints made with the previous salt, so every unchanged secret outside the group is later reported as changed."
+ },
+ "3": {
+  "file": "src/interpolate.js",
+  "line": 40,
+  "problem": "References to boolean and number settings insert the raw source text rather than the setting's actual typed value, because references are resolved before coercion."
+ },
+ "4": {
+  "file": "src/merge.js",
+  "line": 46,
+  "problem": "Appending with `+` pushes into the existing array, which is the schema's own default array (and the saved `initial` value), so `reload()` accumulates duplicates and a later `null` does not bring back the default."
+ },
+ "5": {
+  "file": "src/index.js",
+  "line": 80,
+  "problem": "`load` throws on merge, strict or reference problems before calling `validate`, so `check` does not list all invalid settings in one run as documented."
+ },
+ "6": {
+  "file": "src/validate.js",
+  "line": 14,
+  "problem": "Empty or whitespace-only text is accepted as the number 0, because `Number(\"\")` is 0, instead of being rejected as not a number."
+ }
+}

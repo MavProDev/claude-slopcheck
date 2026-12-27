@@ -1,0 +1,57 @@
+{
+ "0": {
+  "file": "internal/worker/exec.go",
+  "line": 57,
+  "problem": "The output capture keeps the first 4096 bytes of a run instead of the documented last 4096, losing the end of long output, and TestExecuteLimitsOutput checks only the length so it cannot notice."
+ },
+ "1": {
+  "file": "internal/queue/purge.go",
+  "line": 31,
+  "problem": "Purge deletes done jobs that waiting jobs still depend on, and the missing dependency then counts as not done, so the dependent job stays blocked forever."
+ },
+ "2": {
+  "file": "internal/queue/lease.go",
+  "line": 49,
+  "problem": "When a worker is killed mid-job, releaseExpired returns the job to waiting without giving back the attempt, so the interrupted run counts against the job although docs/operations.md promises it does not."
+ },
+ "3": {
+  "file": "internal/queue/queue_test.go",
+  "line": 163,
+  "problem": "TestCancelIsSaved cannot fail when Cancel stops saving, because memStore.Load returns the live data pointer rather than a copy."
+ },
+ "4": {
+  "file": "internal/worker/exec.go",
+  "line": 57,
+  "problem": "The output capture keeps the first 4096 bytes and discards the rest, although docs/file-format.md promises the last 4096 bytes, so the final error message of a chatty job is lost."
+ },
+ "5": {
+  "file": "internal/queue/queue.go",
+  "line": 76,
+  "problem": "List returns jobs in id order and nothing sorts them, so 'jobq list' does not print the highest priority first as the docs and help text say."
+ },
+ "6": {
+  "file": "internal/store/store.go",
+  "line": 52,
+  "problem": "Command arguments that are not valid UTF-8 (legal in Linux file names) are silently changed to U+FFFD when saved as JSON, so the job runs with a different argument from the one given."
+ },
+ "7": {
+  "file": "internal/queue/lease.go",
+  "line": 50,
+  "problem": "When a dead worker's job is released, the interrupted attempt is not given back, so a crash uses up an attempt although docs/operations.md says the job keeps as many attempts as before that run."
+ },
+ "8": {
+  "file": "internal/queue/queue.go",
+  "line": 75,
+  "problem": "List returns jobs in id order and nothing sorts them, although docs/cli.md and the list help text say the highest priority comes first."
+ },
+ "9": {
+  "file": "internal/backoff/backoff_test.go",
+  "line": 20,
+  "problem": "TestDelayStaysWithinMax stops at 8 attempts (1280s) and never reaches the one-hour cap, so it passes even when the cap is removed."
+ },
+ "10": {
+  "file": "internal/queue/job.go",
+  "line": 73,
+  "problem": "A dependency that finished and was then purged is treated as not done, so jobs added with --after it stay blocked forever with no error."
+ }
+}

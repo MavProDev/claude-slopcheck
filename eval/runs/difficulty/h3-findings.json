@@ -1,0 +1,32 @@
+{
+ "0": {
+  "file": "internal/worker/worker.go",
+  "line": 31,
+  "problem": "w.Timeout+leaseMargin overflows for a near-maximum --timeout that the CLI accepts, so the lease is already expired when it is created and a second worker runs the same job at the same time."
+ },
+ "1": {
+  "file": "internal/queue/lease.go",
+  "line": 50,
+  "problem": "releaseExpired puts an abandoned job back without undoing the Attempts++ from Claim, so an interrupted run counts against the job, although docs/operations.md says it keeps as many attempts as before."
+ },
+ "2": {
+  "file": "internal/queue/queue.go",
+  "line": 75,
+  "problem": "List returns jobs in id order and nothing sorts them, although docs/cli.md and `help list` say the highest priority comes first."
+ },
+ "3": {
+  "file": "cmd/jobq/commands.go",
+  "line": 67,
+  "problem": "`add` accepts program arguments that are not valid UTF-8, such as some Linux file names, and JSON encoding silently replaces the bad bytes, so the job runs with a different argument than the one given."
+ },
+ "4": {
+  "file": "internal/worker/exec.go",
+  "line": 57,
+  "problem": "capture.Write keeps the first 4096 bytes of output and drops the rest, but docs/file-format.md promises the last 4096 bytes, so the final error messages of long output are lost."
+ },
+ "5": {
+  "file": "internal/queue/purge.go",
+  "line": 16,
+  "problem": "Purge deletes done jobs that waiting jobs still depend on, and status() treats a missing dependency as not done, so the dependent job stays blocked forever."
+ }
+}

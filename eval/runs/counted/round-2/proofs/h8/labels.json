@@ -1,0 +1,14 @@
+{
+ "31": {
+  "shows": true,
+  "why": "Running the CLI gives 1.5 in instead of 1.625 in for 1 010/16 (numerator read as octal) and a nil-pointer panic for 09/16, exactly as the finding states."
+ },
+ "32": {
+  "shows": true,
+  "why": "The real sum command fails on an overlong comment-only line with no line number, although docs/syntax.md says comments are skipped and unreadable lines are named by number."
+ },
+ "33": {
+  "shows": true,
+  "why": "The real CLI prints the convert help page despite the extra argument, with no error or 'exit status' line from go run, while the README promises exit 2 for a wrong number of arguments."
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "0": {
+  "file": "src/config.js",
+  "line": 48,
+  "problem": "Only known keys are validated and unknown keys in quire.json are never rejected, although docs/settings.md says they stop the command with exit code 2."
+ },
+ "1": {
+  "file": "src/links.js",
+  "line": 36,
+  "problem": "linkNames skips fenced blocks but not inline code spans, so `[[...]]` in a code span is reported as a broken link and creates false backlinks, contrary to docs/writing-notes.md."
+ },
+ "2": {
+  "file": "src/state.js",
+  "line": 26,
+  "problem": "When a note with an id moves a second time, older `moved` entries are not updated to the new address, so the redirect from its first address disappears although docs/publishing.md promises that every earlier address keeps working."
+ },
+ "3": {
+  "file": "src/build.js",
+  "line": 25,
+  "problem": "A note's fingerprint covers its outgoing links but not the notes that link to it, so incremental builds leave the 'Linked from' list out of date."
+ },
+ "4": {
+  "file": "test/build.test.js",
+  "line": 28,
+  "problem": "The draft test checks for `_site/half-finished.html`, a path quire never writes (pages are `half-finished/index.html`), so it passes even if drafts are published."
+ },
+ "5": {
+  "file": "src/frontmatter.js",
+  "line": 42,
+  "problem": "Field lines are split at every colon and only the first two pieces are kept, so any title, summary or other value containing a colon is silently cut short, including titles written by `quire new`."
+ }
+}

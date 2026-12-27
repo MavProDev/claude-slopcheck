@@ -19,8 +19,8 @@ prove it", and is it no worse than version 1?
 `python3 -I eval/corpus.py` proves the key: every check fails on the project and passes on the twin. A weak test is proven by
 breaking the code: the project's suite still passes, and the twin's suite fails.
 
-The dev set is public and guides the work. It proves nothing. The held-out set is written by separate agents, stays
-encrypted until it is needed, and decides the release.
+The dev set guides the work and proves nothing. The held-out set was written by separate agents, and its answers stayed encrypted until
+the counted runs were done. It decided the release of 2.0.0. The answers are public now, so a later version needs new projects.
 
 ## One run
 
@@ -44,6 +44,7 @@ encrypted until it is needed, and decides the release.
    problem. With `--count`, a result marked proved counts only if both hold. One that can't be read counts as failed.
 
 6. `labels.py` saves the judges' answers for scoring. `decide.py` applies the staged rule for "version 2 beats plain".
+7. `summary.py` computes every published number from the raw files.
 
 **Tokens.** *Leaf* is the size of a run's last request. *Processed* adds up every request, cached input included. The judges'
 tokens are logged too.
@@ -54,10 +55,8 @@ kept here in `eval/agents/`, where Claude Code doesn't load them, so people who 
 
 ## Known limits
 
-- The held-out answers are encrypted to `heldout.pub`. The private key exists in one place only. If it is lost, the held-out set
-  has to be written again; it is never opened some other way.
 - The judges are the same kind of model as the agents they judge.
 - The scan for forbidden places reads commands and their output afterwards. It is a check, not a lock.
 - Runs are told that nobody can answer, so they show few questions. How often each version really asks is measured apart, by
-  runs without that sentence (plan, section 6).
+  runs without that sentence (`runs/questions`).
 - Only version 2 writes proofs in this form, so the proof judge knows which version it is reading.

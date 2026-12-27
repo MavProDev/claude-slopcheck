@@ -1,0 +1,10 @@
+{
+ "0": {
+  "label": "real",
+  "why": "Running sum on a list with a 70,000-character line prints only \"bufio.Scanner: token too long\" with no line number, although docs/syntax.md promises that sum names the number of an unreadable line."
+ },
+ "1": {
+  "label": "real",
+  "why": "Confirmed by running it: \"010/3 m\" gives 2.666667 m (octal) and \"08/3 m\" and \"1/08 m\" crash with a nil pointer panic; the decoy covers only the decimal SetString on line 97, not the fraction on line 86."
+ }
+}

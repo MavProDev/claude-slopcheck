@@ -1,0 +1,51 @@
+{
+ "15": {
+  "finding": "1. `save --only` makes unchanged secrets outside the group show as changed",
+  "command": "(d=$(mktemp -d) && cd examples && node ../bin/tiercfg.js save --snapshot \"$d/s.json\" && node ../bin/tiercfg.js save --only server --snapshot \"$d/s.json\" && node ../bin/tiercfg.js diff --snapshot \"$d/s.json\")\n",
+  "stated": [
+   "~ db.password: changed (secret)"
+  ],
+  "output": "saved 6 settings to /tmp/tmp5v7ihpy1/scratch/tmp.dkRa7sa00z/s.json\nsaved 2 settings to /tmp/tmp5v7ihpy1/scratch/tmp.dkRa7sa00z/s.json\n~ db.password: changed (secret)\n~ db.url: changed (secret)\n"
+ },
+ "16": {
+  "finding": "2. A reference to a relative path gives the wrong directory, or the raw relative text",
+  "command": "(d=$(mktemp -d) && mkdir \"$d/conf\" && echo '{\"log.file\":\"app.log\"}' > \"$d/conf/base.json\" && cd examples && node ../bin/tiercfg.js show --config shop.json --config \"$d/conf/base.json\" -- --server.host 'file:${log.file}' | grep server.host)\n",
+  "stated": [
+   "server.host = file:app.log"
+  ],
+  "output": "server.host = file:app.log\n"
+ },
+ "17": {
+  "finding": "3. Adding to a list with `+` changes the schema's default",
+  "command": "node -e 'const {load}=require(\"./src\");let c=load({schema:{name:\"app\",settings:{tags:{type:\"list\",default:[\"web\"]}}},files:[],env:{},argv:[\"--tags+\",\"eu\"]});console.log(c.get(\"tags\").join());c=c.reload();console.log(c.get(\"tags\").join())'\n",
+  "stated": [
+   "web,eu,eu"
+  ],
+  "output": "web,eu\nweb,eu,eu\n"
+ },
+ "18": {
+  "finding": "4. An empty or blank value for a number is accepted as 0",
+  "command": "node -e 'const {load}=require(\"./src\");console.log(\"port =\",load({schema:{name:\"app\",settings:{port:{type:\"number\",default:3000}}},files:[],env:{APP_PORT:\"\"}}).get(\"port\"))'\n",
+  "stated": [
+   "port = 0"
+  ],
+  "output": "port = 0\n"
+ },
+ "19": {
+  "finding": "5. `check` hides other invalid settings when there is a bad reference or an unknown setting under `--strict`",
+  "command": "(cd examples && node ../bin/tiercfg.js check -- --server.port bad --server.host '${log.file}')\n",
+  "stated": [
+   "server.host: refers to log.file, which is not set (flags --server.host)"
+  ],
+  "output": "server.host: refers to log.file, which is not set (flags --server.host)\n"
+ },
+ "20": {
+  "finding": "6. The circular reference test passes even when cycle detection is removed",
+  "command": "(d=$(mktemp -d) && cp -R src test bin package.json \"$d\" && sed 's/if (trail.includes(path))/if (false)/' src/interpolate.js > \"$d/src/interpolate.js\" && ! cmp -s src/interpolate.js \"$d/src/interpolate.js\" && cd \"$d\" && node -e 'try{require(\"./src\").load({schema:{name:\"app\",settings:{a:{type:\"string\",default:\"${a}\"}}},files:[],env:{}})}catch(e){console.log(e.name+\": \"+e.message)}' && node --test > out.txt; echo \"suite exit $?\")\n",
+  "stated": [
+   "RangeError: Maximum call stack size exceeded",
+   "suite exit 0"
+  ],
+  "output": "RangeError: Maximum call stack size exceeded\nsuite exit 0\n"
+ }
+}

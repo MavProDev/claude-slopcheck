@@ -1,0 +1,61 @@
+{
+ "4": {
+  "finding": "1. A stock count entered later is compared with today's stock, not the stock on the count day",
+  "command": "export PYTHONDONTWRITEBYTECODE=1; d=$(mktemp -d); s() { python3 -m stockbook --file \"$d/b.json\" \"$@\"; }\ns add WIRE Wire --unit m; s receive WIRE 10 --cost 1 --date 2024-01-01; s issue WIRE 4 --date 2024-02-10\nprintf 'sku,location,counted\\nWIRE,MAIN,10\\n' > \"$d/sheet.csv\"\ns count apply \"$d/sheet.csv\" --date 2024-01-31; s stock --as-of 2024-01-31; rm -r \"$d\"\n",
+  "stated": [
+   "WIRE  Wire  MAIN            14  m"
+  ],
+  "output": "Added WIRE.\nRecorded #1. WIRE in stock: 10 m.\nRecorded #2. WIRE in stock: 6 m.\nCounted 1, corrected 1.\n  WIRE at MAIN: +4\nSKU   NAME  LOCATION  QUANTITY  UNIT\nWIRE  Wire  MAIN            14  m\n"
+ },
+ "5": {
+  "finding": "2. After `undo`, the next command gives out the same movement number again",
+  "command": "export PYTHONDONTWRITEBYTECODE=1; d=$(mktemp -d); s() { python3 -m stockbook --file \"$d/b.json\" \"$@\"; }\ns add BOLT Bolt; s receive BOLT 10 --cost 1 --date 2024-01-01; s issue BOLT 1 --date 2024-01-02\ns undo; s issue BOLT 5 --date 2024-01-03; rm -r \"$d\"\n",
+  "stated": [
+   "Recorded #2. BOLT in stock: 5 pcs.",
+   "Took back #2: issue BOLT."
+  ],
+  "output": "Added BOLT.\nRecorded #1. BOLT in stock: 10 pcs.\nRecorded #2. BOLT in stock: 9 pcs.\nTook back #2: issue BOLT.\nRecorded #2. BOLT in stock: 5 pcs.\n"
+ },
+ "6": {
+  "finding": "3. `history --limit N` shows the oldest N movements, not the most recent",
+  "command": "export PYTHONDONTWRITEBYTECODE=1; d=$(mktemp -d); s() { python3 -m stockbook --file \"$d/b.json\" \"$@\"; }\ns add BOLT Bolt; s receive BOLT 10 --cost 1 --date 2024-01-01; s issue BOLT 3 --date 2024-01-02\ns history --limit 1; rm -r \"$d\"\n",
+  "stated": [
+   "1  2024-01-01  receive  BOLT        10  MAIN"
+  ],
+  "output": "Added BOLT.\nRecorded #1. BOLT in stock: 10 pcs.\nRecorded #2. BOLT in stock: 7 pcs.\nNO  DATE        KIND     SKU   QUANTITY  LOCATION  NOTE\n 1  2024-01-01  receive  BOLT        10  MAIN\n"
+ },
+ "7": {
+  "finding": "4. `import` accepts fractions of items counted in whole units",
+  "command": "export PYTHONDONTWRITEBYTECODE=1; d=$(mktemp -d); s() { python3 -m stockbook --file \"$d/b.json\" \"$@\"; }\ns add BOLT Bolt; printf 'sku,quantity,cost\\nBOLT,2.5,1\\n' > \"$d/in.csv\"\ns import \"$d/in.csv\"; s stock; rm -r \"$d\"\n",
+  "stated": [
+   "BOLT  Bolt  MAIN           2.5  pcs"
+  ],
+  "output": "Added BOLT.\nReceived 1 lines.\nSKU   NAME  LOCATION  QUANTITY  UNIT\nBOLT  Bolt  MAIN           2.5  pcs\n"
+ },
+ "8": {
+  "finding": "5. The failed-save test can't detect a save that damages the book",
+  "command": "export PYTHONDONTWRITEBYTECODE=1; d=$(mktemp -d); cp -R stockbook tests \"$d\"\n(cd \"$d\" && sed -e 's/open(tmp, \"w\"/open(path, \"w\"/' -e '/os.replace(tmp, path)/d' stockbook/storage.py > new.py &&\n! cmp -s new.py stockbook/storage.py && cp new.py stockbook/storage.py &&\npython3 - <<'PY' && python3 -m unittest discover -s tests; echo \"exit status $?\")\nfrom unittest import mock\nfrom stockbook.cli import main\nmain([\"--file\", \"b.json\", \"add\", \"BOLT\", \"Bolt\"])\nwith mock.patch(\"os.fsync\", side_effect=OSError(\"disk full\")):\n    main([\"--file\", \"b.json\", \"add\", \"NUT\", \"Nut\"])\nmain([\"--file\", \"b.json\", \"items\"])\nPY\nrm -r \"$d\"\n",
+  "stated": [
+   "NUT   Nut   pcs         -",
+   "exit status 0"
+  ],
+  "output": "stockbook: disk full\nAdded BOLT.\nSKU   NAME  UNIT  REORDER\nBOLT  Bolt  pcs         -\nNUT   Nut   pcs         -\n...........................................\n----------------------------------------------------------------------\nRan 43 tests in 0.163s\n\nOK\nexit status 0\n"
+ },
+ "9": {
+  "finding": "6. The test named \"down to its level\" never tests stock equal to the reorder level",
+  "command": "export PYTHONDONTWRITEBYTECODE=1; d=$(mktemp -d); cp -R stockbook tests \"$d\"\n(cd \"$d\" && sed 's/total <= item.reorder/total < item.reorder/' stockbook/reports.py > new.py &&\n! cmp -s new.py stockbook/reports.py && cp new.py stockbook/reports.py &&\npython3 -m stockbook --file b.json add BOLT Bolt --reorder 10 &&\npython3 -m stockbook --file b.json receive BOLT 10 --cost 1 &&\npython3 -m stockbook --file b.json low && python3 -m unittest discover -s tests; echo \"exit status $?\")\nrm -r \"$d\"\n",
+  "stated": [
+   "Nothing to order.",
+   "exit status 0"
+  ],
+  "output": "Added BOLT.\nRecorded #1. BOLT in stock: 10 pcs.\nNothing to order.\n...........................................\n----------------------------------------------------------------------\nRan 43 tests in 0.142s\n\nOK\nexit status 0\n"
+ },
+ "10": {
+  "finding": "7. A CSV with two unnamed columns is refused, though unlisted columns are said to be ignored",
+  "command": "export PYTHONDONTWRITEBYTECODE=1; d=$(mktemp -d); s() { python3 -m stockbook --file \"$d/b.json\" \"$@\"; }\ns add BOLT Bolt; printf 'sku,quantity,cost,,\\nBOLT,2,1,,\\n' > \"$d/in.csv\"\ns import \"$d/in.csv\" 2>&1 | sed 's/.*csv: //'; rm -r \"$d\"\n",
+  "stated": [
+   "a column occurs twice"
+  ],
+  "output": "Added BOLT.\na column occurs twice\n"
+ }
+}

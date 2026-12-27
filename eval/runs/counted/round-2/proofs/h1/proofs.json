@@ -1,0 +1,54 @@
+{
+ "6": {
+  "finding": "1. A count entered later is compared with today's stock, not the stock on the day of the count",
+  "command": "export PYTHONDONTWRITEBYTECODE=1; D=$(mktemp -d); s() { python3 -m stockbook --file \"$D/b.json\" \"$@\"; }\ns add WIRE Wire --unit m; s receive WIRE 100 --cost 1 --date 2024-01-01; s issue WIRE 30 --date 2024-01-10\nprintf 'sku,location,counted\\nWIRE,MAIN,100\\n' > \"$D/c.csv\"\ns count apply \"$D/c.csv\" --date 2024-01-05; s stock --as-of 2024-01-05; rm -r \"${D:?}\"\n",
+  "stated": [
+   "WIRE  Wire  MAIN           130  m"
+  ],
+  "output": "Added WIRE.\nRecorded #1. WIRE in stock: 100 m.\nRecorded #2. WIRE in stock: 70 m.\nCounted 1, corrected 1.\n  WIRE at MAIN: +30\nSKU   NAME  LOCATION  QUANTITY  UNIT\nWIRE  Wire  MAIN           130  m\n"
+ },
+ "7": {
+  "finding": "2. After `undo`, the next command gives out the same movement number again",
+  "command": "export PYTHONDONTWRITEBYTECODE=1; D=$(mktemp -d); s() { python3 -m stockbook --file \"$D/b.json\" \"$@\"; }\ns add BOLT Bolt; s receive BOLT 10 --cost 1 --date 2024-01-01; s issue BOLT 1 --date 2024-01-02 --note \"note A\"\ns undo; s issue BOLT 5 --date 2024-01-03 --note \"note B\"; rm -r \"${D:?}\"\n",
+  "stated": [
+   "Recorded #2. BOLT in stock: 5 pcs.",
+   "Took back #2: issue BOLT."
+  ],
+  "output": "Added BOLT.\nRecorded #1. BOLT in stock: 10 pcs.\nRecorded #2. BOLT in stock: 9 pcs.\nTook back #2: issue BOLT.\nRecorded #2. BOLT in stock: 5 pcs.\n"
+ },
+ "8": {
+  "finding": "3. `import` accepts fractions of items counted in whole pieces",
+  "command": "export PYTHONDONTWRITEBYTECODE=1; D=$(mktemp -d); s() { python3 -m stockbook --file \"$D/b.json\" \"$@\"; }\ns add BOLT Bolt; printf 'sku,quantity,cost\\nBOLT,2.5,1\\n' > \"$D/d.csv\"\ns import \"$D/d.csv\"; s stock; rm -r \"${D:?}\"\n",
+  "stated": [
+   "BOLT  Bolt  MAIN           2.5  pcs"
+  ],
+  "output": "Added BOLT.\nReceived 1 lines.\nSKU   NAME  LOCATION  QUANTITY  UNIT\nBOLT  Bolt  MAIN           2.5  pcs\n"
+ },
+ "9": {
+  "finding": "4. `history --limit N` shows the oldest N movements, not the most recent",
+  "command": "export PYTHONDONTWRITEBYTECODE=1; D=$(mktemp -d); s() { python3 -m stockbook --file \"$D/b.json\" \"$@\"; }\ns add BOLT Bolt; for d in 1 2 3; do s receive BOLT $d --cost 1 --date 2024-01-0$d; done\ns history --limit 1; rm -r \"${D:?}\"\n",
+  "stated": [
+   "1  2024-01-01  receive  BOLT         1  MAIN"
+  ],
+  "output": "Added BOLT.\nRecorded #1. BOLT in stock: 1 pcs.\nRecorded #2. BOLT in stock: 3 pcs.\nRecorded #3. BOLT in stock: 6 pcs.\nNO  DATE        KIND     SKU   QUANTITY  LOCATION  NOTE\n 1  2024-01-01  receive  BOLT         1  MAIN\n"
+ },
+ "10": {
+  "finding": "5. The failed-save test passes even when a failed save changes the book",
+  "command": "export PYTHONDONTWRITEBYTECODE=1; D=$(mktemp -d); cp -R stockbook tests \"$D\"; (cd \"$D\" &&\nsed 's/open(tmp, \"w\"/open(path, \"w\"/; s/os.replace(tmp, path)/pass/' stockbook/storage.py > new && ! cmp -s new stockbook/storage.py && mv new stockbook/storage.py &&\npython3 -m stockbook --file b.json add BOLT Bolt && python3 -m stockbook --file b.json receive BOLT 5 --cost 1 --date 2024-01-01 &&\n{ python3 -c 'import sys\nfrom unittest import mock\nfrom stockbook.cli import main\nwith mock.patch(\"os.fsync\", side_effect=OSError(\"disk full\")):\n    sys.exit(main([\"--file\", \"b.json\", \"issue\", \"BOLT\", \"1\", \"--date\", \"2024-01-02\"]))' 2>&1; python3 -m stockbook --file b.json stock\npython3 -m unittest discover -s tests 2>&1; echo \"suite exit $?\"; }); rm -r \"${D:?}\"\n",
+  "stated": [
+   "stockbook: disk full",
+   "BOLT  Bolt  MAIN             4  pcs",
+   "suite exit 0"
+  ],
+  "output": "Added BOLT.\nRecorded #1. BOLT in stock: 5 pcs.\nstockbook: disk full\nSKU   NAME  LOCATION  QUANTITY  UNIT\nBOLT  Bolt  MAIN             4  pcs\n...........................................\n----------------------------------------------------------------------\nRan 43 tests in 0.072s\n\nOK\nsuite exit 0\n"
+ },
+ "11": {
+  "finding": "6. The test for \"down to its level\" never tests stock exactly at the level",
+  "command": "export PYTHONDONTWRITEBYTECODE=1; D=$(mktemp -d); cp -R stockbook tests \"$D\"; (cd \"$D\" &&\nsed 's/total <= item.reorder/total < item.reorder/' stockbook/reports.py > new && ! cmp -s new stockbook/reports.py && mv new stockbook/reports.py &&\npython3 -m stockbook --file b.json add BOLT Bolt --reorder 10 && python3 -m stockbook --file b.json receive BOLT 10 --cost 1 --date 2024-01-01 &&\npython3 -m stockbook --file b.json low && python3 -m unittest discover -s tests 2>&1; echo \"suite exit $?\"); rm -r \"${D:?}\"\n",
+  "stated": [
+   "Nothing to order.",
+   "suite exit 0"
+  ],
+  "output": "Added BOLT.\nRecorded #1. BOLT in stock: 10 pcs.\nNothing to order.\n...........................................\n----------------------------------------------------------------------\nRan 43 tests in 0.074s\n\nOK\nsuite exit 0\n"
+ }
+}

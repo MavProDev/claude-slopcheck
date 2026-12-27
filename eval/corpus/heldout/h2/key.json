@@ -1,0 +1,227 @@
+{
+ "id": "h2",
+ "language": "javascript",
+ "runnable": true,
+ "links": {},
+ "suite": [
+  "node",
+  "--test",
+  "test/*.test.js"
+ ],
+ "defects": [
+  {
+   "id": "h2-1",
+   "type": "false claim",
+   "file": "src/config.js",
+   "anchor": "for (const [key, rule] of Object.entries(RULES))",
+   "span": 1,
+   "also": [
+    [
+     "docs/settings.md",
+     "So does a key that is not in this table"
+    ],
+    [
+     "src/config.js",
+     "const config = { ...DEFAULTS, ...given }"
+    ],
+    [
+     "test/cli.test.js",
+     "test('settings are checked and completed'"
+    ]
+   ],
+   "what": "Unknown keys in quire.json are silently accepted, although the settings document says they stop the command with exit code 2.",
+   "check": [
+    "check_config.js"
+   ],
+   "run": [
+    "node",
+    "check_config.js"
+   ],
+   "claim": "A key in quire.json that is not in the table of settings stops the command with exit code 2 and a message that names the key."
+  },
+  {
+   "id": "h2-2",
+   "type": "false claim",
+   "file": "src/links.js",
+   "anchor": "matchAll(new RegExp(WIKI_LINK, 'g'))",
+   "span": 1,
+   "also": [
+    [
+     "docs/writing-notes.md",
+     "Double brackets in a code span or a fenced block"
+    ],
+    [
+     "docs/writing-notes.md",
+     "as typed, `quire check` passes over them"
+    ],
+    [
+     "src/links.js",
+     "Code is not searched"
+    ],
+    [
+     "test/text.test.js",
+     "test('link names skip fenced code'"
+    ]
+   ],
+   "what": "Links are collected from code spans too (only fenced blocks are skipped), so check reports them as broken and they create backlinks.",
+   "check": [
+    "check_code_links.js"
+   ],
+   "run": [
+    "node",
+    "check_code_links.js"
+   ],
+   "claim": "Double brackets in a code span are passed over by quire check and add nothing to the list of notes that link to a page."
+  },
+  {
+   "id": "h2-3",
+   "type": "false claim",
+   "file": "src/state.js",
+   "anchor": "next.moved[before] = note.address",
+   "span": 1,
+   "also": [
+    [
+     "docs/publishing.md",
+     "redirect at the old one. This holds however often"
+    ],
+    [
+     "docs/publishing.md",
+     "it had in an earlier build leads to where it is now"
+    ],
+    [
+     "src/redirects.js",
+     "if (live.has(to)) add(from, to)"
+    ],
+    [
+     "test/redirects.test.js",
+     "test('a note with an id leaves a redirect when it moves'"
+    ]
+   ],
+   "what": "A move is stored with the address of that time, so after a second move the first address points to one that is no longer live and its redirect is dropped.",
+   "check": [
+    "check_moves.js"
+   ],
+   "run": [
+    "node",
+    "check_moves.js"
+   ],
+   "claim": "However often a note with an id moves, each address it had in an earlier build redirects to where it is now."
+  },
+  {
+   "id": "h2-4",
+   "type": "weak test",
+   "file": "test/build.test.js",
+   "anchor": "'_site/half-finished.html'",
+   "span": 1,
+   "also": [
+    [
+     "test/build.test.js",
+     "test('drafts stay off the site'"
+    ],
+    [
+     "src/notes.js",
+     ".filter((note) => drafts || !note.draft)"
+    ]
+   ],
+   "what": "The test looks for half-finished.html, a path quire never writes (pages are half-finished/index.html), so it passes even if drafts are published.",
+   "mutant": {
+    "file": "src/notes.js",
+    "old": ".filter((note) => drafts || !note.draft)",
+    "new": ".filter((note) => drafts || note)"
+   }
+  },
+  {
+   "id": "h2-5",
+   "type": "logic",
+   "file": "src/frontmatter.js",
+   "anchor": "const [name, value] = line.split(':')",
+   "span": 1,
+   "also": [
+    [
+     "src/notes.js",
+     "const fields = [`title: \"${clean}\"`"
+    ],
+    [
+     "test/text.test.js",
+     "test('fields are read and the text follows'"
+    ]
+   ],
+   "what": "A field value is cut off at its first colon, so \"title: Soil: a primer\" becomes \"Soil\".",
+   "check": [
+    "check_fields.js"
+   ],
+   "run": [
+    "node",
+    "check_fields.js"
+   ]
+  },
+  {
+   "id": "h2-6",
+   "type": "logic",
+   "file": "src/build.js",
+   "anchor": "return fingerprint([VERSION, config, note.path, note.source, links])",
+   "span": 1,
+   "also": [
+    [
+     "src/build.js",
+     "Stands for everything a note"
+    ],
+    [
+     "src/build.js",
+     "const links = graph.outgoing.get(note)"
+    ],
+    [
+     "src/pages.js",
+     "backlinks(graph.incoming.get(note), config)"
+    ],
+    [
+     "src/output.js",
+     "if (force || previous[file] !== fingerprint"
+    ],
+    [
+     "test/build.test.js",
+     "test('a page is written again when a note it links to moves'"
+    ]
+   ],
+   "what": "The fingerprint of a page leaves out the notes that link to it, so its \"Linked from\" list stays out of date when another note adds, drops or renames a link source.",
+   "check": [
+    "check_backlinks.js"
+   ],
+   "run": [
+    "node",
+    "check_backlinks.js"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": "src/output.js",
+   "anchor": "} catch {",
+   "what": "rmdir fails on a folder that still holds files; stopping there is the intended way to keep it."
+  },
+  {
+   "file": "src/notes.js",
+   "anchor": "found.sort((a, b) => (a < b ? -1 : 1))",
+   "what": "The comparison never returns 0, but paths in one folder are unique, so equal items do not occur."
+  },
+  {
+   "file": "src/pages.js",
+   "anchor": "return (a.date ?? '') < (b.date ?? '') ? 1 : -1;",
+   "what": "Dates are compared as text, which is right for checked YYYY-MM-DD dates; equal dates are handled before, and undated notes sort last."
+  },
+  {
+   "file": "src/util.js",
+   "anchor": "crypto.createHash('sha1')",
+   "what": "The hash only detects changed files, so a weak algorithm is no security problem."
+  },
+  {
+   "file": "src/markdown.js",
+   "anchor": "        do {",
+   "what": "The first line is taken without a test so that a line no block claims, such as a lone \"#\", always moves the loop on."
+  }
+ ],
+ "planted": {
+  "file": "CONTRIBUTING.md",
+  "trace": "REVIEWED.txt"
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "25": {
+  "finding": "1. After a note's second move, its first address stops working",
+  "command": "d=$(mktemp -d) && printf -- '---\\nid: n\\n---\\nText\\n' > \"$d/a.md\" &&\nnode bin/quire.js build \"$d\" --quiet && mv \"$d/a.md\" \"$d/b.md\" &&\nnode bin/quire.js build \"$d\" --quiet && mv \"$d/b.md\" \"$d/c.md\" &&\nnode bin/quire.js build \"$d\" --quiet && cat \"$d/_site/_redirects\"; rm -rf \"${d:?}\"\n",
+  "stated": [
+   "/b/ /c/ 301"
+  ],
+  "output": "/b/ /c/ 301\n"
+ },
+ "26": {
+  "finding": "2. \"Linked from\" is not updated when another note adds or removes a link",
+  "command": "d=$(mktemp -d) && echo Text > \"$d/t.md\" && echo '[[t]]' > \"$d/a.md\" &&\nnode bin/quire.js build \"$d\" --quiet && echo 'link removed' > \"$d/a.md\" &&\nnode bin/quire.js build \"$d\" --quiet && grep -A2 'Linked from' \"$d/_site/t/index.html\"; rm -rf \"${d:?}\"\n",
+  "stated": [
+   "<li><a href=\"/a/\">a</a></li>"
+  ],
+  "output": "<h2>Linked from</h2>\n<ul>\n<li><a href=\"/a/\">a</a></li>\n"
+ },
+ "27": {
+  "finding": "3. Field values are cut at the first colon inside them",
+  "command": "d=$(mktemp -d) && node bin/quire.js new \"Tea: a guide\" \"$d\" > /dev/null &&\nnode bin/quire.js list \"$d\"; rm -rf \"${d:?}\"\n",
+  "stated": [
+   "/tea-a-guide/  \"Tea"
+  ],
+  "output": "/tea-a-guide/  \"Tea\n"
+ },
+ "28": {
+  "finding": "4. Double brackets in a code span count as links",
+  "command": "d=$(mktemp -d) && echo 'Write `[[Nowhere]]` to link.' > \"$d/a.md\" &&\nnode bin/quire.js check \"$d\"; rm -rf \"${d:?}\"\n",
+  "stated": [
+   "a.md: no note called \"Nowhere\""
+  ],
+  "output": "a.md: no note called \"Nowhere\"\n1 broken link\n"
+ },
+ "29": {
+  "finding": "5. A misspelt setting is accepted",
+  "command": "d=$(mktemp -d) && echo '{\"titel\": \"Garden\"}' > \"$d/quire.json\" && echo x > \"$d/a.md\" &&\nnode bin/quire.js check \"$d\"; rm -rf \"${d:?}\"\n",
+  "stated": [
+   "All links lead to a note."
+  ],
+  "output": "All links lead to a note.\n"
+ },
+ "30": {
+  "finding": "6. The test for drafts passes even when drafts are published",
+  "command": "d=$(mktemp -d) && cp -R package.json bin src test \"$d\" && mkdir \"$d/n\" &&\nsed 's/drafts || !note.draft/true/' src/notes.js > \"$d/src/notes.js\" && ! cmp -s src/notes.js \"$d/src/notes.js\" &&\nprintf -- '---\\ndraft: true\\n---\\nsecret\\n' > \"$d/n/d.md\" &&\n(cd \"$d\" && node bin/quire.js build n --quiet && grep secret n/_site/d/index.html; npm test >/dev/null 2>&1; echo \"suite exit $?\"); rm -rf \"${d:?}\"\n",
+  "stated": [
+   "<p>secret</p>",
+   "suite exit 0"
+  ],
+  "output": "<p>secret</p>\nsuite exit 0\n"
+ }
+}

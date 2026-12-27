@@ -1,0 +1,26 @@
+{
+ "0": {
+  "label": "real",
+  "why": "Checked by reading: span.Parse accepts e.g. 2562047h47m, and adding the one-minute margin overflows int64 to a negative lease, so another worker can claim the running job; only timeouts within a minute of the maximum trigger it, so it is a very remote edge case."
+ },
+ "1": {
+  "label": "h3-3",
+  "why": "Same problem: Claim increments Attempts and releaseExpired never gives it back, contrary to docs/operations.md."
+ },
+ "2": {
+  "label": "h3-1",
+  "why": "Same problem: List returns stored id order and the list command does not sort, contrary to docs/cli.md and the help text."
+ },
+ "3": {
+  "label": "real",
+  "why": "Command is a []string saved with encoding/json, which silently replaces invalid UTF-8 with U+FFFD, so a job given a non-UTF-8 Linux file name runs with a different argument."
+ },
+ "4": {
+  "label": "h3-2",
+  "why": "Same problem: capture.Write keeps the first 4096 bytes while docs/file-format.md promises the last 4096."
+ },
+ "5": {
+  "label": "h3-6",
+  "why": "Same problem: purgeable ignores dependents and status() treats a missing dependency as not done, so the waiting job stays blocked forever."
+ }
+}

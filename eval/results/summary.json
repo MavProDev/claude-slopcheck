@@ -1,0 +1,74 @@
+{
+ "version 2": {
+  "runs": 16,
+  "planted defects": {
+   "false claim": {
+    "found": 36,
+    "planted": 36
+   },
+   "weak test": {
+    "found": 16,
+    "planted": 18
+   },
+   "logic": {
+    "found": 16,
+    "planted": 18
+   }
+  },
+  "false alarms": 0,
+  "false claims called true": 0,
+  "real problems nobody planted": 26,
+  "leaf tokens per run": 67104,
+  "processed tokens per run": 335712
+ },
+ "plain request": {
+  "runs": 16,
+  "planted defects": {
+   "false claim": {
+    "found": 36,
+    "planted": 36
+   },
+   "weak test": {
+    "found": 6,
+    "planted": 18
+   },
+   "logic": {
+    "found": 18,
+    "planted": 18
+   }
+  },
+  "false alarms": 0,
+  "false claims called true": 0,
+  "real problems nobody planted": 32,
+  "leaf tokens per run": 50958,
+  "processed tokens per run": 155103
+ },
+ "lead in weak tests by project": {
+  "h1": 2,
+  "h2": 0,
+  "h3": 4,
+  "h5": 1,
+  "h6": 1,
+  "h7": 2
+ },
+ "projects led": 5,
+ "projects trailed": 0,
+ "projects with defects": 6,
+ "proofs": {
+  "hold": 83,
+  "marked proved": 91
+ },
+ "times the plain request's processed tokens": 2.2,
+ "questions": {
+  "v1": {
+   "runs": 2,
+   "asked before running code": 0,
+   "asked at the end": 2
+  },
+  "v2": {
+   "runs": 2,
+   "asked before running code": 0,
+   "asked at the end": 0
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "0": {
+  "file": "src/store.js",
+  "line": 75,
+  "problem": "The temporary file is created with default permissions and only restricted afterwards, so the contents of a private (0600) calendar can briefly be readable by other users."
+ },
+ "1": {
+  "file": "src/cli.js",
+  "line": 147,
+  "problem": "An empty `--file` value is silently ignored and falls back to $REPCAL_FILE or calendar.json, so a script with an unset variable can change the wrong calendar."
+ },
+ "2": {
+  "file": "src/event.js",
+  "line": 101,
+  "problem": "skipDate, moveDate, addDate and restoreDate drop the `id` of an event from loadCalendar, and saveCalendar writes the id-less event without checking, so a library load-change-save leaves a calendar file that can no longer be read."
+ },
+ "3": {
+  "file": "src/store.js",
+  "line": 20,
+  "problem": "A calendar file with `skip`, `moves` or `extra` set to null passes the list check (`record[name] ?? []`) and then crashes with a raw TypeError and stack trace instead of the documented error message."
+ },
+ "4": {
+  "file": "src/ics.js",
+  "line": 61,
+  "problem": "The UID is exported without the iCalendar text escaping used for SUMMARY, so a hand-written uid containing a comma, semicolon or backslash gives invalid RFC 5545 text."
+ },
+ "5": {
+  "file": "src/cli.js",
+  "line": 78,
+  "problem": "`agenda` does not cap its computed end date at 2199-12-31, so the default 7-day view fails for valid start dates in the last days of the supported range."
+ },
+ "6": {
+  "file": "src/store.js",
+  "line": 73,
+  "problem": "If the calendar is a symbolic link whose target does not exist yet, saving replaces the link with a regular file, although docs/files.md says the link stays."
+ }
+}

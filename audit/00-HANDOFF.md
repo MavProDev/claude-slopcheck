@@ -9,8 +9,8 @@ Resumable record. A fresh session starts at "How to resume".
 | 1 Audit | done 2026-12-24 | `audit/01-AUDIT.md` |
 | 2 Research | done 2026-12-24 | `audit/02-RESEARCH.md` |
 | 3 Plan | approved 2026-12-25 (revision 4) | `audit/03-PLAN.md` |
-| 4 Build | PR 1 (#3) and PR 2 (#4, new `SKILL.md`) merged 2026-12-25; pilot done. Version 2 frozen and the held-out set finished and sealed 2026-12-27, on the PR 3 branch. The counted runs are done: version 2 wins after round 2. Next: slopcheck-D11 | integration branch `modernize/slopcheck`, release PR #2 |
-| 5 Prove and release | not started | — |
+| 4 Build | PR 1 (#3) and PR 2 (#4, new `SKILL.md`) merged 2026-12-25; pilot done. Version 2 frozen and the held-out set finished and sealed 2026-12-27, on the PR 3 branch. The counted runs are done: version 2 wins after round 2 | integration branch `modernize/slopcheck`, release PR #2 |
+| 5 Prove and release | in progress 2026-12-27: question runs done, answers published, METHOD.md, README and changelog written. Next: release review of PR 5 | `eval/results/2.0.0-2026-12-27/METHOD.md` |
 | 6 ClaudeSuite sync | not started | — |
 | 7 Finish | not started | — |
 
@@ -22,7 +22,7 @@ Resumable record. A fresh session starts at "How to resume".
 | `modernize/slopcheck` | `master` | #2 | green | full review before release | stays a draft until the release |
 | `modernize/slopcheck-pr1-harness` | `modernize/slopcheck` | #3 | green | `audit/reviews/pr1-harness.md` | merged 2026-12-25 |
 | `modernize/slopcheck-pr2-skill` | `modernize/slopcheck` | #4 | green | `audit/reviews/pr2-skill.md`, all 15 findings resolved | merged 2026-12-25 |
-| `modernize/slopcheck-pr3-evaluation` | `modernize/slopcheck` | #5 | see the PR | not started | draft; **work here**; waits for slopcheck-D11 |
+| `modernize/slopcheck-pr3-evaluation` | `modernize/slopcheck` | #5 | see the PR | in progress | draft; **work here** |
 
 ## Key facts
 
@@ -44,9 +44,8 @@ Pilot facts (2026-12-25; tables in `eval/runs/*/README.md`):
 - Per run, leaf / processed tokens: version 1 about 33,000 / 100,000; plain 22,000 / 71,000; version 2 31,000 / 127,000.
 - Whole pilot, judges included: 557,029 leaf and 1,756,848 processed, of 600,000 and 6,000,000. All 10 version 2 runs are used.
 - The skill changed after its last run (review fixes), so **the mechanics must be tried again on the final file**.
-- Held-out set (PR 3 branch): projects h1 to h8 are readable in `eval/corpus/heldout/`, with `sealed.json` in place of the key. All answers
-  are in `eval/heldout.tar.gz.age`, the uncounted runs' reports and labels in `eval/difficulty.tar.gz.age`. Only the orchestrator has the
-  private key. If it is lost, the set is written again.
+- Held-out set (PR 3 branch): projects h1 to h8 with their answers are in `eval/corpus/heldout/`. Published 2026-12-27, so this set can't be
+  used for a fair test again.
 - The plain request found 18 of 18 false claims, 9 of 9 logic defects and 2 of 9 weak tests, with no false alarms
   (`eval/runs/difficulty/README.md`). So only weak tests can show a difference.
 - Cost on the held-out set: a plain run takes 52,356 leaf and 166,525 processed tokens on average. Version 2 hasn't been measured there;
@@ -75,19 +74,9 @@ Written at the end.
 
 The orchestrator holds the session ids and the event ids of the program prompt; they aren't recorded in this public repo.
 
-> Resume the Slopcheck modernization (tool 2 of 7) after the counted runs.
-> 1. Clone the repository into `/home/user/work/harness`, check out `modernize/slopcheck-pr3-evaluation`, and set `git config user.name
->    MavProDev` and the GitHub noreply address. Start on branch `bench` only if more evaluation agents have to run.
-> 2. Read this file, `eval/runs/counted/README.md` and `03-PLAN.md` sections 6 and 10. Run `python3 -I tests/check_skill.py`: it fails if a
->    frozen file changed. No installed file may change. If one has to, stop and ask.
-> 3. Wait for the owner's answer to slopcheck-D11 (version 1's runs, and four short question runs). Round 3 was prepared but never run, and
->    isn't needed.
-> 4. When no more held-out runs are planned: ask the orchestrator for the private key, decrypt `eval/heldout.tar.gz.age`,
->    `eval/difficulty.tar.gz.age` and `eval/counted.tar.gz.age`, and commit keys, reports and labels in readable form, scrubbed.
-> 5. Write METHOD.md. It must say: the second half's difficulty was adjusted from plain runs only; version 2 was frozen at `ac7db26` before any
->    held-out project existed; the staged rule and its error rates; the lost-key limit; both "clean" projects turned out to hold real problems;
->    the void run and its replacement; the logic defect version 2 mentioned but didn't list. If version 1 didn't run, it says why, and nothing
->    claims "better than version 1".
-> 6. Update the README, the changelog and the Fortress and ClaudeSuite texts only with results that hold. Lead with "would your tests
->    notice?". False claims can't be claimed as better.
-> 7. Then review PR 3, and go on with Phase 5, step 3 of the program prompt.
+> Resume the Slopcheck modernization (tool 2 of 7) at the release.
+> 1. Clone the repository into `/home/user/work/harness`, check out `modernize/slopcheck-pr3-evaluation` (or `modernize/slopcheck` if PR 5 is
+>    merged), and set `git config user.name MavProDev` and the GitHub noreply address. No more evaluation runs are planned.
+> 2. Read this file, `eval/results/2.0.0-2026-12-27/METHOD.md` and `03-PLAN.md` section 10. Run `python3 -I tests/check_skill.py`: it fails if
+>    a frozen file changed. No installed file may change. If one has to, stop and ask.
+> 3. Finish the release review of PR 5 (`audit/reviews/release-*.md`), then go on with Phase 5, step 4 of the program prompt.

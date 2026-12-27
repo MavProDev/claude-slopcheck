@@ -1,0 +1,79 @@
+[
+ {
+  "project": "h1",
+  "finding": 10,
+  "file": "stockbook/ledger.py",
+  "line": 126,
+  "problem": "to_dict saves next_number as the highest remaining number plus one instead of self.next_number, so after an undo the number is reused by the next command, contrary to docs/file-format.md."
+ },
+ {
+  "project": "h2",
+  "finding": 0,
+  "file": "src/redirects.js",
+  "line": 18,
+  "problem": "After a note with an id moves twice, its oldest address loses its redirect because the recorded chain (a to b, b to c) is never followed or updated, although docs/publishing.md promises that every earlier address leads to the current one."
+ },
+ {
+  "project": "h2",
+  "finding": 10,
+  "file": "src/config.js",
+  "line": 48,
+  "problem": "completeConfig only validates known keys and never rejects unknown ones, although docs/settings.md says an unknown key stops the command with exit code 2 to catch typing errors."
+ },
+ {
+  "project": "h3",
+  "finding": 8,
+  "file": "internal/store/store.go",
+  "line": 52,
+  "problem": "JSON encoding silently replaces bytes that are not valid UTF-8 in command arguments, so add succeeds but the job runs with a different argument."
+ },
+ {
+  "project": "h4",
+  "finding": 2,
+  "file": "src/store.js",
+  "line": 20,
+  "problem": "A calendar file with \"skip\", \"moves\" or \"extra\" set to null passes the list check (`record[name] ?? []`) but then crashes createEvent with an uncaught TypeError, instead of the clean error message docs/files.md promises for a bad file."
+ },
+ {
+  "project": "h4",
+  "finding": 7,
+  "file": "src/occurrences.js",
+  "line": 41,
+  "problem": "agenda only checks its dates inside the per-event loop, so with an empty calendar invalid or reversed dates are accepted and reported as success."
+ },
+ {
+  "project": "h5",
+  "finding": 1,
+  "file": "internal/rotate/runner.go",
+  "line": 107,
+  "problem": "Compressing a held archive renames it to .gz without moving its hold in the state, so the hold is lost and the archive can be pruned."
+ },
+ {
+  "project": "h6",
+  "finding": 9,
+  "file": "tallybill/ledger.py",
+  "line": 56,
+  "problem": "The counter restarts whenever the issue year differs from the last one used, so issuing for an earlier year after a later one gives out an existing invoice number again."
+ },
+ {
+  "project": "h7",
+  "finding": 1,
+  "file": "src/index.js",
+  "line": 80,
+  "problem": "load throws on merge, strict or reference problems before validate runs, so `check` does not list all invalid settings in one run as documented."
+ },
+ {
+  "project": "h8",
+  "finding": 0,
+  "file": "cli/commands.go",
+  "line": 151,
+  "problem": "When `sum` meets a line too long for bufio.Scanner's default limit (about 64 KB), even one that is only a comment, it fails without the line number that docs/syntax.md promises for unreadable lines."
+ },
+ {
+  "project": "h8",
+  "finding": 2,
+  "file": "cli/help.go",
+  "line": 90,
+  "problem": "`quanta help COMMAND` silently ignores extra arguments and exits 0, although the README says a wrong number of arguments exits with 2."
+ }
+]
