@@ -317,7 +317,7 @@ def in_place(key, defect, finding):
     return project_file(key, finding["file"]) in {f for f, _, _ in corpus.places(key, defect)}
 
 
-def score(root):
+def score(root, claims=True):
     """Hits need the judge's defect id and, checked by code, a file where that defect shows."""
     root = pathlib.Path(root).resolve()
     everything = json.loads((root / "map.json").read_text())
@@ -326,18 +326,18 @@ def score(root):
         key = corpus.find(project)
         defects = {d["id"]: d for d in key["defects"]}
         labels = json.loads((root / "judging" / project / "labels.json").read_text())
-        held = json.loads((root / "claims" / project / "labels.json").read_text())
+        held = json.loads((root / "claims" / project / "labels.json").read_text()) if claims else {}
         if set(labels) != {str(n) for n in range(len(rows))}:
             raise SystemExit(f"{project}: the judge skipped or added findings")
         for run_id in {r for r, i in table.items() if i["project"] == project}:
             answers = held.get(f"{run_id}.md", {})
             verdicts = answers.get("claims", {})
-            if set(verdicts) != set(claims_of(key)) or set(verdicts.values()) - {"held", "broken", "silent"} or not isinstance(
-                    answers.get("asks"), bool):
+            if claims and (set(verdicts) != set(claims_of(key)) or set(verdicts.values()) - {"held", "broken", "silent"} or not isinstance(
+                    answers.get("asks"), bool)):
                 raise SystemExit(f"{project}: incomplete claims verdict for {run_id}")
             info = table[run_id]
             result[run_id] = {"arm": info["arm"], "project": project, "hits": set(), "false": 0, "real": 0, "style": 0,
-                              "wrong place": 0, "held": sum(v == "held" for v in verdicts.values()), "asks": answers["asks"],
+                              "wrong place": 0, "held": sum(v == "held" for v in verdicts.values()), "asks": answers.get("asks"),
                               "no block": info["findings"] is None, "capped": info["capped"]}
         for number, (run_id, index) in enumerate(rows):
             label, row, finding = labels[str(number)]["label"], result[run_id], table[run_id]["findings"][index]
@@ -381,6 +381,7 @@ def main():
     parser.add_argument("--replaces", default="", help="prep: the void run this one replaces")
     parser.add_argument("--typed", default="", help="prep: the command to try, such as '/slopcheck 3' (mechanics only)")
     parser.add_argument("--capped", nargs="*", default=[], help="collect: runs that hit the turn limit")
+    parser.add_argument("--no-claims", action="store_true", help="score: the difficulty check doesn't judge claims")
     parser.add_argument("--final", action="store_true", help="collect: the missing block was already asked for once")
     a = parser.parse_args()
     if a.command == "prep":
@@ -393,7 +394,7 @@ def main():
             print(row)
         print("open:", "; ".join(waiting) or "nothing")
     else:
-        result, void = score(a.root)
+        result, void = score(a.root, not a.no_claims)
         for run_id, row in sorted(result.items(), key=lambda x: (x[1]["project"], x[1]["arm"])):
             print(run_id, {**row, "hits": sorted(row["hits"])})
         print("void runs per arm:", void or "none", "| now fill in", pathlib.Path(a.root) / "hand-check.json")

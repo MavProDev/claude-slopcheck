@@ -267,6 +267,23 @@ Relayed by the orchestrator, 2026-12-25. Owner: "I'll take your recommendations 
      encrypted file with its hash.
   5. Counted runs. The orchestrator decrypts the answers when they are finished.
 
+- slopcheck-D7, 2026-12-27, staged. Owner: "Yuuuuuup" (to D7 and D8). First 4 held-out projects and 4 plain runs. The other 4 follow
+  only if the projected total stays within 1,300,000 leaf and 12,000,000 processed tokens and the find rate isn't clearly outside
+  35% to 85%. The counted runs need their own decision.
+- slopcheck-D8, 2026-12-27: yes. Plain and version 2 run first (48 runs). Version 1's 24 runs follow only if version 2 beats plain by
+  the rule below. METHOD.md says that version 1 was graded later and a little less blind.
+
+**What "version 2 beats plain" means (set 2026-12-27, before any held-out project existed)**
+
+Over the 6 projects with defects, 3 runs each, at least one of these holds:
+1. it finds at least 10 points more of the false claims (54 chances: 6 more), or
+2. it finds at least 10 points more of the weak tests (27 chances: 3 more), or
+3. it calls at least 6 fewer false claims true.
+
+In the one that holds, it is also better on more projects than it is worse. And it doesn't find over 10 points fewer of the ordinary
+logic defects (27 chances: at most 2 fewer), or raise over 11 more false alarms. Proofs don't count here, because the plain request
+isn't asked for them. This only decides whether version 1 runs. A public "better than" needs the stricter rule in section 6.
+
 **Taken during PR 2, 2026-12-25**
 - A judge confirms what each proof shows, as well as the rerun. Code alone accepted proofs that had nothing to do with their finding.
 - A claim with no test at all is a "no" in the claims table, not a finding, to keep reports short.
@@ -275,7 +292,7 @@ Relayed by the orchestrator, 2026-12-25. Owner: "I'll take your recommendations 
 - METHOD.md must list as a limit: the private key for the held-out answers exists in one place; if lost, the set is rebuilt.
 
 **Still open**
-- slopcheck-D7: the budget for the held-out projects and the difficulty check, then the full evaluation.
+- The budget for the counted runs, once a held-out run has a measured cost.
 
 ## 11. The orchestrator's check, 2026-12-24
 
