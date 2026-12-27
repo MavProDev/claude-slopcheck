@@ -10,7 +10,7 @@ Resumable record. A fresh session starts at "How to resume".
 | 2 Research | done 2026-12-24 | `audit/02-RESEARCH.md` |
 | 3 Plan | approved 2026-12-25 (revision 4) | `audit/03-PLAN.md` |
 | 4 Build | PR 1 (#3) and PR 2 (#4, new `SKILL.md`) merged 2026-12-25; pilot done. Version 2 frozen and the held-out set finished and sealed 2026-12-27, on the PR 3 branch. The counted runs are done: version 2 wins after round 2 | integration branch `modernize/slopcheck`, release PR #2 |
-| 5 Prove and release | in progress 2026-12-27: question runs done, answers published, METHOD.md, README and changelog written. Next: release review of PR 5 | `eval/results/2.0.0-2026-12-27/METHOD.md` |
+| 5 Prove and release | in progress 2026-12-27: measured, reviewed twice (`audit/reviews/release-*.md`), PR 5 merged. Release head `86d964f`. Waiting for the owner's yes to slopcheck-D13 | `eval/results/2.0.0-2026-12-27/METHOD.md` |
 | 6 ClaudeSuite sync | draft open 2026-12-27, merges after the release | MavProDev/ClaudeSuite#4 |
 | 7 Finish | not started | — |
 
@@ -19,10 +19,11 @@ Resumable record. A fresh session starts at "How to resume".
 | Branch | Base | PR | CI | Review | Next step |
 |---|---|---|---|---|---|
 | `modernize/slopcheck-audit` | `modernize/slopcheck` | #1 | none (no CI yet) | three reviews in `audit/reviews/` | merged 2026-12-25 |
-| `modernize/slopcheck` | `master` | #2 | green | full review before release | stays a draft until the release |
+| `modernize/slopcheck` | `master` | #2 | green | done on PR 5's head, same tree | **frozen at `86d964f`: push nothing**. The owner merges it with a merge commit (slopcheck-D13) |
+| `modernize/slopcheck-2-site` in ClaudeSuite | `master` | ClaudeSuite #4 | no CI there; type check, lint, 32 tests and build pass at `a26cd45` | W1 to W14, fixed but W13 and W14 | merges after the release (slopcheck-D14) |
 | `modernize/slopcheck-pr1-harness` | `modernize/slopcheck` | #3 | green | `audit/reviews/pr1-harness.md` | merged 2026-12-25 |
 | `modernize/slopcheck-pr2-skill` | `modernize/slopcheck` | #4 | green | `audit/reviews/pr2-skill.md`, all 15 findings resolved | merged 2026-12-25 |
-| `modernize/slopcheck-pr3-evaluation` | `modernize/slopcheck` | #5 | see the PR | in progress | draft; **work here** |
+| `modernize/slopcheck-pr3-evaluation` | `modernize/slopcheck` | #5 | green | `release-evidence`, `release-compat`, `release-plan`, `release-pass2` | merged 2026-12-27 |
 
 ## Key facts
 
@@ -75,17 +76,13 @@ Written at the end.
 
 ## How to resume
 
-The orchestrator holds the session ids and the event ids of the program prompt; they aren't recorded in this public repo.
+This file is kept on `modernize/slopcheck-handoff` from here on. The orchestrator holds the session ids and the event ids of the program prompt.
 
 > Resume the Slopcheck modernization (tool 2 of 7) at the release.
-> 1. Clone the repository into `/home/user/work/harness`, check out `modernize/slopcheck-pr3-evaluation` (or `modernize/slopcheck` if PR 5 is
->    merged), and set `git config user.name MavProDev` and the GitHub noreply address. No more evaluation runs are planned.
-> 2. Read this file, `eval/results/2.0.0-2026-12-27/METHOD.md` and `03-PLAN.md` section 10. Run `python3 -I tests/check_skill.py`: it fails if
->    a frozen file changed. No installed file may change. If one has to, stop and ask.
-> 3. Finish the release review of PR 5 (`audit/reviews/release-*.md`), merge PR 5 into `modernize/slopcheck` when CI is green.
-> 4. Create `modernize/slopcheck-handoff` from that head. From then on this file changes only there, and nothing is pushed to
->    `modernize/slopcheck`.
-> 5. Ask the orchestrator for the release: PR 2 into `master`, merged by the owner, then the ClaudeSuite PR (#4).
-> 6. After the release: compare `master`'s tree and the downloaded `SKILL.md` with the tested head, run real installs in a scratch HOME
->    (DC6; the CLI on Windows through a GitHub runner), merge current `master` into the ClaudeSuite branch, check again, and have it merged.
-> 7. Check the live page, write the program ledger here, send the final report.
+> 1. Clone the repository into `/home/user/work/harness`, check out `modernize/slopcheck-handoff`, and set `git config user.name MavProDev`
+>    and the GitHub noreply address. Read this file. Push nothing to `modernize/slopcheck`.
+> 2. Wait for the owner's answers to slopcheck-D13 (release) and D14 (site).
+> 3. After the owner merges PR 2: check that `master`'s tree equals `86d964f`'s, download the raw `SKILL.md` and compare its sha256 with
+>    `eval/frozen.json`, run both install commands in a scratch HOME, and the CLI on `windows-latest` (DC6). Merge `master` into this branch.
+> 4. Merge the current `master` into the ClaudeSuite branch, run all checks again, and have PR 4 merged. Then check the live page.
+> 5. Write the program ledger here, open a draft PR from this branch to `master`, and send the final report.
