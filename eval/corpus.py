@@ -51,7 +51,7 @@ def build(key, dest, fixed=False, installed_from=None):
     """Copy a project to dest and install it offline. `installed_from` points the Python install elsewhere."""
     dest = pathlib.Path(dest)
     shutil.copytree(key["folder"] / "project", dest, ignore=JUNK)
-    if fixed:
+    if fixed and (key["folder"] / "fixed").exists():     # git drops the empty folder of a project with nothing to fix
         shutil.copytree(key["folder"] / "fixed", dest, dirs_exist_ok=True, ignore=JUNK)
     (dest / ".gitignore").write_text(IGNORED)
     for link, target in key.get("links", {}).items():

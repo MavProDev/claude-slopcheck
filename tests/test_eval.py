@@ -305,6 +305,14 @@ class CorpusTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             corpus.lines_of(key, "README.md", "not in the file")
 
+    def test_a_project_with_nothing_to_fix_needs_no_fixed_folder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = pathlib.Path(tmp) / "x1"
+            (folder / "project").mkdir(parents=True)
+            (folder / "project" / "a.txt").write_text("same")
+            key = {"id": "x1", "links": {}, "folder": folder}
+            self.assertEqual((corpus.build(key, pathlib.Path(tmp) / "twin", fixed=True) / "a.txt").read_text(), "same")
+
 
 if __name__ == "__main__":
     unittest.main()
