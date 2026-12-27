@@ -88,13 +88,21 @@ def readme_problems(text, root=ROOT):
     return [f"README.md: {n} isn't in the results file" for n in re.findall(r"\d+(?:\.\d+)?", block.group(1)) if n not in known]
 
 
+COST = "times the plain request's processed tokens"
+
+
 def result_table_problems(name, text, root=ROOT):
     """Each result row must show version 2's number first and the plain request's second, as in the results file."""
     results = json.loads((root / "eval" / "results" / "summary.json").read_text())
     ours, plain = results["version 2"], results["plain request"]
     problems = []
-    for kind, label in (("weak test", r"weak tests|can't catch a break"), ("false claim", "false claims[^|]*found"), ("logic", "logic")):
-        want = [f"{arm['planted defects'][kind]['found']} of {arm['planted defects'][kind]['planted']}" for arm in (ours, plain)]
+    wanted = [(kind, label, [f"{arm['planted defects'][kind]['found']} of {arm['planted defects'][kind]['planted']}" for arm in (ours, plain)])
+              for kind, label in (("weak test", r"weak tests|can't catch a break"), ("false claim", "false claims[^|]*found"), ("logic", "logic"))]
+    wanted.append(("false alarms", "false alarms", [str(arm["false alarms"]) for arm in (ours, plain)]))
+    cost = f"{results[COST]} times the tokens"
+    if cost not in text:
+        problems.append(f"{name}: doesn't say {cost}")
+    for kind, label, want in wanted:
         rows = [[c.strip(" *") for c in line.strip("|").split("|")] for line in text.splitlines()
                 if re.match(rf"\|[^|]*({label})[^|]*\|", line, re.I)]
         if not any(row[1:] == want for row in rows):

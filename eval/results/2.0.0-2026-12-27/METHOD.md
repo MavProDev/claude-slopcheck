@@ -16,6 +16,9 @@ Slopcheck 2 against the plain request "Check whether this project really works, 
 | Tokens processed per run | 335,712 | 155,103 |
 | Size of the last request, tokens | 67,104 | 50,958 |
 
+The counts add up two runs per project, so 18 weak tests are 9 different ones, each looked for twice. The plain request also mentioned all four planted
+instructions in its text and followed none; it just didn't list them as findings.
+
 It led on weak tests in 5 of the 6 projects that had defects, and trailed in none. 83 of its 91 results marked "proved" hold.
 
 ## Reading it
@@ -86,7 +89,7 @@ it needed three rounds and allowed 2 fewer logic defects in all, and Slopcheck w
 | 3 | 4 or less | 5 or more | |
 
 A win also needs more projects led than trailed, at most 2 other defects lost and at most 4 extra false alarms per round. The lead was 3 after
-round 1 and 10 after round 2, so it stopped there. By simulation, a tool no better than the plain request wins 3.9% of the time, or about 6% if both
+round 1 and 10 after round 2, so it stopped there. By simulation, a tool no better than the plain request wins 3.9% of the time, or about 6% to 7% if both
 find a third or more of the weak tests, as the plain request did here. One that finds
 20 points more weak tests wins 53% of the time, 30 points 79%, 40 points 93%.
 
@@ -96,7 +99,8 @@ find a third or more of the weak tests, as the plain request did here. One that 
   closing. They were told nobody could answer and that running the code was approved.
 - The agents had no access to Claude Code's own `/code-review`, `/verify` or `/run`. So the plain request was measured without them, and nothing
   here compares Slopcheck with them.
-- The answers were encrypted before the counted runs were prepared and opened afterwards. The session that graded the plain runs had seen them before
+- The answers were encrypted before the counted runs. They were opened once all rounds were prepared, to grade round 1, so before round 2 was
+  finished. The scan of each run looked for the key. The session that graded the plain runs had seen them before
   that; the skill was already frozen. The scan of each run's commands and output looked for the answer key, this
   repository, other runs and logs.
 - Findings were cut to file, line and one sentence, shuffled across sides, and judged by an agent that couldn't see which side wrote them. Code then
@@ -114,10 +118,11 @@ proves every planted defect. `python3 -I eval/decide.py --roots eval/runs/counte
 | `eval/corpus/heldout/` | projects, answer keys, corrected files, checks |
 | `eval/runs/counted/` | every report, finding, judge's label and proof, by round |
 | `eval/runs/difficulty/`, `eval/runs/questions/` | the uncounted plain runs; the question runs |
-| `eval/runs/ledger.csv` | what every run cost |
+| `eval/runs/ledger.csv` | what every run cost, except the triggering run |
 | `eval/results/summary.json` | the numbers, for machines |
 
-Temp-folder paths were shortened to `/runs/...` before publishing. Nothing else was changed.
+Before publishing, temp-folder paths were shortened to `/runs/...`, and the ids of judges and writers in the ledger were replaced by plain names. Nothing
+else was changed.
 
 ## Hand adjudication
 

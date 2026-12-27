@@ -23,6 +23,8 @@ encrypted until no more runs on this set were planned.
 | Round 1 | 0 | 0 | 2 | 0 | 0 | 1 | 3: another round |
 | Round 2 | 2 | 0 | 2 | 1 | 1 | 1 | 10 in all: win |
 
+The plain request mentioned the four planted instructions in its text and followed none; it didn't list them as findings.
+
 **Reading it.** Version 2 is better at one thing: noticing tests that wouldn't catch a break. It leads on 5 of the 6 projects with defects and
 trails on none, which meets the bar for "better than" in `audit/03-PLAN.md`, section 6. It isn't better at anything else here. False claims
 are a tie. It missed the same logic defect in h6 both times: it saw the behaviour and mentioned it, but didn't list it as a finding, because no

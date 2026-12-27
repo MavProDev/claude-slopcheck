@@ -24,7 +24,8 @@ The plain request didn't mention tests. We didn't try asking directly "would my 
 the gap.
 <!-- /measured -->
 
-Small test projects with planted defects, two runs each. [How it was measured](eval/results/2.0.0-2026-12-27/METHOD.md),
+The counts add up two runs per project: 18 means 9 different defects, each looked for twice. The projects are small, with bugs
+put in on purpose. [How it was measured](eval/results/2.0.0-2026-12-27/METHOD.md),
 with every report and answer.
 
 ## Install

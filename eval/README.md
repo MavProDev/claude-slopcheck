@@ -20,7 +20,7 @@ prove it"? (The plan also asked whether it is no worse than version 1. Those run
 breaking the code: the project's suite still passes, and the twin's suite fails.
 
 The dev set guides the work and proves nothing. The held-out set was written by separate agents, and its answers stayed encrypted until
-the counted runs were done. It decided the release of 2.0.0. The answers are public now, so a later version needs new projects.
+every counted run was prepared. It decided the release of 2.0.0. The answers are public now, so a later version needs new projects.
 
 ## One run
 

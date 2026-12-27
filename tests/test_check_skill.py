@@ -69,7 +69,8 @@ class ResultTableTest(unittest.TestCase):
         text = (check.ROOT / "README.md").read_text()
         self.assertEqual(check.result_table_problems("README.md", text), [])
         for old, new in (("| **16 of 18** | 6 of 18 |", "| 6 of 18 | **16 of 18** |"), ("| **16 of 18** |", "| **18 of 18** |"),
-                         ("| 16 of 18 | 18 of 18 |", "| 18 of 18 | 16 of 18 |")):
+                         ("| 16 of 18 | 18 of 18 |", "| 18 of 18 | 16 of 18 |"), ("| False alarms | 0 | 0 |", "| False alarms | 0 | 5 |"),
+                         ("2.2 times the tokens", "5 times the tokens")):
             self.assertIn(old, text)
             self.assertTrue(check.result_table_problems("README.md", text.replace(old, new)), new)
 
