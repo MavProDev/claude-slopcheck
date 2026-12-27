@@ -273,6 +273,10 @@ Relayed by the orchestrator, 2026-12-25. Owner: "I'll take your recommendations 
 - slopcheck-D8, 2026-12-27: yes. Plain and version 2 run first (48 runs). Version 1's 24 runs follow only if version 2 beats plain by
   the rule below. METHOD.md says that version 1 was graded later and a little less blind.
 
+- slopcheck-D9, 2026-12-27. Owner: "Yes yes yes". Finish the held-out set. The writers of h5 to h8 also get
+  `eval/prompts/write-harder.md`. Counts per type stay the same. The leaf limit for D7 rises to 1,450,000. METHOD.md must say: stage B's
+  difficulty was adjusted from plain runs only; version 2 was frozen at `ac7db26` and hadn't seen any held-out project.
+
 **What "version 2 beats plain" means (set 2026-12-27, before any held-out project existed)**
 
 Over the 6 projects with defects, 3 runs each, at least one of these holds:
@@ -297,8 +301,6 @@ With stage A's rates, 8, 5 and 8 give 3.5%. They are checked once more after sta
 - METHOD.md must list as a limit: the private key for the held-out answers exists in one place; if lost, the set is rebuilt.
 
 **Still open**
-- slopcheck-D9: stage A stopped the held-out work as its rule says (`eval/runs/difficulty-a/README.md`). Stage B needs a slightly
-  higher limit, and false claims that are harder to find.
 - The budget for the counted runs.
 
 ## 11. The orchestrator's check, 2026-12-24
