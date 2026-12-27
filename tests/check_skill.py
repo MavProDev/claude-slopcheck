@@ -88,6 +88,14 @@ def readme_problems(text, root=ROOT):
     return [f"README.md: {n} isn't in the results file" for n in re.findall(r"\d+(?:\.\d+)?", block.group(1)) if n not in known]
 
 
+def frozen_problems(root=ROOT):
+    """Once version 2 is frozen for the evaluation, no installed file may change."""
+    path = root / "eval" / "frozen.json"
+    frozen = json.loads(path.read_text()) if path.exists() else {}
+    return [f"{name} changed after it was frozen for the evaluation" for name, digest in frozen.items()
+            if hashlib.sha256((root / name).read_bytes()).hexdigest() != digest]
+
+
 def main():
     skill = (ROOT / "SKILL.md").read_bytes()    # every install downloads this path
     if hashlib.sha256(skill).hexdigest().startswith(VERSION_1):
@@ -95,7 +103,7 @@ def main():
         return 0
     text, readme = skill.decode(), (ROOT / "README.md").read_text()
     problems = skill_problems(text) + link_problems("SKILL.md", text) + link_problems("README.md", readme)
-    problems += zip_problems(ROOT / "slopcheck.zip", skill)
+    problems += zip_problems(ROOT / "slopcheck.zip", skill) + frozen_problems()
     if (ROOT / "eval" / "results").exists():
         problems += readme_problems(readme)
     print("\n".join(problems) or "ok")

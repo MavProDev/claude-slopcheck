@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .venv/
 node_modules/
+
+# The held-out answers never go into git in readable form.
+eval/corpus/heldout/

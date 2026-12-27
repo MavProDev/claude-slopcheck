@@ -2,5 +2,9 @@
   "approved": "slopcheck-D3, 2026-12-25",
   "pilot": {"runs_per_arm": 2, "leaf_per_arm": 200000, "processed_per_arm": 2000000, "projects": ["dev1", "dev2"]},
   "mechanics approved": "slopcheck-D6, 2026-12-25: orchestrator ruling inside the pilot total; the owner can veto",
-  "mechanics": {"runs_per_arm": 8, "leaf_per_arm": 200000, "processed_per_arm": 1000000, "projects": ["dev1", "dev2", "dev3", "dev4"]}
+  "mechanics": {"runs_per_arm": 8, "leaf_per_arm": 200000, "processed_per_arm": 1000000, "projects": ["dev1", "dev2", "dev3", "dev4"]},
+  "D7 approved": "slopcheck-D7, 2026-12-27, staged. Everything under it together: 1,300,000 leaf and 12,000,000 processed",
+  "recheck": {"runs_per_arm": 3, "leaf_per_arm": 150000, "processed_per_arm": 700000, "projects": ["dev1", "dev3", "dev4"]},
+  "difficulty A": {"runs_per_arm": 4, "leaf_per_arm": 300000, "processed_per_arm": 2500000, "projects": ["h1", "h2", "h3", "h4"]},
+  "difficulty B": {"runs_per_arm": 4, "leaf_per_arm": 300000, "processed_per_arm": 2500000, "projects": ["h5", "h6", "h7", "h8"]}
 }

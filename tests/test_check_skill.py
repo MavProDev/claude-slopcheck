@@ -1,4 +1,6 @@
+import hashlib
 import importlib.util
+import json
 import pathlib
 import subprocess
 import tempfile
@@ -48,6 +50,18 @@ class SkillTest(unittest.TestCase):
             self.assertEqual(check.zip_problems(root / "a.zip", GOOD.encode()), [])
             self.assertTrue(check.zip_problems(root / "a.zip", b"other"))
             self.assertTrue(check.readme_problems("<!-- measured -->found 31<!-- /measured -->", root))
+
+    def test_a_frozen_file_may_not_change(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / "eval").mkdir()
+            (root / "SKILL.md").write_text("one")
+            self.assertEqual(check.frozen_problems(root), [])
+            digest = hashlib.sha256(b"one").hexdigest()
+            (root / "eval" / "frozen.json").write_text(json.dumps({"SKILL.md": digest}))
+            self.assertEqual(check.frozen_problems(root), [])
+            (root / "SKILL.md").write_text("two")
+            self.assertTrue(check.frozen_problems(root))
 
 
 if __name__ == "__main__":

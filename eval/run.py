@@ -218,13 +218,14 @@ def collect(root, transcripts, capped=(), final=False):
     """Read finished runs. `capped`: runs that hit the turn limit. `final`: a missing block won't be asked for again."""
     root = pathlib.Path(root).resolve()
     table = json.loads((root / "map.json").read_text())
-    judged = {r["run"] for r in rows_of(LEDGER) if r["arm"] == "judge"}
+    judged = {r["run"] for r in rows_of(LEDGER) if r["arm"] in ("judge", "author")}
     new, notes, seen = [], [], set()
     for path in sorted(pathlib.Path(transcripts).rglob("agent-*.jsonl")):
         log = read_transcript(path)
-        judge = re.match(r"Folder: " + re.escape(str(root)) + r"/(judging|claims|proofs)/(\w+)\s", log["prompt"] or "")
+        judge = re.match(r"Folder: " + re.escape(str(root)) + r"/(judging|claims|proofs|write)/(\w+)\s", log["prompt"] or "")
         if judge and log["reply"] is not None and path.stem not in judged:
-            new.append(ledger_row(path.stem, "judging", judge.group(2), "judge", log))
+            kind = ("writing", "author") if judge.group(1) == "write" else ("judging", "judge")
+            new.append(ledger_row(path.stem, kind[0], judge.group(2), kind[1], log))
             continue
         ours = re.match(r"Project folder: " + re.escape(str(root)) + r"/(r[0-9a-f]{8})/project\s", log["prompt"] or "")
         run_id = ours and ours.group(1)
