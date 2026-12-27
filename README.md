@@ -67,8 +67,12 @@ suggest fixes only.
 
 **It runs your project's code, and it may not ask first.** It is told to ask once, but in our tests it took your request as the
 yes. Claude can also start it by itself when you ask something like "does this project do what its README says?". It is told to
-work in a scratch copy with your environment variables stripped. These are instructions to the model, not a sandbox:
-in modes that don't prompt, nothing stops the project's code. Use it only on code you would run yourself.
+work in a scratch copy with your environment variables stripped. These are instructions to the model, not a sandbox.
+Use it only on code you would run yourself.
+
+Whether Claude Code itself asks you depends on its [permission mode](https://code.claude.com/docs/en/permission-modes). Manual
+mode asks before most shell commands. Auto mode, where many sessions start, has a classifier review them instead of you.
+`bypassPermissions` skips nearly all prompts. To see each command first, switch to Manual mode before you start.
 
 ## Known limits
 

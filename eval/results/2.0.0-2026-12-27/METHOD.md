@@ -41,7 +41,9 @@ defects.
 
 **Questions.** In separate runs that allowed questions, two per version, Slopcheck 2 asked nothing. It is told to ask once before running code, but
 took the request itself as permission. Version 1 also ran the code without asking, and asked at the end which fixes to make, both times.
-Details: [`eval/runs/questions`](../../runs/questions/README.md).
+It is also told
+to name four risky kinds of command separately: installing packages, using the network, needing credentials, reaching live data. By their
+transcripts, none of the four runs, of either version, tried any of these. So that rule wasn't exercised. Details: [`eval/runs/questions`](../../runs/questions/README.md).
 
 **Starting by itself.** Given only the descriptions of Slopcheck and five other skills, an agent chose right for 40 of 40 requests: 20 that should
 start it and 20 that shouldn't. The bar was 18 of 20 on each half. The requests were committed first (`eval/triggering`). This is one simulated run,
