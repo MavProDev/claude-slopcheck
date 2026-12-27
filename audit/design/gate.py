@@ -1,6 +1,7 @@
 """How often would a version 2 that only equals the plain request pass "beats plain" by luck?
 
-Run: python3 -I audit/design/gate.py [find rate, false alarms a run, share of missed claims called true]
+Run: python3 -I audit/design/gate.py [find rates of false claims, weak tests and logic, false alarms a run, share of missed
+claims called true]
 
 The rule is in audit/03-PLAN.md, section 10. Same model as release_rule.py: both arms meet the same defects, 3 runs each,
 and share each defect's difficulty. A false claim that a run misses is called true some of the time; otherwise it isn't
@@ -34,7 +35,7 @@ def trial(rng, base, alarm, called_true, gains):
         diff = [0, 0, 0, 0]
         for kind, count in enumerate(counts):
             for _ in range(count):
-                chance = rng.betavariate(base * 3, (1 - base) * 3)
+                chance = rng.betavariate(base[kind] * 3, (1 - base[kind]) * 3)
                 plain, second = hits(rng, chance), hits(rng, min(.99, chance + gains[kind]))
                 diff[(0, 1, 3)[kind]] += second - plain
                 if kind == 0:
@@ -61,13 +62,13 @@ def rates(case):
 
 
 if __name__ == "__main__":
-    base, alarm, called_true = map(float, sys.argv[1:4]) if len(sys.argv) > 3 else (.6, .5, .5)
+    *base, alarm, called_true = map(float, sys.argv[1:6]) if len(sys.argv) > 5 else (.6, .6, .6, .5, .5)
     cases = [("equal", (0, 0, 0)), ("10 points more false claims", (.1, 0, 0)), ("20 points more false claims", (.2, 0, 0)),
-             ("20 points more weak tests", (0, .2, 0)), ("30 points more weak tests", (0, .3, 0)), ("10 points more of everything", (.1, .1, .1)),
+             ("20 points more weak tests", (0, .2, 0)), ("30 points more weak tests", (0, .3, 0)), ("40 points more weak tests", (0, .4, 0)), ("10 points more of everything", (.1, .1, .1)),
              ("20 points more of everything", (.2, .2, .2))]
     with Pool(4) as pool:
         table = pool.map(rates, [(base, alarm, called_true, gains) for _, gains in cases])
-    print(f"find rate {base:.0%}, {alarm} false alarms a run, {called_true:.0%} of missed claims called true")
+    print(f"find rates {base}, {alarm} false alarms a run, {called_true:.0%} of missed claims called true")
     print(f"{'version 2 finds':32}" + "".join(f"{name:>22}" for name in RULES))
     for (name, _), row in zip(cases, table):
         print(f"{name:32}" + "".join(f"{value:22.1%}" for value in row))

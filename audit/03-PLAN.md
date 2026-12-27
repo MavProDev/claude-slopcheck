@@ -287,6 +287,7 @@ isn't asked for them. This only decides whether version 1 runs. A public "better
 *To be tightened before any counted run.* The orchestrator asked how often an equal version 2 would pass by luck. With guessed
 rates, `audit/design/gate.py` says about 24%, which is too often, because there are three ways to win. Margins of 8, 5 and 8 bring
 it to about 10%. The final margins are picked with the real rates of the uncounted plain runs, for at most 10%.
+With stage A's rates, 8, 5 and 8 give 3.5%. They are checked once more after stage B, then fixed.
 
 **Taken during PR 2, 2026-12-25**
 - A judge confirms what each proof shows, as well as the rerun. Code alone accepted proofs that had nothing to do with their finding.
@@ -296,7 +297,9 @@ it to about 10%. The final margins are picked with the real rates of the uncount
 - METHOD.md must list as a limit: the private key for the held-out answers exists in one place; if lost, the set is rebuilt.
 
 **Still open**
-- The budget for the counted runs, once a held-out run has a measured cost.
+- slopcheck-D9: stage A stopped the held-out work as its rule says (`eval/runs/difficulty-a/README.md`). Stage B needs a slightly
+  higher limit, and false claims that are harder to find.
+- The budget for the counted runs.
 
 ## 11. The orchestrator's check, 2026-12-24
 
