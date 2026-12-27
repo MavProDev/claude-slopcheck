@@ -1,0 +1,26 @@
+{
+ "36": {
+  "shows": true,
+  "why": "After one killed run and only one real failure, the 2-attempt job is declared dead, though operations.md says the interrupted run is not counted; releaseExpired never lowers Attempts."
+ },
+ "37": {
+  "shows": true,
+  "why": "Job 1 finished successfully and was purged, and job 2 stays blocked after its delay has passed because status() treats a missing dependency as not done."
+ },
+ "38": {
+  "shows": true,
+  "why": "The saved output ends mid-sequence at 1040/104 and lacks the final FINAL-ERROR line, so the first 4096 bytes are kept, while file-format.md promises the last."
+ },
+ "39": {
+  "shows": true,
+  "why": "The real list command prints the priority -10 job above the priority 10 job, contrary to the documented highest-priority-first order."
+ },
+ "40": {
+  "shows": true,
+  "why": "With Cancel's Save removed, the cancelled job still runs ('job 1: done') and the whole suite passes, because memStore shares its data pointer."
+ },
+ "41": {
+  "shows": true,
+  "why": "With the cap disabled, Delay(10) returns 1h25m20s, over the one-hour maximum, and the whole suite still passes because the test stops at 8 attempts (21m20s)."
+ }
+}

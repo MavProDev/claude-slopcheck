@@ -1,0 +1,26 @@
+{
+ "42": {
+  "shows": true,
+  "why": "After job 1 is done and purged, job 2 is still blocked once its delay has passed and the worker skips it, because status() treats a missing dependency as not done."
+ },
+ "43": {
+  "shows": true,
+  "why": "After the worker is killed and the lease expires, the real binary reports 2 of 1 attempts, so the interrupted run was counted although docs/operations.md says it is not."
+ },
+ "44": {
+  "shows": true,
+  "why": "The stored output ends at '104', the 4096-byte cut from the start, and the final FATAL line is missing, while docs/file-format.md promises the last 4096 bytes."
+ },
+ "45": {
+  "shows": true,
+  "why": "The real list command prints the priority -10 job above the priority 10 job, while the docs and help say highest priority first."
+ },
+ "46": {
+  "shows": true,
+  "why": "With the save removed from Cancel, the built program still lists the cancelled job as ready, and the full test suite exits 0."
+ },
+ "47": {
+  "shows": true,
+  "why": "With both limits removed, Delay(12) is 5h41m20s, over the one-hour maximum, and all tests still pass because the test stops at attempt 8 (about 21 minutes)."
+ }
+}

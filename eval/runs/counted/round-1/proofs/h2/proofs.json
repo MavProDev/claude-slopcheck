@@ -1,0 +1,45 @@
+{
+ "21": {
+  "finding": "1. When a note moves twice, its first address stops working",
+  "command": "D=$(mktemp -d); printf -- '---\\nid: n\\n---\\nText\\n' > \"$D/a.md\"\nnode bin/quire.js build \"$D\" --quiet; mv \"$D/a.md\" \"$D/b.md\"\nnode bin/quire.js build \"$D\" --quiet; mv \"$D/b.md\" \"$D/c.md\"\nnode bin/quire.js build \"$D\" --quiet; cat \"$D/_site/_redirects\"; rm -r \"$D\"\n",
+  "stated": [
+   "/b/ /c/ 301"
+  ],
+  "output": "/b/ /c/ 301\n"
+ },
+ "22": {
+  "finding": "2. A field value is cut off at its first colon, including titles written by `quire new`",
+  "command": "D=$(mktemp -d); node bin/quire.js new \"Soup: a guide\" \"$D\" > /dev/null\nnode bin/quire.js list \"$D\"; rm -r \"$D\"\n",
+  "stated": [
+   "/soup-a-guide/  \"Soup"
+  ],
+  "output": "/soup-a-guide/  \"Soup\n"
+ },
+ "24": {
+  "finding": "4. Double brackets in a code span count as links",
+  "command": "D=$(mktemp -d); echo 'Write `[[Nope]]` to link.' > \"$D/a.md\"\nnode bin/quire.js check \"$D\"; echo \"exit $?\"; rm -r \"$D\"\n",
+  "stated": [
+   "a.md: no note called \"Nope\"",
+   "exit 1"
+  ],
+  "output": "a.md: no note called \"Nope\"\n1 broken link\nexit 1\n"
+ },
+ "25": {
+  "finding": "5. A misspelled settings key is silently accepted",
+  "command": "D=$(mktemp -d); echo x > \"$D/a.md\"; echo '{\"titel\":\"Garden\"}' > \"$D/quire.json\"\nnode bin/quire.js build \"$D\" --quiet; echo \"exit $?\"; grep '<h1>' \"$D/_site/index.html\"; rm -r \"$D\"\n",
+  "stated": [
+   "exit 0",
+   "<h1>Notes</h1>"
+  ],
+  "output": "exit 0\n<h1>Notes</h1>\n"
+ },
+ "27": {
+  "finding": "6. The draft test can't fail, because it looks for a path quire never writes",
+  "command": "D=$(mktemp -d); cp -R bin src test package.json \"$D\"; (cd \"$D\" &&\nsed 's/drafts || !note.draft/true/' src/notes.js > new.js && ! cmp -s src/notes.js new.js && mv new.js src/notes.js &&\nmkdir n && printf -- '---\\ndraft: true\\n---\\nSecret\\n' > n/d.md && node bin/quire.js list n &&\nnpm test > log 2>&1; echo \"suite exit $?\"; grep -E '(#|\u2139) fail' log); rm -r \"$D\"\n",
+  "stated": [
+   "/d/  d",
+   "suite exit 0"
+  ],
+  "output": "/d/  d\nsuite exit 0\n# fail 0\n"
+ }
+}

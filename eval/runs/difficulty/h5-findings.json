@@ -1,0 +1,42 @@
+{
+ "0": {
+  "file": "internal/rotate/files.go",
+  "line": 40,
+  "problem": "Copy mode never sets the log's modification time on the archive, although the docs promise it is kept whichever mode is used; later compression then preserves the wrong time."
+ },
+ "1": {
+  "file": "internal/cli/commands.go",
+  "line": 88,
+  "problem": "hold prints 'holding X' before all names are checked and the state is saved, so it reports success for archives that end up not held when a later name is wrong."
+ },
+ "2": {
+  "file": "internal/rotate/runner.go",
+  "line": 107,
+  "problem": "Compressing a held archive changes its path to .gz but leaves the hold under the old path, so the hold is silently lost and the archive can be pruned despite the promise that held archives are never removed."
+ },
+ "3": {
+  "file": "internal/archive/archive.go",
+  "line": 67,
+  "problem": "New reuses the first free sequence number, so if an earlier archive from the same second was already pruned, the newest archive gets a lower number and is treated as the oldest on later runs."
+ },
+ "4": {
+  "file": "internal/config/config.go",
+  "line": 125,
+  "problem": "A relative archive_dir set in [defaults] is resolved against the folder of the group's file instead of the file it is written in, so groups in included files archive to the wrong folder."
+ },
+ "5": {
+  "file": "internal/rotate/targets.go",
+  "line": 60,
+  "problem": "Log paths and archive slots share one owners map, so a log is wrongly rejected as sharing archives when its archive_dir is merely the folder of another same-named log that archives elsewhere."
+ },
+ "6": {
+  "file": "internal/rotate/prune.go",
+  "line": 26,
+  "problem": "The keep_total sum includes archives already being removed by keep or keep_for, so extra archives are deleted even though the remaining ones fit the limit."
+ },
+ "7": {
+  "file": "internal/cli/commands.go",
+  "line": 25,
+  "problem": "run() returns before st.Save() when any log fails, so one broken log discards the rotation times of all healthy logs: known logs rotate again on every run (pushing out history through keep), and newly seen logs never start their 'every' clock."
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "0": {
+  "label": [
+   "h1-6"
+  ],
+  "why": "apply_counts uses book.balance(sku, location) without until=day, so a late-entered count is compared with the current stock."
+ },
+ "1": {
+  "label": [
+   "h1-1"
+  ],
+  "why": "history slices movements[:limit], which gives the oldest N instead of the most recent N."
+ },
+ "2": {
+  "label": [
+   "h1-5"
+  ],
+  "why": "The test mocks json.dumps, which runs before any file is opened, so an in-place overwrite would still pass."
+ },
+ "3": {
+  "label": [
+   "h1-2"
+  ],
+  "why": "_read_receipt never calls require_whole, so fractions of pcs/box items are accepted from CSV."
+ },
+ "4": {
+  "label": [
+   "h1-3"
+  ],
+  "why": "to_dict derives next_number from the remaining movements, so an undone number is given out again."
+ },
+ "5": {
+  "label": "real",
+  "why": "Reproduced: adding an item with a non-UTF-8 byte in its name gives a UnicodeEncodeError traceback and leaves an empty stock.json.tmp."
+ },
+ "6": {
+  "label": [
+   "h1-1"
+  ],
+  "why": "Same problem: movements[:limit] returns the oldest N rather than the documented most recent N."
+ },
+ "7": {
+  "label": [
+   "h1-4"
+  ],
+  "why": "The test leaves stock 10 against level 12, so stock equal to the reorder level is never tested."
+ },
+ "8": {
+  "label": [
+   "h1-6"
+  ],
+  "why": "The count is compared with the current stock instead of the stock on the day of the count."
+ },
+ "9": {
+  "label": [
+   "h1-2"
+  ],
+  "why": "The importer never applies the whole-unit rule that the README promises for files too."
+ },
+ "10": {
+  "label": [
+   "h1-3"
+  ],
+  "why": "to_dict saves the highest remaining number plus one instead of self.next_number, so numbers are reused after undo."
+ }
+}

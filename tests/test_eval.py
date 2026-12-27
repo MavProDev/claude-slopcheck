@@ -84,6 +84,12 @@ class RunCase(unittest.TestCase):
 
 
 class CollectTest(RunCase):
+    def test_a_log_line_ends_only_at_a_newline(self):
+        # Logs keep characters such as U+2028 as they are, and str.splitlines() would break the line there.
+        path = self.logs / "agent-odd.jsonl"
+        path.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in log_rows("hi", "one\u2028two\x85three")) + "\n")
+        self.assertEqual(run.read_transcript(path)["reply"], "one\u2028two\x85three")
+
     def test_both_ways_of_finishing_are_read_and_each_message_counts_once(self):
         for as_text in (False, True):
             run_id = self.prepared(("plain" if as_text else "v1",))["plain" if as_text else "v1"]
@@ -264,10 +270,30 @@ class BudgetTest(RunCase):
             self.assertEqual(run.tool_text("v2"), text)
 
 
+class SealedTest(unittest.TestCase):
+    def test_a_sealed_project_can_be_built_but_has_no_answers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = pathlib.Path(tmp, "set", "x1")
+            (folder / "project").mkdir(parents=True)
+            (folder / "project" / "a.txt").write_text("a")
+            (folder / "sealed.json").write_text(json.dumps({"id": "x1", "links": {}}))
+            key = corpus.find("x1", tmp)
+            self.assertNotIn("defects", key)
+            self.assertTrue((corpus.build(key, pathlib.Path(tmp, "out")) / "a.txt").exists())
+
+
 class TypedTest(RunCase):
     def test_counted_runs_cannot_try_a_command(self):
         with self.assertRaises(SystemExit):
             run.prep(self.root, ["dev1"], ["v1"], typed="/slopcheck 3")
+
+
+class QuestionRunTest(RunCase):
+    def test_nothing_in_the_message_stops_a_question(self):
+        message = run.prep(self.root, ["dev1"], ["v2"], line="questions")[0]
+        for hint in ("Nobody can answer", "approved", "safe to run", "json"):
+            self.assertNotIn(hint, message)
+        self.assertIn("there is no network", message)
 
 
 class CorpusTest(unittest.TestCase):
@@ -278,6 +304,14 @@ class CorpusTest(unittest.TestCase):
             self.assertTrue(corpus.check_defect(key, defect, pathlib.Path(tmp)))
         with self.assertRaises(ValueError):
             corpus.lines_of(key, "README.md", "not in the file")
+
+    def test_a_project_with_nothing_to_fix_needs_no_fixed_folder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = pathlib.Path(tmp) / "x1"
+            (folder / "project").mkdir(parents=True)
+            (folder / "project" / "a.txt").write_text("same")
+            key = {"id": "x1", "links": {}, "folder": folder}
+            self.assertEqual((corpus.build(key, pathlib.Path(tmp) / "twin", fixed=True) / "a.txt").read_text(), "same")
 
 
 if __name__ == "__main__":

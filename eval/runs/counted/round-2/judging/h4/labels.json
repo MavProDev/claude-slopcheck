@@ -1,0 +1,50 @@
+{
+ "0": {
+  "label": "real",
+  "why": "Ran it: with an empty calendar, both an unreadable --to and a reversed range print 'nothing planned' and exit 0, while the README promises exit code 1."
+ },
+ "1": {
+  "label": "real",
+  "why": "Ran it: nextOccurrences with limit -1 or undefined throws a plain RangeError, while the README says bad input throws a RepcalError."
+ },
+ "2": {
+  "label": "real",
+  "why": "Ran it: null skip, moves or extra each crash with an uncaught TypeError, while docs/files.md promises a message."
+ },
+ "3": {
+  "label": "real",
+  "why": "Ran it: saveCalendar accepts a createEvent result without an id, then loadCalendar rejects the file with 'an event has no valid id'; insertEvent is not exported and the README does not mention ids."
+ },
+ "4": {
+  "label": "real",
+  "why": "Ran it: add through a dangling symlink replaced the link with a regular file, contrary to docs/files.md."
+ },
+ "5": {
+  "label": "real",
+  "why": "Same confirmed problem as finding 4: existsSync is false for a dangling link, so the rename overwrites the link."
+ },
+ "6": {
+  "label": "real",
+  "why": "Ran it: a custom uid 'a,b;c' is exported as 'UID:a,b;c' without the escaping an iCalendar TEXT value needs."
+ },
+ "7": {
+  "label": "real",
+  "why": "Same confirmed problem as finding 0: dates are only checked inside occurrencesBetween, which never runs when there are no events."
+ },
+ "8": {
+  "label": "real",
+  "why": "From the code: starting on 2199-12-26 or later, addDays gives an end date in 2200, which parseDate rejects as soon as the calendar has an event."
+ },
+ "9": {
+  "label": "real",
+  "why": "Same confirmed problem as finding 2: null passes the '?? []' list check and then crashes createEvent with a TypeError."
+ },
+ "10": {
+  "label": "real",
+  "why": "Ran it: 'try \"every day\" --limit x' prints 'every day' to standard output before the usage error and exit code 2."
+ },
+ "11": {
+  "label": "real",
+  "why": "Ran it: skipDate on a loaded event loses its id (all four functions rebuild through createEvent), so saveCalendar writes a file loadCalendar rejects."
+ }
+}

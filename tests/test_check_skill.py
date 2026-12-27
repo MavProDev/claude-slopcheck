@@ -1,4 +1,6 @@
+import hashlib
 import importlib.util
+import json
 import pathlib
 import subprocess
 import tempfile
@@ -48,6 +50,29 @@ class SkillTest(unittest.TestCase):
             self.assertEqual(check.zip_problems(root / "a.zip", GOOD.encode()), [])
             self.assertTrue(check.zip_problems(root / "a.zip", b"other"))
             self.assertTrue(check.readme_problems("<!-- measured -->found 31<!-- /measured -->", root))
+
+    def test_a_frozen_file_may_not_change(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / "eval").mkdir()
+            (root / "SKILL.md").write_text("one")
+            self.assertEqual(check.frozen_problems(root), [])
+            digest = hashlib.sha256(b"one").hexdigest()
+            (root / "eval" / "frozen.json").write_text(json.dumps({"SKILL.md": digest}))
+            self.assertEqual(check.frozen_problems(root), [])
+            (root / "SKILL.md").write_text("two")
+            self.assertTrue(check.frozen_problems(root))
+
+
+class ResultTableTest(unittest.TestCase):
+    def test_the_real_pages_pass_and_swapped_or_wrong_numbers_fail(self):
+        text = (check.ROOT / "README.md").read_text()
+        self.assertEqual(check.result_table_problems("README.md", text), [])
+        for old, new in (("| **16 of 18** | 6 of 18 |", "| 6 of 18 | **16 of 18** |"), ("| **16 of 18** |", "| **18 of 18** |"),
+                         ("| 16 of 18 | 18 of 18 |", "| 18 of 18 | 16 of 18 |"), ("| False alarms | 0 | 0 |", "| False alarms | 0 | 5 |"),
+                         ("2.2 times the tokens", "5 times the tokens")):
+            self.assertIn(old, text)
+            self.assertTrue(check.result_table_problems("README.md", text.replace(old, new)), new)
 
 
 if __name__ == "__main__":

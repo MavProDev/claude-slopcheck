@@ -1,6 +1,8 @@
 ---
 name: slopcheck
 description: Checks whether a project does what it says. Takes the claims in its README, docs, help text and messages, runs the code to test each one, and breaks the code in a scratch copy to see whether the tests notice. Use when the user asks for a slop check, asks whether a whole project or its README holds up, asks whether finished work really does what was claimed, or asks whether the tests would catch a break. Not for reviewing a diff for bugs, security audits, style, or answering a question about one function.
+metadata:
+  version: "2.0.0"
 ---
 
 # Slopcheck

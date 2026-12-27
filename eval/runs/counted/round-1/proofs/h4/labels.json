@@ -1,0 +1,14 @@
+{
+ "11": {
+  "shows": true,
+  "why": "change() rebuilds the event through createEvent, which drops the id; saveCalendar writes it without one, and the real CLI then refuses to read the file, as the output shows."
+ },
+ "13": {
+  "shows": true,
+  "why": "fromRecord lets null through with `?? []`, but createEvent's defaults only cover undefined, so spreading null throws an uncaught TypeError, which the real CLI run prints instead of a repcal message."
+ },
+ "14": {
+  "shows": true,
+  "why": "nextOccurrences passes the limit unchecked to iterator take(), and the output shows a RangeError that is not a RepcalError, although the README says bad input throws a RepcalError."
+ }
+}

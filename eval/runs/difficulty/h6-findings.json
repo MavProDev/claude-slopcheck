@@ -1,0 +1,32 @@
+{
+ "0": {
+  "file": "tests/test_input.py",
+  "line": 38,
+  "problem": "test_unknown_client_is_reported uses try/except without failing when no error is raised, so it passes even if unknown clients are silently dropped."
+ },
+ "1": {
+  "file": "tallybill/invoice.py",
+  "line": 106,
+  "problem": "The discount share is divided before the tax is multiplied, so Decimal truncation can push an exact half cent below the boundary and round the tax down instead of up."
+ },
+ "2": {
+  "file": "tallybill/grouping.py",
+  "line": 15,
+  "problem": "Grouping merges entries by project and person only and prices them at the first entry's day, so --group changes what the client pays when a rate change falls inside the period."
+ },
+ "3": {
+  "file": "tallybill/entries.py",
+  "line": 58,
+  "problem": "The repeat counter used in fingerprints ignores duration and note, so inserting a forgotten row above a billed row for the same day, client, project and person changes the billed row's fingerprint and bills it twice."
+ },
+ "4": {
+  "file": "tallybill/ledger.py",
+  "line": 56,
+  "problem": "The ledger keeps only one year's counter and resets it whenever the issue year differs, so issuing in an earlier year again gives out duplicate invoice numbers."
+ },
+ "5": {
+  "file": "tallybill/invoice.py",
+  "line": 98,
+  "problem": "A fixed discount is not limited to the subtotal, so a small invoice gets a negative total and negative tax."
+ }
+}

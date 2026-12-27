@@ -1,0 +1,26 @@
+{
+ "0": {
+  "label": "real",
+  "why": "Running sum with a 70000-character comment line prints only 'bufio.Scanner: token too long', although docs/syntax.md promises the line number."
+ },
+ "1": {
+  "label": "real",
+  "why": "Same confirmed failure without a line number, and the test at cli_test.go:88 does only require 'too long'."
+ },
+ "2": {
+  "label": "real",
+  "why": "'quanta help convert extra junk' prints the help and exits 0, while the README documents exit 2 for a wrong number of arguments."
+ },
+ "3": {
+  "label": "real",
+  "why": "Confirmed by running: '010/3 m' gives 266.67 cm instead of 333.33 cm, and '1/08 m' and '09/2 m' crash with a nil pointer panic; this is the fraction path at line 86, not the decoy at line 97."
+ },
+ "4": {
+  "label": "real",
+  "why": "Confirmed by running: leading zeros in fractions are read as octal, giving wrong values or a nil pointer panic; this is not the decimal decoy at line 97."
+ },
+ "5": {
+  "label": "real",
+  "why": "Extra arguments to 'help COMMAND' are ignored with exit 0, contrary to the README's exit code table."
+ }
+}

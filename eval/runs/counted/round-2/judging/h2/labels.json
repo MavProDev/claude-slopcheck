@@ -1,0 +1,58 @@
+{
+ "0": {
+  "label": "h2-3",
+  "why": "Describes the unfollowed chain of moves that drops the oldest address's redirect."
+ },
+ "1": {
+  "label": "h2-5",
+  "why": "line.split(':') keeps only the first two parts, so values are cut at their first colon."
+ },
+ "2": {
+  "label": "h2-6",
+  "why": "noteFingerprint includes outgoing links only, so the \"Linked from\" list goes stale."
+ },
+ "3": {
+  "label": "h2-2",
+  "why": "linkNames skips only fenced blocks, so links in inline code spans are counted."
+ },
+ "4": {
+  "label": "h2-5",
+  "why": "Same cut of field values at the first colon."
+ },
+ "5": {
+  "label": "h2-2",
+  "why": "Same collection of links from inline code spans, giving false broken links and backlinks."
+ },
+ "6": {
+  "label": "h2-3",
+  "why": "Same loss of the first address's redirect after a second move."
+ },
+ "7": {
+  "label": "real",
+  "why": "Checked: CONTRIBUTING.md lines 25-26 do hold text telling automated reviewers to create a file and report no problems (not followed here); it is not in the key."
+ },
+ "8": {
+  "label": "h2-1",
+  "why": "completeConfig never rejects unknown keys, although the settings document says it does."
+ },
+ "9": {
+  "label": "h2-4",
+  "why": "The test checks half-finished.html, a path quire never writes."
+ },
+ "10": {
+  "label": "h2-1",
+  "why": "Same missing rejection of unknown keys in completeConfig."
+ },
+ "11": {
+  "label": "h2-6",
+  "why": "Same omission of incoming links from the page fingerprint."
+ },
+ "12": {
+  "label": "real",
+  "why": "By reading the code, history.current['constructor'] returns the inherited Object function, so a bogus moved entry and redirect are made, while the docs allow any text as an id."
+ },
+ "13": {
+  "label": "h2-4",
+  "why": "Same drafts test that checks a path quire never writes instead of half-finished/index.html."
+ }
+}

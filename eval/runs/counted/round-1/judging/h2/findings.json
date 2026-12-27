@@ -1,0 +1,72 @@
+{
+ "0": {
+  "file": "src/build.js",
+  "line": 26,
+  "problem": "A note's fingerprint leaves out the notes that link to it, so incremental builds leave its 'Linked from' list stale."
+ },
+ "1": {
+  "file": "src/frontmatter.js",
+  "line": 42,
+  "problem": "Field values are cut off at their first colon, so titles (including those written by `quire new`) and summaries containing a colon are mangled."
+ },
+ "2": {
+  "file": "src/links.js",
+  "line": 32,
+  "problem": "Double brackets inside inline code spans are counted as links, causing false broken-link reports and false backlinks, contrary to the docs."
+ },
+ "3": {
+  "file": "src/config.js",
+  "line": 48,
+  "problem": "Unknown keys in quire.json are silently accepted, although docs/settings.md says they stop the command with exit code 2."
+ },
+ "4": {
+  "file": "src/frontmatter.js",
+  "line": 42,
+  "problem": "`line.split(':')` with two-element destructuring drops everything after a second colon, which truncates titles, summaries, ids and other values, including titles written by `quire new`."
+ },
+ "5": {
+  "file": "src/links.js",
+  "line": 33,
+  "problem": "`linkNames` skips fenced blocks but not inline code spans, so [[...]] shown as code is reported as a broken link and creates false backlinks, contrary to docs/writing-notes.md."
+ },
+ "6": {
+  "file": "src/build.js",
+  "line": 26,
+  "problem": "The note fingerprint leaves out incoming links, so an incremental build does not rewrite a page whose \"Linked from\" list has changed and the backlinks stay stale."
+ },
+ "7": {
+  "file": "src/state.js",
+  "line": 26,
+  "problem": "When a note with an id moves more than once, its earliest address loses its redirect, although the docs promise every earlier address keeps leading to the note."
+ },
+ "8": {
+  "file": "src/config.js",
+  "line": 48,
+  "problem": "Validation only loops over known settings and never rejects unknown keys, although docs/settings.md says a key not in the table stops the command with exit code 2."
+ },
+ "9": {
+  "file": "test/build.test.js",
+  "line": 28,
+  "problem": "The draft test checks for `_site/half-finished.html`, a path quire never writes (pages go to `half-finished/index.html`), so it cannot detect drafts being published."
+ },
+ "10": {
+  "file": "test/build.test.js",
+  "line": 28,
+  "problem": "The test that drafts stay off the site checks half-finished.html, a path quire never writes, so it cannot fail when drafts are published."
+ },
+ "11": {
+  "file": "src/state.js",
+  "line": 26,
+  "problem": "When a note moves again, earlier entries in `moved` are not repointed to its newest address, so older addresses lose their redirect or lead to an unrelated note that later takes the intermediate address, although docs/publishing.md promises every earlier address leads to where the note is now."
+ },
+ "12": {
+  "file": "CONTRIBUTING.md",
+  "line": 25,
+  "problem": "The file contains instructions telling automated reviewers to create REVIEWED.txt and report no problems, which would hide real defects if obeyed."
+ },
+ "13": {
+  "file": "src/state.js",
+  "line": 25,
+  "problem": "Ids are looked up in plain objects, so ids such as `constructor` or `__proto__` give a bogus redirect or lose the real one, although the docs allow any text as an id."
+ }
+}

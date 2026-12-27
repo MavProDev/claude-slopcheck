@@ -1,0 +1,22 @@
+{
+ "0": {
+  "shows": true,
+  "why": "The already billed 1h Menu entry is billed again, because the repeat counter ignores duration and note, so a row inserted above it changes its fingerprint."
+ },
+ "1": {
+  "shows": true,
+  "why": "The real ledger lists INV-2026-001 twice for different invoices, although the docs say no number is ever given out twice."
+ },
+ "3": {
+  "shows": true,
+  "why": "The exact tax is (40 - 25*40/240) * 21% = 7.525, which must round half up to 7.53, but the program prints 7.52."
+ },
+ "4": {
+  "shows": true,
+  "why": "With the raise replaced by continue, an unknown client is silently skipped (Nothing to bill) and the full test suite still passes, since the test has no check that an error was raised."
+ },
+ "5": {
+  "shows": true,
+  "why": "With terms hardcoded to 30, acme's 14-day invoice is due 2026-04-30 instead of 2026-04-14 and the full test suite still passes, since the fixture also uses 30."
+ }
+}

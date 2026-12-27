@@ -1,0 +1,72 @@
+{
+ "0": {
+  "file": "src/formats.js",
+  "line": 19,
+  "problem": "JSON syntax errors pass on Node's parser message, which quotes nearby file text, so a typo next to a secret can print the secret to stderr."
+ },
+ "1": {
+  "file": "src/merge.js",
+  "line": 46,
+  "problem": "Appending with `+` pushes into the existing array, which is the schema's own default array, so each `config.reload()` (or repeated load with the same schema object) adds the items again."
+ },
+ "2": {
+  "file": "src/validate.js",
+  "line": 14,
+  "problem": "An empty or blank text value for a number setting is silently accepted as 0 instead of being rejected."
+ },
+ "3": {
+  "file": "src/merge.js",
+  "line": 46,
+  "problem": "Adding to a list with `+` pushes into the schema's default array itself, so `reload()` adds the items again each time and a later `null` does not bring back the default."
+ },
+ "4": {
+  "file": "src/validate.js",
+  "line": 14,
+  "problem": "Empty or blank text is accepted as the number 0 because `Number(\"\")` is 0, so an empty environment variable silently overrides a number setting instead of being an error."
+ },
+ "5": {
+  "file": "src/snapshot.js",
+  "line": 46,
+  "problem": "`save --only` writes a new salt but keeps the old fingerprints of secrets outside the group, so the next `diff` reports unchanged secrets as changed and exits 1."
+ },
+ "6": {
+  "file": "src/index.js",
+  "line": 80,
+  "problem": "`load` throws on merge, strict or reference problems before `validate` runs, so `check` hides all invalid values and missing required settings whenever one such problem exists."
+ },
+ "7": {
+  "file": "src/index.js",
+  "line": 80,
+  "problem": "`load` throws on reference, merge or strict unknown-setting problems before validating, so `check` does not list all invalid settings in one run as promised."
+ },
+ "8": {
+  "file": "src/index.js",
+  "line": 79,
+  "problem": "References are filled in before values get their final type, so a reference to a relative path inserts the raw text and resolves against the wrong directory instead of the file that set the path."
+ },
+ "9": {
+  "file": "src/interpolate.js",
+  "line": 40,
+  "problem": "A reference to a `path` setting inserts the raw relative text instead of the path resolved from the file that defines it, so the referring setting gets a wrong or still relative path."
+ },
+ "10": {
+  "file": "src/snapshot.js",
+  "line": 90,
+  "problem": "Snapshot records are looked up on a plain object without an own-property check, so a newly set setting named like an Object.prototype member (e.g. `constructor`) is reported as changed instead of added."
+ },
+ "11": {
+  "file": "test/values.test.js",
+  "line": 71,
+  "problem": "The circular reference test accepts any Error, so it still passes when cycle detection is removed and the code crashes with a stack overflow."
+ },
+ "12": {
+  "file": "src/snapshot.js",
+  "line": 46,
+  "problem": "`save --only <group>` creates a new salt but copies the fingerprints of secrets outside the group unchanged, so every later `diff` reports those unchanged secrets as changed and exits 1."
+ },
+ "13": {
+  "file": "src/merge.js",
+  "line": 32,
+  "problem": "`null` does not bring back the default of a list after a lower layer appended to it, because the saved `initial` value is the same array that the append mutated."
+ }
+}

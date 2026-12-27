@@ -17,7 +17,7 @@ jobs:
       matrix:
         python: ["3.9", "3.13"]
     steps:
-      # No third-party actions, so nothing to pin except the Python images below, which come from the official
+      # No third-party actions, so there is nothing to pin. The Python images below are named by tag. They come from the official
       # Docker library and are only used to run our own tests on the oldest and newest supported version.
       - name: Check out the tested commit, with history for the version 1 lines
         env:
@@ -52,6 +52,12 @@ jobs:
           git fetch -q --depth 1 origin "${SHA}"
           git checkout -q FETCH_HEAD
           git remote remove origin
+      # One test project expects a gzip file of an exact size, and that differs between Go versions. So this uses the version
+      # the evaluation used. Go downloads it itself and checks it against its public checksum database.
+      - name: Use the Go version of the evaluation
+        run: |
+          root="$(GOTOOLCHAIN=go1.27.5 go env GOROOT)"
+          echo "$root/bin" >> "$GITHUB_PATH"
       - name: Every seeded defect fails its check, and every fix passes
         run: |
           node --version && go version && python3 --version

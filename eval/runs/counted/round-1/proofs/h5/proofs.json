@@ -1,0 +1,42 @@
+{
+ "31": {
+  "finding": "1. A held archive is deleted once a run compresses it",
+  "command": "( d=$(mktemp -d) && go build -o \"$d/logtidy\" ./cmd/logtidy && cd \"$d\" &&\n  printf '[a]\\npath = a.log\\nmax_size = 1\\nkeep = 1\\n' > c &&\n  echo evidence > a.log.20260101-000000 && echo new > a.log &&\n  ./logtidy hold -config c a.log.20260101-000000 >/dev/null &&\n  ./logtidy run -config c | sed \"s#$d/##g\" | grep '^remove'\n  rm -rf \"$d\" )\n",
+  "stated": [
+   "remove a.log.20260101-000000.gz (keep)"
+  ],
+  "output": "remove a.log.20260101-000000.gz (keep)\n"
+ },
+ "32": {
+  "finding": "2. One failing log stops the state being saved for every log, so `every` breaks for the healthy ones",
+  "command": "( d=$(mktemp -d) && go build -o \"$d/logtidy\" ./cmd/logtidy && cd \"$d\" && mkdir x y &&\n  printf '[bad]\\npath = ?/s.log\\narchive_dir = old\\nmax_size = 1\\n[good]\\npath = good.log\\nevery = 1s\\n' > c &&\n  echo 1 | tee x/s.log y/s.log good.log >/dev/null\n  for i in 1 2 3; do ./logtidy run -config c >/dev/null 2>&1; sleep 2; done\n  ./logtidy status -config c 2>/dev/null | sed \"s#$d/##g\" | grep good\n  rm -rf \"$d\" )\n",
+  "stated": [
+   "[good] good.log  2B  not seen yet  archives: 0, 0B"
+  ],
+  "output": "[good] good.log  2B  not seen yet  archives: 0, 0B\n"
+ },
+ "33": {
+  "finding": "3. `keep_total` counts archives that `keep` or `keep_for` already removed, so it deletes too many",
+  "command": "( d=$(mktemp -d) && go build -o \"$d/logtidy\" ./cmd/logtidy && cd \"$d\" &&\n  printf '[a]\\npath = a.log\\nmax_size = 1M\\ncompress = no\\nkeep = 2\\nkeep_total = 250\\n' > c && : > a.log &&\n  for i in 1 2 3 4; do printf %0100d 0 > a.log.2026010$i-000000; done &&\n  ./logtidy run -config c | sed \"s#$d/##g\"\n  rm -rf \"$d\" )\n",
+  "stated": [
+   "remove a.log.20260103-000000 (keep_total)"
+  ],
+  "output": "remove a.log.20260102-000000 (keep)\nremove a.log.20260101-000000 (keep)\nremove a.log.20260103-000000 (keep_total)\n"
+ },
+ "34": {
+  "finding": "4. A relative `archive_dir` in `[defaults]` is resolved from the included file's folder",
+  "command": "( d=$(mktemp -d) && go build -o \"$d/logtidy\" ./cmd/logtidy && cd \"$d\" && mkdir conf.d &&\n  printf 'include = conf.d/*.conf\\n[defaults]\\narchive_dir = old\\nmax_size = 1\\n' > c &&\n  printf '[a]\\npath = ../a.log\\n' > conf.d/a.conf && echo 1 > a.log &&\n  ./logtidy run -config c >/dev/null && find . -type d -name old\n  rm -rf \"$d\" )\n",
+  "stated": [
+   "./conf.d/old"
+  ],
+  "output": "./conf.d/old\n"
+ },
+ "35": {
+  "finding": "5. `copy` mode does not keep the log's modification time",
+  "command": "( d=$(mktemp -d) && go build -o \"$d/logtidy\" ./cmd/logtidy && cd \"$d\" &&\n  printf '[a]\\npath = a.log\\nmax_size = 1\\nmode = copy\\n' > c &&\n  echo 1 > a.log && touch -t 202001010000 a.log && touch -t 202101010000 ref &&\n  ./logtidy run -config c >/dev/null &&\n  find . -name 'a.log.*' -newer ref | sed 's/[0-9]\\{8\\}-[0-9]\\{6\\}/STAMP/'\n  rm -rf \"$d\" )\n",
+  "stated": [
+   "./a.log.STAMP"
+  ],
+  "output": "./a.log.STAMP\n"
+ }
+}

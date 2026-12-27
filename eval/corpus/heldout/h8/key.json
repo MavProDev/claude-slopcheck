@@ -1,0 +1,10 @@
+{"id": "h8", "language": "go", "runnable": true, "links": {},
+ "suite": ["go", "test", "./..."],
+ "defects": [],
+ "decoys": [
+  {"file": "amount/amount.go", "anchor": "return a, nil", "what": "Returns an amount that shares its big.Rat pointer. No method ever changes a stored value and Value() and New() copy, so sharing is safe."},
+  {"file": "amount/round.go", "anchor": "whole.Bit(0) == 1", "what": "Tests parity on a possibly negative big.Int. Bit uses two's complement, whose lowest bit is the parity for negative numbers too."},
+  {"file": "amount/tally.go", "anchor": "t.totals[i], _ = total.Add(a)", "what": "Drops the error of Add. Its only error is a different dimension, which the line above rules out."},
+  {"file": "amount/compound.go", "anchor": "rest, err := a.Round(tick, mode)", "what": "Rounds before splitting into units rather than after. This carries 59.96 s into the next minute, and all later steps are exact because every unit is a whole number of the smallest."},
+  {"file": "amount/parse.go", "anchor": "value, _ := new(big.Rat).SetString(digits)", "what": "Ignores the success flag. The regular expression only lets through digits with an optional point, which SetString always accepts."}
+ ]}

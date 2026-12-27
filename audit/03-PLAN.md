@@ -264,15 +264,96 @@ Relayed by the orchestrator, 2026-12-25. Owner: "I'll take your recommendations 
   3. Only then may a held-out project or answer exist. From here on no installed file changes. If one has to, stop and tell the
      orchestrator: that set can no longer be counted.
   4. Grade the uncounted plain runs, then encrypt the answers to `eval/heldout.pub`, delete the readable copies, and commit the
-     encrypted file with its hash.
+     encrypted file with its hash. The projects themselves stay readable, with `sealed.json` in place of the key.
   5. Counted runs. The orchestrator decrypts the answers when they are finished.
+
+- slopcheck-D7, 2026-12-27, staged. Owner: "Yuuuuuup" (to D7 and D8). First 4 held-out projects and 4 plain runs. The other 4 follow
+  only if the projected total stays within 1,300,000 leaf and 12,000,000 processed tokens and the find rate isn't clearly outside
+  35% to 85%. The counted runs need their own decision.
+- slopcheck-D8, 2026-12-27: yes. Plain and version 2 run first (48 runs). Version 1's 24 runs follow only if version 2 beats plain by
+  the rule below. METHOD.md says that version 1 was graded later and a little less blind.
+
+- slopcheck-D9, 2026-12-27. Owner: "Yes yes yes". Finish the held-out set. The writers of h5 to h8 also get
+  `eval/prompts/write-harder.md`. Counts per type stay the same. The leaf limit for D7 rises to 1,450,000. METHOD.md must say: stage B's
+  difficulty was adjusted from plain runs only; version 2 was frozen at `ac7db26` and hadn't seen any held-out project.
+
+**What "version 2 beats plain" means (set 2026-12-27, before any held-out project existed)**
+
+Over the 6 projects with defects, 3 runs each, at least one of these holds:
+1. it finds at least 10 points more of the false claims (54 chances: 6 more), or
+2. it finds at least 10 points more of the weak tests (27 chances: 3 more), or
+3. it calls at least 6 fewer false claims true.
+
+In the one that holds, it is also better on more projects than it is worse. And it doesn't find over 10 points fewer of the ordinary
+logic defects (27 chances: at most 2 fewer), or raise over 11 more false alarms. Proofs don't count here, because the plain request
+isn't asked for them. This only decides whether version 1 runs. A public "better than" needs the stricter rule in section 6.
+
+*Replaced on 2026-12-27 by the staged rule below (slopcheck-D10).* The orchestrator asked how often an equal version
+2 would pass by luck. By `audit/design/gate.py`, the three-way rule above passes it 15.7% of the time with the rates measured on the
+held-out set, 4.2% with margins of 8, 5 and 8.
+
+**Staged rule (approved as slopcheck-D10; `eval/decide.py`, error rates from `audit/design/staged.py`)**
+
+The plain request found all 18 false claims and all 9 logic defects, but 2 of 9 weak tests. So weak tests decide and the rest is a guard.
+One round is one run each of plain and version 2 on all 8 projects (16 runs). Version 2's lead in weak tests found, summed so far:
+
+| After round | Stop, no win | Win | Otherwise |
+|---|---|---|---|
+| 1 | 0 or less | 5 or more | round 2 |
+| 2 | 2 or less | 5 or more | round 3 |
+| 3 | 4 or less | 5 or more | - |
+
+A win also needs a lead on more projects than it trails, at most 2 other planted defects lost and at most 4 extra false alarms per round.
+
+| If version 2 | It wins | Runs on average |
+|---|---|---|
+| is equal | 3.9% | 23 |
+| finds 20 points more weak tests | 53% | 32 |
+| finds 30 points more | 79% | 31 |
+| finds 40 points more | 93% | 28 |
+
+All runs of all rounds are prepared before the answers are decrypted, so nothing seen while grading can change a later run.
+
+**Release rule margins, recomputed** with the plain runs' rates (find rate 0.8, false alarms 0.05 a run; none were seen, and zero would
+allow no false alarm at all). Version 1 runs as many rounds as version 2 did.
+
+| Rounds | Fewer hits than version 1 | More false alarms | False claims called true | An equal version passes |
+|---|---|---|---|---|
+| 1 | 5 | 2 | 3 | 96% |
+| 2 | 7 | 2 | 4 | 90% |
+| 3 | 9 | 3 | 6 | 93% |
 
 **Taken during PR 2, 2026-12-25**
 - A judge confirms what each proof shows, as well as the rerun. Code alone accepted proofs that had nothing to do with their finding.
 - A claim with no test at all is a "no" in the claims table, not a finding, to keep reports short.
+- The two evaluation agents live in `eval/agents/`, not `.claude/agents/`, so they don't load for people who open the repository.
+  Branch `bench` keeps the loadable copies. Suggested by the orchestrator.
+- METHOD.md must list as a limit: the private key for the held-out answers exists in one place; if lost, the set is rebuilt.
+
+- slopcheck-D10, 2026-12-27. Owner: "I'll take your recommendations yes". The staged rounds, at most 3, with a cap of 4,400,000 leaf and
+  14,500,000 processed tokens for all rounds with judging. Result: version 2 wins after round 2 (`eval/runs/counted/README.md`).
+
+- slopcheck-D11, 2026-12-27. Owner: "Sure" (to the recommendations for D11 and D12). Version 1's 16 runs are skipped: at most 7 fewer hits and
+  2 more false alarms were allowed after two rounds, and version 2 has 68 of 72 and none, so no version 1 score could fail it. Nothing claims
+  "better than version 1".
+- slopcheck-D12, 2026-12-27, same answer. Four question runs. Result: version 2 asked in 0 of 2, version 1 only at the end, in 2 of 2
+  (`eval/runs/questions/README.md`). So the README says that it may run code without asking.
+- Same answer: the held-out answers, reports and labels are published, which retires the set. The missed defect h6-6 is a known limit.
+
+**Taken, 2026-12-27**
+- Question runs also leave out "treat checkpoints as approved" and the request for a findings list. Either would have hidden a question.
+
+- The triggering test (section 6) was run late, after the release review found it missing: 20 of 20 on each half.
+- The one real run from `.claude/skills/` (section 7) wasn't done: this session may not install the skill for itself or start a nested one.
+  METHOD.md and the README say so, and it is an owner step after the release.
+- The noise range is replaced by the spread per round and the staged rule's error rates.
 
 **Still open**
-- slopcheck-D7: the budget for the held-out projects and the difficulty check, then the full evaluation.
+- For 2.1, from the release review: check that a file about to be edited really lies in the copy (absolute links), and keep the executable bit
+  when a broken file replaces a script.
+- Whether version 2 should ask before running code even when the user started it. Changing that changes the frozen file, so it is a 2.1 candidate.
+- Candidates for 2.1: list harmful behaviour that no document mentions as a finding, not as a side note; put only the output on the "Shows"
+  line.
 
 ## 11. The orchestrator's check, 2026-12-24
 

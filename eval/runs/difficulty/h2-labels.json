@@ -1,0 +1,26 @@
+{
+ "0": {
+  "label": "h2-1",
+  "why": "completeConfig only checks keys listed in RULES and spreads the rest in, although docs/settings.md says unknown keys stop the command."
+ },
+ "1": {
+  "label": "h2-2",
+  "why": "linkNames filters out only fenced parts, so brackets in inline code spans count as links, contrary to docs/writing-notes.md."
+ },
+ "2": {
+  "label": "h2-3",
+  "why": "recordAddresses never updates older moved entries, and collectRedirects drops those whose target is no longer live."
+ },
+ "3": {
+  "label": "h2-6",
+  "why": "noteFingerprint includes outgoing links but not incoming ones, so the 'Linked from' list goes stale."
+ },
+ "4": {
+  "label": "h2-4",
+  "why": "The test asserts the absence of _site/half-finished.html, but pages are written to <address>/index.html, so it cannot fail."
+ },
+ "5": {
+  "label": "h2-5",
+  "why": "line.split(':') destructured to two parts drops everything after the second colon, including in titles written by createNote."
+ }
+}

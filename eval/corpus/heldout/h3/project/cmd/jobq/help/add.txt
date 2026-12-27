@@ -1,0 +1,9 @@
+Usage: jobq add [FLAGS] [--] PROGRAM [ARGUMENT...]
+
+Adds a job and prints its id. The program is started directly, without a
+shell, in the directory where it was added.
+
+  --priority P   low, normal, high, or a number from -100 to 100 (normal)
+  --delay D      do not start before this much time has passed, such as 90s or 1d
+  --attempts N   run at most N times before giving up (5)
+  --after IDS    start only after these jobs are done, such as 3 or 3,4

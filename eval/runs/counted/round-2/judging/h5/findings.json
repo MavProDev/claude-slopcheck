@@ -1,0 +1,82 @@
+{
+ "0": {
+  "file": "internal/state/lock.go",
+  "line": 25,
+  "problem": "The code uses syscall.Flock, which Go does not provide on Solaris, so the build fails there although the README claims support for 'Linux and other Unix systems'."
+ },
+ "1": {
+  "file": "internal/rotate/runner.go",
+  "line": 107,
+  "problem": "Compressing a held archive renames it to .gz without moving its hold in the state, so the hold is lost and the archive can be pruned."
+ },
+ "2": {
+  "file": "internal/cli/commands.go",
+  "line": 25,
+  "problem": "When any log fails, run returns before st.Save(), so the state of all other logs is lost and new logs with only `every` never become due."
+ },
+ "3": {
+  "file": "internal/rotate/files.go",
+  "line": 40,
+  "problem": "Copy mode does not keep the log's modification time on the archive, and later compression then carries the wrong time forward."
+ },
+ "4": {
+  "file": "internal/rotate/prune.go",
+  "line": 26,
+  "problem": "The keep_total sum includes archives already chosen for removal by keep or keep_for, so combining the limits deletes archives that fit within both."
+ },
+ "5": {
+  "file": "internal/cli/commands.go",
+  "line": 25,
+  "problem": "run() returns before st.Save() if any log fails, so rotation and first-seen times are lost for all logs and one permanently failing log stops new `every`-based logs from ever rotating."
+ },
+ "6": {
+  "file": "internal/rotate/rotate_test.go",
+  "line": 119,
+  "problem": "TestBackToBackRotationsKeepBoth advances the clock a minute between runs, so it cannot detect same-second archives overwriting each other."
+ },
+ "7": {
+  "file": "internal/cli/commands.go",
+  "line": 88,
+  "problem": "hold prints \"holding <archive>\" before the operation is saved, so when a later name is wrong it reports a hold that does not exist."
+ },
+ "8": {
+  "file": "internal/rotate/runner.go",
+  "line": 107,
+  "problem": "Compressing a held archive changes its path without moving the hold, so the archive loses its protection and is deleted by the retention limits."
+ },
+ "9": {
+  "file": "internal/cli/commands.go",
+  "line": 88,
+  "problem": "hold prints 'holding X' before all names are checked and the state is saved, so it reports success for a hold that is then discarded."
+ },
+ "10": {
+  "file": "internal/rotate/prune.go",
+  "line": 26,
+  "problem": "The keep_total sum includes archives already being removed by keep or keep_for, so extra archives that fit within the limit are deleted."
+ },
+ "11": {
+  "file": "internal/rotate/targets.go",
+  "line": 60,
+  "problem": "Log paths and archive slots share one map, so a log is wrongly refused when another group's archive_dir is that log's folder and the file names match, even though their archives go to different folders."
+ },
+ "12": {
+  "file": "internal/rotate/targets.go",
+  "line": 60,
+  "problem": "Log paths and archive slots share one owners map, so a log is wrongly refused when its archive_dir is the folder of a same-named log that archives somewhere else."
+ },
+ "13": {
+  "file": "internal/config/config.go",
+  "line": 125,
+  "problem": "A relative archive_dir set in [defaults] is resolved against the folder of the file that defines the group, not the file it is written in, so groups in included files archive to the wrong place."
+ },
+ "14": {
+  "file": "internal/rotate/files.go",
+  "line": 40,
+  "problem": "copy mode never sets the archive's modification time to the log's, although docs/archives.md:9 promises this for both modes."
+ },
+ "15": {
+  "file": "internal/config/config.go",
+  "line": 125,
+  "problem": "A relative archive_dir set in [defaults] is resolved from the included group's folder instead of the folder of the file it is written in, contrary to docs/settings.md:43."
+ }
+}

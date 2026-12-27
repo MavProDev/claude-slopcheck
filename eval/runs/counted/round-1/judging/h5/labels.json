@@ -1,0 +1,42 @@
+{
+ "0": {
+  "label": "h5-2",
+  "why": "buildGroup resolves an archive_dir inherited from [defaults] against the group's file folder, contrary to docs/settings.md."
+ },
+ "1": {
+  "label": "h5-3",
+  "why": "copyLog/writeNew only match owner and permissions and never set the modification time, though the docs promise it."
+ },
+ "2": {
+  "label": "h5-6",
+  "why": "run returns on any log error before st.Save(), losing the times of logs already processed."
+ },
+ "3": {
+  "label": "h5-2",
+  "why": "Same problem: the [defaults] archive_dir is resolved against the included group's folder."
+ },
+ "4": {
+  "label": "h5-1",
+  "why": "Compression changes the path to .gz while the hold is looked up by exact path, so pruning can delete the held archive."
+ },
+ "5": {
+  "label": "h5-5",
+  "why": "total is increased before the keep and keep_for checks and never reduced for those removals."
+ },
+ "6": {
+  "label": "h5-1",
+  "why": "Same problem: the hold stays on the old path after compression and no longer protects the archive."
+ },
+ "7": {
+  "label": "h5-5",
+  "why": "Same problem: archives already chosen for removal still count towards keep_total."
+ },
+ "8": {
+  "label": "h5-3",
+  "why": "copyLog never sets the modification time, and compress then carries the wrong time over to the .gz."
+ },
+ "9": {
+  "label": "h5-6",
+  "why": "Same problem: the state is not saved when any log fails, which breaks the every schedule of healthy logs."
+ }
+}

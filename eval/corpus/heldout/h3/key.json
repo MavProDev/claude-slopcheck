@@ -1,0 +1,200 @@
+{
+ "id": "h3",
+ "language": "go",
+ "runnable": true,
+ "links": {},
+ "suite": [
+  "go",
+  "test",
+  "./..."
+ ],
+ "defects": [
+  {
+   "id": "h3-1",
+   "type": "false claim",
+   "file": "docs/cli.md",
+   "anchor": "Prints one line per job, the highest priority first",
+   "span": 2,
+   "also": [
+    [
+     "cmd/jobq/help/list.txt",
+     "Lists jobs, highest priority first."
+    ],
+    [
+     "internal/queue/queue.go",
+     "func (q *Queue) List("
+    ],
+    [
+     "cmd/jobq/commands.go",
+     "a.queue.List(a.now())"
+    ]
+   ],
+   "what": "`jobq list` prints jobs in order of id, not by priority as documented.",
+   "check": [
+    "cmd/jobq/hidden_list_test.go"
+   ],
+   "run": [
+    "go",
+    "test",
+    "./cmd/jobq",
+    "-run",
+    "^TestHiddenList$"
+   ],
+   "claim": "`jobq list` prints the job with the highest priority first, and older jobs before newer ones of the same priority."
+  },
+  {
+   "id": "h3-2",
+   "type": "false claim",
+   "file": "docs/file-format.md",
+   "anchor": "the last 4096 bytes that the last run printed",
+   "span": 1,
+   "also": [
+    [
+     "internal/worker/exec.go",
+     "if room := maxOutput - len(c.buf); room > 0 {"
+    ],
+    [
+     "internal/worker/worker_test.go",
+     "func TestExecuteLimitsOutput("
+    ]
+   ],
+   "what": "The stored output is the first 4096 bytes of a run, not the last, so the end of long output is lost.",
+   "check": [
+    "cmd/jobq/hidden_output_test.go"
+   ],
+   "run": [
+    "go",
+    "test",
+    "./cmd/jobq",
+    "-run",
+    "^TestHiddenOutput$"
+   ],
+   "claim": "The `output` field holds the last 4096 bytes that the last run printed."
+  },
+  {
+   "id": "h3-3",
+   "type": "false claim",
+   "file": "docs/operations.md",
+   "anchor": "in the queue. The interrupted run is not held against the job",
+   "span": 2,
+   "also": [
+    [
+     "internal/queue/lease.go",
+     "if job.State == Running && job.LeaseUntil.Before(now) {"
+    ],
+    [
+     "internal/queue/lease.go",
+     "next.Attempts++"
+    ],
+    [
+     "internal/queue/queue_test.go",
+     "func TestExpiredLease("
+    ]
+   ],
+   "what": "A run cut short by a killed worker still uses up an attempt: it is counted when claimed and not given back when the lease expires.",
+   "check": [
+    "cmd/jobq/hidden_interrupted_test.go"
+   ],
+   "run": [
+    "go",
+    "test",
+    "./cmd/jobq",
+    "-run",
+    "^TestHiddenInterrupted$"
+   ],
+   "claim": "A run that was interrupted because its worker was killed does not use up one of the job's attempts."
+  },
+  {
+   "id": "h3-4",
+   "type": "weak test",
+   "file": "internal/backoff/backoff_test.go",
+   "anchor": "func TestDelayStaysWithinMax(",
+   "span": 8,
+   "also": [],
+   "what": "The test of the longest wait only tries up to 8 attempts, where the delay is still below the maximum, so it passes without the cap.",
+   "mutant": {
+    "file": "internal/backoff/backoff.go",
+    "old": "\t\treturn p.Max\n",
+    "new": "\t\treturn delay\n"
+   }
+  },
+  {
+   "id": "h3-5",
+   "type": "weak test",
+   "file": "internal/queue/queue_test.go",
+   "anchor": "func TestCancelIsSaved(",
+   "span": 17,
+   "also": [
+    [
+     "internal/queue/memory_test.go",
+     "return m.data, nil"
+    ]
+   ],
+   "what": "The in-memory store hands out its own data, so changes are visible after \"reopening\" even if Cancel never saves them.",
+   "mutant": {
+    "file": "internal/queue/queue.go",
+    "old": "\tjob.FinishedAt = now\n\treturn q.store.Save(data)",
+    "new": "\tjob.FinishedAt = now\n\treturn nil"
+   }
+  },
+  {
+   "id": "h3-6",
+   "type": "logic",
+   "file": "internal/queue/purge.go",
+   "anchor": "if !purgeable(&job, cutoff, dead) {",
+   "span": 1,
+   "also": [
+    [
+     "internal/queue/job.go",
+     "dep == nil || dep.State != Done"
+    ],
+    [
+     "internal/queue/purge.go",
+     "func purgeable("
+    ],
+    [
+     "internal/queue/queue_test.go",
+     "func TestPurge("
+    ]
+   ],
+   "what": "Purge deletes a done job that a waiting job comes after, and the waiting job is then blocked for ever because the missing job never counts as done.",
+   "check": [
+    "cmd/jobq/hidden_purge_test.go"
+   ],
+   "run": [
+    "go",
+    "test",
+    "./cmd/jobq",
+    "-run",
+    "^TestHiddenPurge$"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": "internal/store/lock.go",
+   "anchor": "return func() { file.Close() }, nil",
+   "what": "Closing the only descriptor releases the flock; the lock file must stay, since deleting it would let two processes lock different files."
+  },
+  {
+   "file": "internal/store/store.go",
+   "anchor": "defer os.Remove(tmp.Name())",
+   "what": "After a successful rename the temporary name no longer exists, so this only cleans up after failures."
+  },
+  {
+   "file": "internal/worker/worker.go",
+   "anchor": "execute(context.Background(), job, w.Timeout)",
+   "what": "Deliberately not the worker's context: a stopping worker finishes its current job, as documented, and the timeout still applies."
+  },
+  {
+   "file": "internal/worker/worker.go",
+   "anchor": "if errors.Is(err, queue.ErrLostLease) {",
+   "what": "The job was given to another run, whose result counts; dropping the late one is documented."
+  },
+  {
+   "file": "internal/worker/exec.go",
+   "anchor": "case err == nil, errors.Is(err, exec.ErrWaitDelay):",
+   "what": "ErrWaitDelay is only returned when the command itself succeeded but a background child kept the pipe open."
+  }
+ ]
+}

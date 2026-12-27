@@ -1,0 +1,17 @@
+{
+ "0": {
+  "file": "cli/commands.go",
+  "line": 139,
+  "problem": "`quanta sum` fails on any line of 64 KiB or more, even when the excess is only a comment that should be skipped, and the error does not name the line as docs/syntax.md:60 promises."
+ },
+ "1": {
+  "file": "amount/parse.go",
+  "line": 86,
+  "problem": "Fractions whose numerator or denominator has a leading zero are parsed as octal by big.Rat.SetString, giving silently wrong values, or a nil-pointer panic when the digits include 8 or 9 because the ok result is discarded."
+ },
+ "2": {
+  "file": "cli/cli_test.go",
+  "line": 132,
+  "problem": "TestUnits checks only the line count and the row for minutes, so the documented claim that `quanta units` shows exact sizes can break without any test failing."
+ }
+}

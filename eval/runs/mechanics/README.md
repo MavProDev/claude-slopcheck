@@ -19,4 +19,8 @@ These show that the steps work. They aren't counted for or against any version.
 **Proofs.** 15 of 17 reruns showed what they said. The two that didn't had the right answer quoted beside the real output, so not
 every quoted text could appear. The report format now keeps them apart, and the next run (`r158732d9`) passed 2 of 2.
 
-The skill changed between runs. `../prepared.csv` has the hash each run got.
+**On the final file (2026-12-27).** Three more runs, all passed: dev1 (`r00b355ba`), dev3 (`rbb9da535`) and dev4 (`r0f061250`). All 10
+proofs showed what they said. The Go check wasn't repeated, because only three runs were approved. That file was then frozen;
+`eval/frozen.json` holds the hashes.
+
+The skill changed between the earlier runs. `../prepared.csv` has the hash each run got.

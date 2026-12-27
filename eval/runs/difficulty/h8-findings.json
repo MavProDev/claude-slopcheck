@@ -1,0 +1,12 @@
+{
+ "0": {
+  "file": "cli/commands.go",
+  "line": 151,
+  "problem": "When a line is longer than bufio.Scanner's 64 KiB limit, sum returns the raw scanner error without a line number, although docs/syntax.md says sum names the number of a line it can't read."
+ },
+ "1": {
+  "file": "amount/parse.go",
+  "line": 86,
+  "problem": "Fractions are parsed with big.Rat.SetString(\"m/n\"), which reads a leading zero as octal, and its failure result is ignored, so leading-zero fractions give silently wrong values or crash with a nil pointer panic."
+ }
+}

@@ -1,0 +1,6 @@
+Usage: jobq work [--drain] [--timeout D]
+
+Runs jobs one at a time until interrupted.
+
+  --drain      exit as soon as no job is ready
+  --timeout D  kill a command that runs longer than this (10m)

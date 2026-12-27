@@ -1,0 +1,9 @@
+[project]
+name = "tallybill"
+version = "0.6.1"
+description = "Turn time entries in a CSV file into numbered invoices"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+tallybill = "tallybill.cli:main"

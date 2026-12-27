@@ -1,0 +1,53 @@
+{
+ "42": {
+  "finding": "1. Purging a finished job blocks its dependents forever",
+  "command": "(d=$(mktemp -d) && go build -o \"$d/jobq\" ./cmd/jobq && cd \"$d\" && ./jobq add true && ./jobq add --delay 2s --after 1 -- echo hi && ./jobq work --drain && ./jobq purge --older-than 0s && sleep 3 && ./jobq work --drain; ./jobq list; rm -rf \"$d\")\n",
+  "stated": [
+   "2   blocked  0         0/5       echo hi"
+  ],
+  "output": "1\n2\njob 1: done\npurged 1\nID  STATUS   PRIORITY  ATTEMPTS  COMMAND\n2   blocked  0         0/5       echo hi\n"
+ },
+ "43": {
+  "finding": "2. A run cut short by a killed worker uses up an attempt",
+  "command": "(d=$(mktemp -d) && go build -o \"$d/jobq\" ./cmd/jobq && cd \"$d\" && ./jobq add --attempts 1 -- sh -c 'sleep 0.9; exit 1' && { ./jobq work --timeout 1s & p=$!; sleep 0.4; kill -9 $p; wait $p 2>/dev/null; sleep 62; ./jobq work --drain --timeout 5s; ./jobq show 1 | grep attempts; }; rm -rf \"$d\")\n",
+  "stated": [
+   "attempts:  2 of 1"
+  ],
+  "output": "1\njob 1: exit status 1, giving up after 2 attempts\nattempts:  2 of 1\n"
+ },
+ "44": {
+  "finding": "3. The first 4096 bytes of output are kept, not the last",
+  "command": "(d=$(mktemp -d) && go build -o \"$d/jobq\" ./cmd/jobq && cd \"$d\" && ./jobq add -- sh -c 'seq 1 2000; echo FATAL: the real error; exit 1' && ./jobq work --drain >/dev/null; ./jobq show 1 | tail -n 1; rm -rf \"$d\")\n",
+  "stated": [
+   "104"
+  ],
+  "output": "1\n104\n"
+ },
+ "45": {
+  "finding": "4. `jobq list` prints in id order, not priority order",
+  "command": "(d=$(mktemp -d) && go build -o \"$d/jobq\" ./cmd/jobq && cd \"$d\" && ./jobq add --priority low true && ./jobq add --priority high true && ./jobq list; rm -rf \"$d\")\n",
+  "stated": [
+   "1   ready   -10       0/5       true",
+   "2   ready   10        0/5       true"
+  ],
+  "output": "1\n2\nID  STATUS  PRIORITY  ATTEMPTS  COMMAND\n1   ready   -10       0/5       true\n2   ready   10        0/5       true\n"
+ },
+ "46": {
+  "finding": "5. `TestCancelIsSaved` passes even when cancel saves nothing",
+  "command": "(d=$(mktemp -d) && cp -R go.mod cmd internal \"$d\" && cd \"$d\" && f=internal/queue/queue.go && awk '/^func \\(q \\*Queue\\) Cancel/{c=1} c&&/return q.store.Save\\(data\\)/{sub(/q.store.Save\\(data\\)/,\"nil\");c=0} {print}' $f > new && ! cmp -s $f new && mv new $f && go build -o jobq ./cmd/jobq && ./jobq add true && ./jobq cancel 1 && ./jobq list && go test ./... >/dev/null; echo \"tests exit $?\"; rm -rf \"$d\")\n",
+  "stated": [
+   "1   ready   0         0/5       true",
+   "tests exit 0"
+  ],
+  "output": "1\nID  STATUS  PRIORITY  ATTEMPTS  COMMAND\n1   ready   0         0/5       true\ntests exit 0\n"
+ },
+ "47": {
+  "finding": "6. `TestDelayStaysWithinMax` never reaches the maximum",
+  "command": "(d=$(mktemp -d) && cp -R go.mod cmd internal \"$d\" && cd \"$d\" && f=internal/backoff/backoff.go && sed -e 's/ && delay < p.Max//' -e 's/if delay > p.Max {/if false {/' $f > new && ! cmp -s $f new && mv new $f && printf 'package backoff\\nimport \"testing\"\\nfunc TestShow(t *testing.T) { t.Log(\"wait after attempt 12:\", Default.Delay(12)) }\\n' > internal/backoff/show_test.go && go test -count=1 -v -run TestShow ./internal/backoff | grep wait && go test ./... >/dev/null; echo \"tests exit $?\"; rm -rf \"$d\")\n",
+  "stated": [
+   "wait after attempt 12: 5h41m20s",
+   "tests exit 0"
+  ],
+  "output": "    show_test.go:3: wait after attempt 12: 5h41m20s\ntests exit 0\n"
+ }
+}

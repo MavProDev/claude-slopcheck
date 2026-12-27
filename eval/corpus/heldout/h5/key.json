@@ -1,0 +1,210 @@
+{
+ "id": "h5",
+ "language": "go",
+ "runnable": true,
+ "links": {},
+ "suite": [
+  "go",
+  "test",
+  "-count=1",
+  "./..."
+ ],
+ "defects": [
+  {
+   "id": "h5-1",
+   "type": "false claim",
+   "file": "internal/state/state.go",
+   "anchor": "return s.Holds[archive]",
+   "span": 1,
+   "also": [
+    [
+     "docs/archives.md",
+     "A held archive is never removed by a later run"
+    ],
+    [
+     "internal/rotate/runner.go",
+     "a.Path, a.Gzip, a.Size = path, true, info.Size()"
+    ],
+    [
+     "internal/rotate/prune.go",
+     "if held(a.Path) {"
+    ],
+    [
+     "internal/rotate/files.go",
+     "dest := path + archive.GzipExt"
+    ],
+    [
+     "internal/cli/commands.go",
+     "st.Hold(path)"
+    ],
+    [
+     "internal/cli/help.go",
+     "Protects archives from removal. Name them"
+    ],
+    [
+     "internal/rotate/rotate_test.go",
+     "func TestHeldArchiveOutlivesLimit"
+    ]
+   ],
+   "what": "A hold is stored under the exact path, so when a later run compresses the held archive and adds .gz, the hold no longer matches and pruning deletes it.",
+   "check": [
+    "h5_1_test.go"
+   ],
+   "run": [
+    "go",
+    "test",
+    "-count=1",
+    "./h5_1_test.go"
+   ],
+   "claim": "A held archive is never removed by a later run, whichever limits it exceeds, until it is released."
+  },
+  {
+   "id": "h5-2",
+   "type": "false claim",
+   "file": "internal/config/config.go",
+   "anchor": "g.ArchiveDir = resolve(s.dir(), g.ArchiveDir)",
+   "span": 1,
+   "also": [
+    [
+     "docs/settings.md",
+     "A relative path is taken from the folder of the file it is written in"
+    ],
+    [
+     "internal/config/config_test.go",
+     "func TestInclude("
+    ]
+   ],
+   "what": "A relative archive_dir from [defaults] in the main file is resolved against the included file's folder when the group stands in an included file.",
+   "check": [
+    "h5_2_test.go"
+   ],
+   "run": [
+    "go",
+    "test",
+    "-count=1",
+    "./h5_2_test.go"
+   ],
+   "claim": "A relative archive_dir is taken from the folder of the settings file it is written in."
+  },
+  {
+   "id": "h5-3",
+   "type": "false claim",
+   "file": "internal/rotate/files.go",
+   "anchor": "err = writeNew(dest, info, func(out io.Writer) error {",
+   "span": 1,
+   "also": [
+    [
+     "docs/archives.md",
+     "An archive keeps the permissions and the modification time"
+    ],
+    [
+     "internal/rotate/rotate_test.go",
+     "func TestCopyMode("
+    ]
+   ],
+   "what": "In copy mode the archive gets the log's permissions but not its modification time, which becomes the time of the copy.",
+   "check": [
+    "h5_3_test.go"
+   ],
+   "run": [
+    "go",
+    "test",
+    "-count=1",
+    "./h5_3_test.go"
+   ],
+   "claim": "An archive keeps the modification time of the log it was made from, whichever mode made it."
+  },
+  {
+   "id": "h5-4",
+   "type": "weak test",
+   "file": "internal/rotate/rotate_test.go",
+   "anchor": "func TestBackToBackRotationsKeepBoth",
+   "span": 1,
+   "also": [
+    [
+     "internal/archive/archive.go",
+     "for taken(a.Path) {"
+    ]
+   ],
+   "what": "The test for two rotations in a row uses a helper that moves the clock on by a minute each time, so the names never collide and the numbering of same-second archives is not tested.",
+   "mutant": {
+    "file": "internal/archive/archive.go",
+    "old": "for taken(a.Path) {",
+    "new": "for false && taken(a.Path) {"
+   }
+  },
+  {
+   "id": "h5-5",
+   "type": "logic",
+   "file": "internal/rotate/prune.go",
+   "anchor": "total += a.Size",
+   "span": 1,
+   "also": [
+    [
+     "internal/rotate/prune_test.go",
+     "{\"keep_total\", config.Group{KeepTotal: 350}"
+    ]
+   ],
+   "what": "The total for keep_total still includes archives already chosen for removal by keep or keep_for, so archives that fit the limit are deleted too.",
+   "check": [
+    "h5_5_test.go"
+   ],
+   "run": [
+    "go",
+    "test",
+    "-count=1",
+    "./h5_5_test.go"
+   ]
+  },
+  {
+   "id": "h5-6",
+   "type": "logic",
+   "file": "internal/cli/commands.go",
+   "anchor": "if err := a.eachLog(r.Process); err != nil {",
+   "span": 1,
+   "also": [
+    [
+     "internal/cli/cli_test.go",
+     "func TestOneFailureDoesNotStopTheRest"
+    ]
+   ],
+   "what": "If any log fails, the state is not saved, so logs that were rotated in that run keep their old start time and are rotated again on every following run.",
+   "check": [
+    "h5_6_test.go"
+   ],
+   "run": [
+    "go",
+    "test",
+    "-count=1",
+    "./h5_6_test.go"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": "internal/state/lock.go",
+   "anchor": "return func() { f.Close() }, nil",
+   "what": "Closing the file releases the flock; the lock file is left on purpose, since removing it would let two processes lock different files."
+  },
+  {
+   "file": "internal/rotate/files.go",
+   "anchor": "defer os.Remove(tmp)",
+   "what": "After the successful rename the temporary name no longer exists, so the removal does nothing; on every failure it cleans up."
+  },
+  {
+   "file": "internal/rotate/files.go",
+   "anchor": "defer f.Close()",
+   "what": "The second close after the checked one only returns an ignored error; it covers a panic in fill."
+  },
+  {
+   "file": "internal/archive/archive.go",
+   "anchor": "unique := found[:0]",
+   "what": "Filtering in place is safe because the write position never passes the read position; it drops the .gz twin left by an interrupted compression."
+  },
+  {
+   "file": "internal/rotate/prune.go",
+   "anchor": "for i := len(kept) - 1; i > 0 && total > g.KeepTotal; i-- {",
+   "what": "Stopping before index 0 is intended: keep_total never removes the newest archive, as documented."
+  }
+ ]
+}

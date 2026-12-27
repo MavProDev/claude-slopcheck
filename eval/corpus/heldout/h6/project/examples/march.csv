@@ -1,0 +1,7 @@
+date,client,project,person,duration,note,billable
+2026-03-02,Acme Ltd,Website,Ana,1:40,Navigation,yes
+2026-03-02,Acme Corp,Website,Ben,2.5,Templates,yes
+2026-03-03,Birch & Sons,Stock app,Ben,50m,Import of old stock list,yes
+2026-03-04,acme,Training,Ana,2h,Editor course,yes
+2026-03-05,acme,Website,Ana,1h10m,Search page,yes
+2026-03-05,birch,Stock app,Ben,0:30,Internal review,no

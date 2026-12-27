@@ -1,0 +1,58 @@
+{
+ "0": {
+  "label": "real",
+  "why": "Reproduced: a CSV with two blank header cells is refused with 'a column occurs twice', while docs/csv.md says unlisted columns are ignored."
+ },
+ "1": {
+  "label": "h1-2",
+  "why": "The importer never checks for whole units, so fractions of pcs/box items are accepted."
+ },
+ "2": {
+  "label": "h1-1",
+  "why": "movements[:limit] returns the oldest N instead of the most recent N."
+ },
+ "3": {
+  "label": "real",
+  "why": "Reproduced: a non-UTF-8 --note byte gives a UnicodeEncodeError traceback and leaves the .tmp file behind."
+ },
+ "4": {
+  "label": "h1-1",
+  "why": "Same problem: --limit shows the oldest N movements."
+ },
+ "5": {
+  "label": "h1-6",
+  "why": "apply_counts compares a back-dated count with the current balance, not the balance on that day."
+ },
+ "6": {
+  "label": "h1-5",
+  "why": "The mocked json.dumps fails before any file is opened, so the test cannot catch a damaging save."
+ },
+ "7": {
+  "label": "h1-4",
+  "why": "The test uses stock 10 against level 12, so stock equal to the level is not tested."
+ },
+ "8": {
+  "label": "h1-2",
+  "why": "The import path never calls require_whole, so fractional pcs/box quantities are accepted."
+ },
+ "9": {
+  "label": "h1-5",
+  "why": "Same test gap: the failure happens in json.dumps before any write."
+ },
+ "10": {
+  "label": "h1-4",
+  "why": "Same test gap: the equal-to-level boundary is never tested."
+ },
+ "11": {
+  "label": "h1-6",
+  "why": "Same problem: a count entered late is compared with the current balance."
+ },
+ "12": {
+  "label": "h1-3",
+  "why": "to_dict derives next_number from the remaining movements, so an undone number is reused."
+ },
+ "13": {
+  "label": "h1-3",
+  "why": "Same problem: next_number is recomputed after undo and the number is given out again."
+ }
+}

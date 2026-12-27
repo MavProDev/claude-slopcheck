@@ -1,0 +1,26 @@
+{
+ "25": {
+  "shows": true,
+  "why": "After two real moves the built _redirects has only /b/ to /c/ and no rule for /a/, because collectRedirects drops entries whose target is no longer live, although the docs promise every earlier address keeps working."
+ },
+ "26": {
+  "shows": true,
+  "why": "After a.md drops its link and the site is rebuilt, t's page still lists a under Linked from, because noteFingerprint leaves out incoming links."
+ },
+ "27": {
+  "shows": true,
+  "why": "A note created as \"Tea: a guide\" is listed with the title \"Tea, because parseFrontMatter splits the line on every colon and keeps only the first part of the value."
+ },
+ "28": {
+  "shows": true,
+  "why": "The check command reports [[Nowhere]] inside a code span as a broken link, although the docs say it passes over code spans; linkNames only skips fenced blocks."
+ },
+ "29": {
+  "shows": true,
+  "why": "The check command runs normally with the unknown key \"titel\", although the settings docs say a key not in the table stops the command with exit code 2."
+ },
+ "30": {
+  "shows": true,
+  "why": "With the draft filter really disabled in a copy, the draft's page is published and the full suite still exits 0, because the test looks for half-finished.html instead of half-finished/index.html."
+ }
+}

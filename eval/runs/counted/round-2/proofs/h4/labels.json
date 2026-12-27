@@ -1,0 +1,22 @@
+{
+ "12": {
+  "shows": true,
+  "why": "skipDate goes through createEvent, which drops the id, so the saved file is rejected on the next load, as the output shows."
+ },
+ "13": {
+  "shows": true,
+  "why": "After add, calendar.json is a regular file and no link or real.json remains, contrary to docs/files.md, because existsSync is false for a dangling link."
+ },
+ "14": {
+  "shows": true,
+  "why": "The real CLI accepts 'garbage' and 2025-02-30 with 'nothing planned' and exit 0, since dates are only checked per event; reversed dates take the same path (confirmed by running it)."
+ },
+ "15": {
+  "shows": true,
+  "why": "The null skip passes the '?? []' check and causes an uncaught TypeError in createEvent; a rerun confirmed the stack trace."
+ },
+ "16": {
+  "shows": true,
+  "why": "The library call lets a plain RangeError escape from take(-1), while the README says bad input throws a RepcalError."
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "15": {
+  "shows": true,
+  "why": "After save and then save --only server with nothing changed, diff reports db.password and db.url as changed, because the kept fingerprints were made with the old salt."
+ },
+ "16": {
+  "shows": true,
+  "why": "The reference to log.file, set in conf/base.json, gives the raw text app.log instead of the absolute path in conf/ that the docs promise."
+ },
+ "17": {
+  "shows": true,
+  "why": "After reload the list is web,eu,eu instead of web,eu, because merge pushes into the schema's own default array."
+ },
+ "18": {
+  "shows": true,
+  "why": "Loading with an empty APP_PORT returns port 0 instead of reporting that a number was expected."
+ },
+ "19": {
+  "shows": true,
+  "why": "With both a bad port and a bad reference, check prints only the reference problem, though the README says it lists all invalid settings in one run."
+ },
+ "20": {
+  "shows": true,
+  "why": "With the cycle check removed in a copy, a circular reference overflows the stack (RangeError), yet the copied test suite still exits 0 because the test accepts any Error."
+ }
+}

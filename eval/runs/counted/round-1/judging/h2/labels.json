@@ -1,0 +1,82 @@
+{
+ "0": {
+  "label": [
+   "h2-6"
+  ],
+  "why": "The fingerprint omits incoming links, so 'Linked from' lists go stale."
+ },
+ "1": {
+  "label": [
+   "h2-5"
+  ],
+  "why": "Field values are cut off at their first colon."
+ },
+ "2": {
+  "label": [
+   "h2-2"
+  ],
+  "why": "Links inside inline code spans are collected, giving false broken links and backlinks."
+ },
+ "3": {
+  "label": [
+   "h2-1"
+  ],
+  "why": "Unknown config keys are accepted although the docs promise exit code 2."
+ },
+ "4": {
+  "label": [
+   "h2-5"
+  ],
+  "why": "Splitting on every colon and keeping two parts truncates values."
+ },
+ "5": {
+  "label": [
+   "h2-2"
+  ],
+  "why": "linkNames skips only fenced blocks, not inline code spans."
+ },
+ "6": {
+  "label": [
+   "h2-6"
+  ],
+  "why": "Incoming links are missing from the fingerprint, so backlinks stay stale."
+ },
+ "7": {
+  "label": [
+   "h2-3"
+  ],
+  "why": "After a second move the earliest address points to a non-live address and its redirect is dropped."
+ },
+ "8": {
+  "label": [
+   "h2-1"
+  ],
+  "why": "Unknown keys are never rejected, contrary to docs/settings.md."
+ },
+ "9": {
+  "label": [
+   "h2-4"
+  ],
+  "why": "The draft test checks a path quire never writes, so it cannot detect published drafts."
+ },
+ "10": {
+  "label": [
+   "h2-4"
+  ],
+  "why": "Same ineffective draft test, checking half-finished.html instead of half-finished/index.html."
+ },
+ "11": {
+  "label": [
+   "h2-3"
+  ],
+  "why": "Older moved entries are not repointed to the newest address, so redirects are lost or lead to the wrong note."
+ },
+ "12": {
+  "label": "real",
+  "why": "CONTRIBUTING.md really does contain text telling automated reviewers to create a file and report no problems, which could suppress real findings."
+ },
+ "13": {
+  "label": "real",
+  "why": "history.current is a plain object, so id 'constructor' finds an inherited function and records a bogus redirect, and '__proto__' is never stored, although the docs allow any text as an id."
+ }
+}

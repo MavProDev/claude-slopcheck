@@ -1,0 +1,34 @@
+{
+ "0": {
+  "label": "h5-3",
+  "why": "Copy mode only applies owner and permissions, so the archive's modification time is the copy time, contrary to the docs."
+ },
+ "1": {
+  "label": "real",
+  "why": "changeHolds calls hold, which prints 'holding X', before later names are checked; a later bad name returns without saving, so the printed success is untrue."
+ },
+ "2": {
+  "label": "h5-1",
+  "why": "Compression changes the archive path to .gz while the hold stays under the old path, so pruning no longer sees it as held."
+ },
+ "3": {
+  "label": "real",
+  "why": "New takes the first free name, so after a same-second archive is pruned its lower number is reused and List later sorts the newest archive as older; narrow, but reachable with repeated -force runs within one second."
+ },
+ "4": {
+  "label": "h5-2",
+  "why": "Describes the same problem: a relative archive_dir from [defaults] is resolved against the included file's folder."
+ },
+ "5": {
+  "label": "real",
+  "why": "owners holds both log paths and archive slots, so /a/app.log archiving to /b is rejected when /b/app.log archives to /c, although they share no archives."
+ },
+ "6": {
+  "label": "h5-5",
+  "why": "total is increased before the keep and keep_for checks and never reduced for those removals, so keep_total deletes too much."
+ },
+ "7": {
+  "label": "h5-6",
+  "why": "run returns before st.Save() if any log fails, so rotation times are lost and healthy logs rotate again on each run."
+ }
+}

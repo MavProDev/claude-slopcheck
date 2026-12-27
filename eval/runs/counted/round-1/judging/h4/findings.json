@@ -1,0 +1,47 @@
+{
+ "0": {
+  "file": "src/store.js",
+  "line": 72,
+  "problem": "If the calendar is a symbolic link whose target does not exist yet, saving replaces the link with a regular file, although the docs say the link stays."
+ },
+ "1": {
+  "file": "src/cli.js",
+  "line": 147,
+  "problem": "An empty --file value is silently ignored and the default calendar is used, so a script with an unset variable can read or change the wrong calendar."
+ },
+ "2": {
+  "file": "src/event.js",
+  "line": 99,
+  "problem": "skipDate, moveDate, addDate and restoreDate drop the event's id, and saveCalendar writes the event without checking it, so a library load-change-save succeeds silently but leaves a calendar file that can no longer be read."
+ },
+ "3": {
+  "file": "src/occurrences.js",
+  "line": 36,
+  "problem": "nextOccurrences does not check its limit, so a negative or missing limit throws a built-in RangeError although README.md:79 says bad input throws a RepcalError."
+ },
+ "4": {
+  "file": "src/store.js",
+  "line": 20,
+  "problem": "A null skip, moves or extra in the calendar file passes the list check (`record[name] ?? []`) and then crashes in createEvent with a raw stack trace instead of the documented message."
+ },
+ "5": {
+  "file": "src/store.js",
+  "line": 72,
+  "problem": "When the calendar is a symbolic link whose target does not exist yet, saving replaces the link with a regular file and never creates the target, although docs/files.md:40 says the link stays."
+ },
+ "6": {
+  "file": "src/store.js",
+  "line": 20,
+  "problem": "A calendar file with `null` for skip, moves or extra passes the list check and crashes with a raw stack trace instead of the promised message naming the file."
+ },
+ "7": {
+  "file": "src/event.js",
+  "line": 78,
+  "problem": "createEvent builds its result without the id, so the library's skipDate, moveDate, addDate and restoreDate drop the id of a loaded event, and saveCalendar then writes a file without checking it that repcal can no longer read."
+ },
+ "8": {
+  "file": "src/cli.js",
+  "line": 78,
+  "problem": "agenda fails in the last days of the supported range because its default end date goes past 2199-12-31 and is not capped."
+ }
+}

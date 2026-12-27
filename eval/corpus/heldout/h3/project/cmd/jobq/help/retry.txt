@@ -1,0 +1,3 @@
+Usage: jobq retry ID
+
+Puts a dead or cancelled job back in the queue with all its attempts.

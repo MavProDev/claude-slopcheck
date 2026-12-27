@@ -1,0 +1,30 @@
+{
+ "34": {
+  "shows": true,
+  "why": "The real binary holds the archive, then compresses it to a .gz path the hold does not cover, and removes it under keep."
+ },
+ "35": {
+  "shows": true,
+  "why": "run() returns before st.Save() when any log fails, so good.log stays 'not seen yet' and is not rotated on the second run although every = 1s has passed."
+ },
+ "36": {
+  "shows": true,
+  "why": "The three newest archives total exactly 300 bytes and fit both limits, yet two of them are removed because total still counts those already removed by keep."
+ },
+ "37": {
+  "shows": true,
+  "why": "archive_dir is written in main.conf's [defaults], but the archive folder is created under conf.d, against the documented path rule."
+ },
+ "38": {
+  "shows": true,
+  "why": "The same run keeps the 2020 time in rename mode but not in copy mode, while the docs promise it for whichever mode."
+ },
+ "39": {
+  "shows": true,
+  "why": "With the uniqueness loop disabled, three rotations in one second leave one archive, and the full test suite still exits 0 because the test advances the clock a minute per run."
+ },
+ "41": {
+  "shows": true,
+  "why": "The archives go to b/ and c/ respectively, so nothing is shared, yet the second log is refused because its own path equals the first log's slot key."
+ }
+}

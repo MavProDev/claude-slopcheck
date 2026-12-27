@@ -1,0 +1,26 @@
+{
+ "6": {
+  "shows": true,
+  "why": "The real CLI turns a correct count of 100 on 2024-01-05 into a +30 adjustment because apply_counts uses book.balance without the day, leaving 130 as of that day."
+ },
+ "7": {
+  "shows": true,
+  "why": "The real CLI prints 'Recorded #2' again after #2 was undone, against the documented promise that a number is never given out twice (to_dict recomputes next_number)."
+ },
+ "8": {
+  "shows": true,
+  "why": "The real import accepts 2.5 of a pcs item and stock then lists 2.5 pcs, though the README says pcs only take whole quantities even from a file."
+ },
+ "9": {
+  "shows": true,
+  "why": "With three receipts, the real history --limit 1 prints the oldest one (#1), while the docs promise the most recent ones (code uses movements[:limit])."
+ },
+ "10": {
+  "shows": true,
+  "why": "With save changed to write straight to the book, a failed save visibly changes stock from 5 to 4, yet all 43 tests still pass because the test makes json.dumps fail before any writing."
+ },
+ "11": {
+  "shows": true,
+  "why": "With <= changed to <, an item exactly at its reorder level of 10 is wrongly not listed, yet all 43 tests still pass because the test uses stock 10 against level 12."
+ }
+}

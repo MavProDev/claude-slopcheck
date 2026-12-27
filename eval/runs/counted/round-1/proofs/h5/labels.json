@@ -1,0 +1,22 @@
+{
+ "31": {
+  "shows": true,
+  "why": "The built binary holds the archive, then compresses it to a .gz path the hold does not cover and removes it under keep, contrary to the docs on holds."
+ },
+ "32": {
+  "shows": true,
+  "why": "Two bad logs share an archive_dir so every run fails, run() returns before st.Save(), and after three runs the healthy log with every = 1s is still 'not seen yet' and never rotated."
+ },
+ "33": {
+  "shows": true,
+  "why": "After keep removes two archives, the remaining 200 bytes are under the 250 limit, yet the real run still removes 20260103 for keep_total because total includes the removed ones."
+ },
+ "34": {
+  "shows": true,
+  "why": "archive_dir = old is written in the main file's [defaults], but the run creates conf.d/old, while the docs say a relative path is taken from the folder of the file it is written in."
+ },
+ "35": {
+  "shows": true,
+  "why": "The log's mtime was set to 2020, yet the copy-mode archive is listed as newer than a 2021 reference file, so the modification time was not kept as the docs promise."
+ }
+}

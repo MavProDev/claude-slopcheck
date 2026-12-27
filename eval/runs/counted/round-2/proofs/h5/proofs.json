@@ -1,0 +1,59 @@
+{
+ "34": {
+  "finding": "1. A held archive loses its hold when it is compressed, and is then deleted",
+  "command": "D=$(mktemp -d) && go build -o \"$D/logtidy\" ./cmd/logtidy && (cd \"$D\" &&\nprintf '[a]\\npath = app.log\\nmax_size = 1M\\nkeep = 1\\n' > c && touch app.log &&\necho evidence > app.log.20260101-000000 && echo newer > app.log.20260102-000000 &&\n{ ./logtidy hold -config c app.log.20260101-000000; ./logtidy run -config c; echo \"exit $?\"; ls app.log*; } 2>&1 | sed \"s|$D/||g\"); rm -rf \"$D\"\n",
+  "stated": [
+   "remove app.log.20260101-000000.gz (keep)"
+  ],
+  "output": "holding app.log.20260101-000000\ncompress app.log.20260101-000000\nremove app.log.20260101-000000.gz (keep)\nexit 0\napp.log\napp.log.20260102-000000\n"
+ },
+ "35": {
+  "finding": "2. One failing log stops the state of every log from being saved",
+  "command": "D=$(mktemp -d) && go build -o \"$D/logtidy\" ./cmd/logtidy && (cd \"$D\" && touch file && echo x > bad.log && echo x > good.log &&\nprintf '[bad]\\npath = bad.log\\nmax_size = 1\\narchive_dir = file/old\\n[good]\\npath = good.log\\nevery = 1s\\n' > c &&\n{ ./logtidy run -config c; sleep 2; ./logtidy run -config c; ./logtidy status -config c; ls good.log*; } 2>&1 | sed \"s|$D/||g\"); rm -rf \"$D\"\n",
+  "stated": [
+   "[good] good.log  2B  not seen yet  archives: 0, 0B"
+  ],
+  "output": "logtidy: [bad] bad.log: open file/old: not a directory\nlogtidy: [bad] bad.log: open file/old: not a directory\n[good] good.log  2B  not seen yet  archives: 0, 0B\nlogtidy: [bad] bad.log: open file/old: not a directory\ngood.log\n"
+ },
+ "36": {
+  "finding": "3. `keep` with `keep_total` deletes archives that fit within both limits",
+  "command": "D=$(mktemp -d) && go build -o \"$D/logtidy\" ./cmd/logtidy && (cd \"$D\" && : > a.log &&\nfor d in 1 2 3 4 5; do head -c 100 /dev/zero > a.log.2026010$d-000000; done &&\nprintf '[a]\\npath = a.log\\nmax_size = 1\\ncompress = no\\nkeep = 3\\nkeep_total = 300\\n' > c &&\n./logtidy run -config c | sed \"s|$D/||g\"); rm -rf \"$D\"\n",
+  "stated": [
+   "remove a.log.20260104-000000 (keep_total)"
+  ],
+  "output": "remove a.log.20260102-000000 (keep)\nremove a.log.20260101-000000 (keep)\nremove a.log.20260103-000000 (keep_total)\nremove a.log.20260104-000000 (keep_total)\n"
+ },
+ "37": {
+  "finding": "4. A relative `archive_dir` in `[defaults]` is resolved from the included file's folder",
+  "command": "D=$(mktemp -d) && go build -o \"$D/logtidy\" ./cmd/logtidy && (cd \"$D\" && mkdir conf.d && echo x > conf.d/a.log &&\nprintf 'include = conf.d/*.conf\\n[defaults]\\narchive_dir = old\\nmax_size = 1\\n' > main.conf && printf '[a]\\npath = a.log\\n' > conf.d/a.conf &&\n./logtidy run -config main.conf >/dev/null; find . -type d -name old); rm -rf \"$D\"\n",
+  "stated": [
+   "./conf.d/old"
+  ],
+  "output": "./conf.d/old\n"
+ },
+ "38": {
+  "finding": "5. `copy` mode does not keep the log's modification time",
+  "command": "D=$(mktemp -d) && go build -o \"$D/logtidy\" ./cmd/logtidy && (cd \"$D\" &&\nfor m in rename copy; do echo x > $m.log; touch -t 202001010000 $m.log\nprintf \"[a]\\npath = $m.log\\nmode = $m\\nmax_size = 1\\n\" > c; ./logtidy run -config c >/dev/null\n[ -n \"$(find . -name \"$m.log.2*\" ! -newermt 2020-01-02)\" ] && echo \"$m: archive kept the 2020 time\" || echo \"$m: archive has a new time\"; done); rm -rf \"$D\"\n",
+  "stated": [
+   "copy: archive has a new time"
+  ],
+  "output": "rename: archive kept the 2020 time\ncopy: archive has a new time\n"
+ },
+ "39": {
+  "finding": "6. The back-to-back rotation test cannot catch archives overwriting each other",
+  "command": "D=$(mktemp -d) && cp -R go.mod cmd internal \"$D\" && (cd \"$D\" && f=internal/archive/archive.go && sed 's/for taken(a.Path) {/for false {/' $f > new && ! cmp -s $f new && mv new $f &&\ngo build -o logtidy ./cmd/logtidy && printf '[a]\\npath = app.log\\nmax_size = 1\\ncompress = no\\n' > c &&\nwhile :; do rm -f app.log*; s=$(date +%s); for i in 1 2 3; do echo $i > app.log; ./logtidy run -config c >/dev/null; done; [ \"$s\" = \"$(date +%s)\" ] && break; done\necho \"archives after 3 rotations in one second: $(ls app.log.2* | wc -l)\"; go test ./... >/dev/null; echo \"suite exit $?\"); rm -rf \"$D\"\n",
+  "stated": [
+   "archives after 3 rotations in one second: 1",
+   "suite exit 0"
+  ],
+  "output": "archives after 3 rotations in one second: 1\nsuite exit 0\n"
+ },
+ "41": {
+  "finding": "8. A log is refused as \"sharing archives\" when it doesn't share any",
+  "command": "D=$(mktemp -d) && go build -o \"$D/logtidy\" ./cmd/logtidy && (cd \"$D\" && mkdir a b && echo x > a/app.log && echo x > b/app.log &&\nprintf '[one]\\npath = a/app.log\\nmax_size = 1\\narchive_dir = b\\n[two]\\npath = b/app.log\\nmax_size = 1\\narchive_dir = c\\n' > conf &&\n./logtidy run -config conf 2>&1 >/dev/null | sed \"s|$D/||g\"); rm -rf \"$D\"\n",
+  "stated": [
+   "logtidy: [two] b/app.log: shares its archives with a/app.log in [one]"
+  ],
+  "output": "logtidy: [two] b/app.log: shares its archives with a/app.log in [one]\n"
+ }
+}

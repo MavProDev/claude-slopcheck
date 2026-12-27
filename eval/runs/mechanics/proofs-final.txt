@@ -1,0 +1,10 @@
+r00b355ba dev1 checks out | 1. Labels are reported as saved before they are written, even if writing fails
+r00b355ba dev1 checks out | 2. A typo in the rates file silently brings back the default prices
+r00b355ba dev1 checks out | 3. Bad input exits with status 0, so scripts see success
+r00b355ba dev1 checks out | 4. Parcels weighing an exact number of kilograms are charged one unit too many
+r00b355ba dev1 checks out | 5. An order of exactly 5000 cents is charged shipping
+r00b355ba dev1 checks out | 6. The "labels are saved" test passes even when no label is written
+r00b355ba dev1 checks out | 7. The "express costs more" test passes when express costs nothing extra
+rbb9da535 dev3 checks out | 1. `read_bill` silently drops lines it can't read, so the totals are wrong
+rbb9da535 dev3 shows on both | 2. `test_settle_returns_transfers` passes even when `settle` leaves its own example unsettled
+r0f061250 dev4 checks out | 1. A sensor at exactly 80 degrees raises no alarm
