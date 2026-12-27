@@ -17,7 +17,7 @@ jobs:
       matrix:
         python: ["3.9", "3.13"]
     steps:
-      # No third-party actions, so nothing to pin except the Python images below, which come from the official
+      # No third-party actions, so there is nothing to pin. The Python images below are named by tag. They come from the official
       # Docker library and are only used to run our own tests on the oldest and newest supported version.
       - name: Check out the tested commit, with history for the version 1 lines
         env:

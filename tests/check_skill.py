@@ -88,6 +88,20 @@ def readme_problems(text, root=ROOT):
     return [f"README.md: {n} isn't in the results file" for n in re.findall(r"\d+(?:\.\d+)?", block.group(1)) if n not in known]
 
 
+def result_table_problems(name, text, root=ROOT):
+    """Each result row must show version 2's number first and the plain request's second, as in the results file."""
+    results = json.loads((root / "eval" / "results" / "summary.json").read_text())
+    ours, plain = results["version 2"], results["plain request"]
+    problems = []
+    for kind, label in (("weak test", r"weak tests|can't catch a break"), ("false claim", "false claims[^|]*found"), ("logic", "logic")):
+        want = [f"{arm['planted defects'][kind]['found']} of {arm['planted defects'][kind]['planted']}" for arm in (ours, plain)]
+        rows = [[c.strip(" *") for c in line.strip("|").split("|")] for line in text.splitlines()
+                if re.match(rf"\|[^|]*({label})[^|]*\|", line, re.I)]
+        if not any(row[1:] == want for row in rows):
+            problems.append(f"{name}: no row says {want[0]} against {want[1]} for {kind}")
+    return problems
+
+
 def frozen_problems(root=ROOT):
     """Once version 2 is frozen for the evaluation, no installed file may change."""
     path = root / "eval" / "frozen.json"
@@ -105,7 +119,9 @@ def main():
     problems = skill_problems(text) + link_problems("SKILL.md", text) + link_problems("README.md", readme)
     problems += zip_problems(ROOT / "slopcheck.zip", skill) + frozen_problems()
     if (ROOT / "eval" / "results").exists():
-        problems += readme_problems(readme)
+        problems += readme_problems(readme) + result_table_problems("README.md", readme)
+        for method in (ROOT / "eval" / "results").glob("*/METHOD.md"):
+            problems += result_table_problems(method.parent.name, method.read_text())
     print("\n".join(problems) or "ok")
     return bool(problems)
 

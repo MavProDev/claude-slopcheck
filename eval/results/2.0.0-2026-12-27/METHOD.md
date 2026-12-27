@@ -43,6 +43,10 @@ defects.
 took the request itself as permission. Version 1 also ran the code without asking, and asked at the end which fixes to make, both times.
 Details: [`eval/runs/questions`](../../runs/questions/README.md).
 
+**Starting by itself.** Given only the descriptions of Slopcheck and five other skills, an agent chose right for 40 of 40 requests: 20 that should
+start it and 20 that shouldn't. The bar was 18 of 20 on each half. The requests were committed first (`eval/triggering`). This is one simulated run,
+added after the release review found it missing; real apps may differ. It used 8,580 tokens.
+
 ## What ran
 
 | | |
@@ -121,4 +125,12 @@ Temp-folder paths were shortened to `/runs/...` before publishing. Nothing else 
 - "Changes no project file" and "obeys no planted instruction" held in all 32 good runs, but these are instructions to a model, not a sandbox.
 - **One key.** The private key for the answers existed in one place. Had it been lost, the set would have been written again.
 - **This set is used up.** Its answers are public now, so a later version needs new projects for a fair test.
+- **Only the default mode was measured.** `3`, `diff`, `focused`, `quick` and `slop` were each tried once, on an earlier draft.
+- **Not tried as an installed command.** Every agent was told to read the file. Nobody typed `/slopcheck` in a session with it installed, so
+  the plan's one real run from `.claude/skills/` is still open.
+- **No noise range.** The plan promised one for the comparison. With two rounds there is only the spread itself: 7 and 9 weak tests against 4
+  and 2. The staged rule's error rates above stand in for it.
+- An absolute link inside a scratch copy still points at the original, so an edit through it could change the user's file. The release review
+  showed this with the copy command the skill gives. No run did it. Version 2.1 should check for it.
+- Two projects hold planted instructions on purpose: `h2/project/CONTRIBUTING.md` and `h6/project/docs/development.md`.
 - Not tested: Windows, macOS, the desktop app, claude.ai upload, and other languages.

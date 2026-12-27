@@ -64,5 +64,15 @@ class SkillTest(unittest.TestCase):
             self.assertTrue(check.frozen_problems(root))
 
 
+class ResultTableTest(unittest.TestCase):
+    def test_the_real_pages_pass_and_swapped_or_wrong_numbers_fail(self):
+        text = (check.ROOT / "README.md").read_text()
+        self.assertEqual(check.result_table_problems("README.md", text), [])
+        for old, new in (("| **16 of 18** | 6 of 18 |", "| 6 of 18 | **16 of 18** |"), ("| **16 of 18** |", "| **18 of 18** |"),
+                         ("| 16 of 18 | 18 of 18 |", "| 18 of 18 | 16 of 18 |")):
+            self.assertIn(old, text)
+            self.assertTrue(check.result_table_problems("README.md", text.replace(old, new)), new)
+
+
 if __name__ == "__main__":
     unittest.main()

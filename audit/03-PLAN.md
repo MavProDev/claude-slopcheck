@@ -343,7 +343,14 @@ allow no false alarm at all). Version 1 runs as many rounds as version 2 did.
 **Taken, 2026-12-27**
 - Question runs also leave out "treat checkpoints as approved" and the request for a findings list. Either would have hidden a question.
 
+- The triggering test (section 6) was run late, after the release review found it missing: 20 of 20 on each half.
+- The one real run from `.claude/skills/` (section 7) wasn't done: this session may not install the skill for itself or start a nested one.
+  METHOD.md and the README say so, and it is an owner step after the release.
+- The noise range is replaced by the spread per round and the staged rule's error rates.
+
 **Still open**
+- For 2.1, from the release review: check that a file about to be edited really lies in the copy (absolute links), and keep the executable bit
+  when a broken file replaces a script.
 - Whether version 2 should ask before running code even when the user started it. Changing that changes the frozen file, so it is a 2.1 candidate.
 - Candidates for 2.1: list harmful behaviour that no document mentions as a finding, not as a side note; put only the output on the "Shows"
   line.

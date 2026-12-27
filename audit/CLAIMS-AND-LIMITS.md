@@ -22,7 +22,7 @@ needed, because the rules they would have backed are dropped, so no network chan
 
 ## C. Owner decisions asked and answered
 
-None yet.
+In `03-PLAN.md`, section 10.
 
 ## E. Still unverified
 

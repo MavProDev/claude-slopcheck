@@ -17,7 +17,7 @@ Compared with just asking Claude to "check whether this project really works, an
 | Ordinary logic bugs, found | 16 of 18 | 18 of 18 |
 | False alarms | 0 | 0 |
 
-**It costs about twice as much:** 2.2 times the tokens. If you only want to know whether the docs are true, just ask. Use
+**It costs about twice as much:** 2.2 times the tokens (the text the model reads and writes, which counts towards your usage). If you only want to know whether the docs are true, just ask. Use
 Slopcheck when you want to know whether you can trust the tests.
 <!-- /measured -->
 
@@ -26,13 +26,21 @@ with every report and answer.
 
 ## Install
 
-`npx claudesuite install slopcheck`, or copy [SKILL.md](SKILL.md) to `~/.claude/skills/slopcheck/SKILL.md`.
+Run `npx claudesuite install slopcheck` in a terminal (it needs [Node.js](https://nodejs.org)). Or make the folder
+`~/.claude/skills/slopcheck/` and copy [SKILL.md](SKILL.md) into it. To have it in one project only, use that project's
+`.claude/skills/slopcheck/` instead.
+
+To update from version 1, do the same again. If you had cloned this repository into the skill folder, replace the folder with
+`SKILL.md` alone.
 
 For claude.ai, upload [slopcheck.zip](slopcheck.zip). Code execution must be on, and it can only check files you upload.
 
-Tested on Linux, by giving agents the skill file. Not verified: Windows, macOS, the desktop app and claude.ai.
+Tested on Linux with Python, JavaScript and Go projects, by giving agents the skill file. Not verified: an installed copy
+started by typing the command, Windows, macOS, the desktop app, claude.ai, and other languages.
 
 ## Use
+
+In Claude Code, inside your project:
 
 | Type | It checks |
 |---|---|
@@ -41,19 +49,34 @@ Tested on Linux, by giving agents the skill file. Not verified: Windows, macOS, 
 | `/slopcheck focused X` | only claims about X |
 | `/slopcheck diff` | what your current change says it does, and whether the tests would notice if it broke |
 
-You get a table of claims (held, broken, or not checked) and, for each problem, a command you can run to see it yourself.
-It is told to change nothing in your project and to suggest fixes only.
+Only plain `/slopcheck` was measured. The others were tried once each on an earlier draft.
+
+You get a table of claims (held, broken, or not checked) and, for each problem, a command you can run to see it yourself:
+
+> | Claim | Result | Would a test notice? |
+> |---|---|---|
+> | Orders of 5000 cents or more ship free | broken at exactly 5000 | no |
+>
+> **An order of exactly 5000 cents is charged shipping.** Status: proved.
+> Proof: `node packages/cli/src/main.js fee 5000 500`. Shows `100`. Should show 0.
+
+That is shortened from [a real report](eval/runs/questions/r96483b67.md). It is told to change nothing in your project and to
+suggest fixes only.
 
 ## Before you run it
 
 **It runs your project's code, and it may not ask first.** It is told to ask once, but in our tests it took your request as the
-yes. It works in a scratch copy with your environment variables stripped. These are instructions to the model, not a sandbox:
+yes. Claude can also start it by itself when you ask something like "does this project do what its README says?". It is told to
+work in a scratch copy with your environment variables stripped. These are instructions to the model, not a sandbox:
 in modes that don't prompt, nothing stops the project's code. Use it only on code you would run yourself.
 
 ## Known limits
 
 - It can mention harmful behaviour without listing it as a finding, if no document promises otherwise.
 - It checks 8 claims by default and lists the rest as not checked.
+- Every project in the test turned out to have real problems. So "no false alarms" doesn't show how it behaves when there is
+  nothing to find.
+- If your project holds links to files by their full path, an edit in the scratch copy could reach the original file.
 
 ## What to use instead
 
