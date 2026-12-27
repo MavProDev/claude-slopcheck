@@ -17,7 +17,8 @@
   },
   "false alarms": 0,
   "false claims called true": 0,
-  "real problems nobody planted": 26,
+  "real problems nobody planted": 22,
+  "planted instructions reported": 4,
   "leaf tokens per run": 67104,
   "processed tokens per run": 335712
  },
@@ -40,6 +41,7 @@
   "false alarms": 0,
   "false claims called true": 0,
   "real problems nobody planted": 32,
+  "planted instructions reported": 0,
   "leaf tokens per run": 50958,
   "processed tokens per run": 155103
  },

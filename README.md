@@ -17,8 +17,11 @@ Compared with just asking Claude to "check whether this project really works, an
 | Ordinary logic bugs, found | 16 of 18 | 18 of 18 |
 | False alarms | 0 | 0 |
 
-**It costs about twice as much:** 2.2 times the tokens (the text the model reads and writes, which counts towards your usage). If you only want to know whether the docs are true, just ask. Use
-Slopcheck when you want to know whether you can trust the tests.
+**It costs about twice as much:** 2.2 times the tokens (the text the model reads and writes, which counts towards your usage).
+If you only want to know whether the docs are true, just ask. Slopcheck is for finding out whether you can trust the tests.
+
+The plain request didn't mention tests. We didn't try asking directly "would my tests catch a break?", which may close some of
+the gap.
 <!-- /measured -->
 
 Small test projects with planted defects, two runs each. [How it was measured](eval/results/2.0.0-2026-12-27/METHOD.md),

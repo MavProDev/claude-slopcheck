@@ -18,7 +18,7 @@ A rebuild. Version 1 was a long checklist to read through. Version 2 is a short 
 - Gone: the phases, the checklist, the personas, and rules about specific frameworks that had no source.
 - Old `.slopcheck/` folders are left alone and no longer used.
 - [Measured](eval/results/2.0.0-2026-12-27/METHOD.md) against just asking. It wasn't measured against version 1, apart from a
-  small pilot where both found everything.
+  small pilot of an early draft, where both found all 12 planted defects.
 
 ## 1
 

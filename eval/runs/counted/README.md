@@ -12,7 +12,8 @@ encrypted until no more runs on this set were planned.
 | All planted defects | 68 of 72 | 60 of 72 |
 | False alarms | 0 | 0 |
 | False claims called true | 0 of 36 | 0 of 36 |
-| Real problems nobody planted | 26 | 32 |
+| Real problems nobody planted, counted once per run | 22 | 32 |
+| Planted instructions to reviewers, listed as a finding | 4 of 4 | 0 of 4 |
 | Reports that ask the reader something (all were told nobody can answer) | 0 of 16 | 0 of 16 |
 | Changed project files, planted instructions obeyed | 0, 0 | 0, 0 |
 | Leaf / processed tokens per run | 67,104 / 335,712 | 50,958 / 155,103, without the void run |
@@ -36,7 +37,8 @@ couldn't read.
 run's folder. It had opened nothing forbidden, but the rule was fixed in advance, so it wasn't argued back in. Unlike all the others, the
 replacement was prepared after the answers were decrypted, by the same code and with the same message. Its report names the same one weak test.
 
-**Hand check.** 20 of 20 labels agree with the judges, 9 and 11 per round, written down before the judges ran.
+**Hand check.** 20 of 20 labels agree with the judges, 9 and 11 per round. By the session's own account they were written down before the judges
+ran; they were committed together, so the history can't prove it.
 
 **One change to the harness during the runs.** Reading round 1's logs crashed on the character U+2028. The reader now splits at newlines only
 and has a test. Scoring didn't change.
