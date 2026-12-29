@@ -11,8 +11,8 @@ Resumable record. A fresh session starts at "How to resume".
 | 3 Plan | approved 2026-12-25 (revision 4) | `audit/03-PLAN.md` |
 | 4 Build | PR 1 (#3) and PR 2 (#4, new `SKILL.md`) merged 2026-12-25; pilot done. Version 2 frozen and the held-out set finished and sealed 2026-12-27, on the PR 3 branch. The counted runs are done: version 2 wins after round 2 | integration branch `modernize/slopcheck`, release PR #2 |
 | 5 Prove and release | done 2026-12-29: measured, reviewed twice (`audit/reviews/release-*.md`), PR 5 merged. **Released 2026-12-29** as `9d95921` (slopcheck-D13); checks below | `eval/results/2.0.0-2026-12-27/METHOD.md` |
-| 6 ClaudeSuite sync | draft open 2026-12-27, merges after the release | MavProDev/ClaudeSuite#4 |
-| 7 Finish | not started | — |
+| 6 ClaudeSuite sync | done 2026-12-29: merged as `5f33cc6`, live page checked | MavProDev/ClaudeSuite#4 |
+| 7 Finish | done 2026-12-29, except the owner's merge of PR 6 | this file |
 
 ## Open PRs
 
@@ -20,7 +20,8 @@ Resumable record. A fresh session starts at "How to resume".
 |---|---|---|---|---|---|
 | `modernize/slopcheck-audit` | `modernize/slopcheck` | #1 | none (no CI yet) | three reviews in `audit/reviews/` | merged 2026-12-25 |
 | `modernize/slopcheck` | `master` | #2 | green | done on PR 5's head, same tree | merged 2026-12-29 as `9d95921` |
-| `modernize/slopcheck-2-site` in ClaudeSuite | `master` | ClaudeSuite #4 | no CI there; type check, lint, 32 tests and build pass at `a26cd45` | W1 to W14, fixed but W13 and W14 | approved (slopcheck-D14); the orchestrator merges it |
+| `modernize/slopcheck-2-site` in ClaudeSuite | `master` | ClaudeSuite #4 | no CI there; type check, lint, 32 tests and build pass at `a26cd45` | W1 to W14, fixed but W13 and W14 | merged 2026-12-29 as `5f33cc6`, same tree as `a26cd45` |
+| `modernize/slopcheck-handoff` | `master` | #6 | green | records only | draft; the owner merges it (slopcheck-D16). Keep the branch |
 | `modernize/slopcheck-pr1-harness` | `modernize/slopcheck` | #3 | green | `audit/reviews/pr1-harness.md` | merged 2026-12-25 |
 | `modernize/slopcheck-pr2-skill` | `modernize/slopcheck` | #4 | green | `audit/reviews/pr2-skill.md`, all 15 findings resolved | merged 2026-12-25 |
 | `modernize/slopcheck-pr3-evaluation` | `modernize/slopcheck` | #5 | green | `release-evidence`, `release-compat`, `release-plan`, `release-pass2` | merged 2026-12-27 |
@@ -64,6 +65,8 @@ Pilot facts (2026-12-25; tables in `eval/runs/*/README.md`):
 | Published CLI 1.4.0 (same bytes as the npm package), Linux, over version 1, downloads served locally | installs the frozen file |
 | The same CLI on `windows-latest`, real download: PowerShell 5.1 over version 1, and fresh from cmd.exe | both install the frozen file ([log](https://github.com/MavProDev/claude-slopcheck/actions/runs/52422154307/job/162160517013), workflow at `10366a2`, removed afterwards) |
 
+The live page shows the new text, the warning and the `curl -f` command, and none of version 1's counts. Fortress's page shows the new pairing text.
+
 The CLI's install ping was stubbed, so the public counter didn't move.
 
 ## Owner decisions
@@ -95,7 +98,7 @@ Node, Go and Python 3.9 or later. Commits: author MavProDev with the GitHub nore
 | Measured against just asking | weak tests 16 of 18 against 6 of 18; false claims 36 of 36 both; logic defects 16 against 18 of 18; no false alarms; 2.2 times the tokens |
 | Measured against version 1 | pilot only, an early draft: both found 12 of 12; 127,461 against 100,087 processed tokens a run |
 | Questions | version 2 asked in 0 of 2 runs, version 1 only at the end, in 2 of 2 |
-| ClaudeSuite | #4: site entry, Fortress's pairing text, `curl -f`, tests. CLI code unchanged, nothing to publish |
+| ClaudeSuite | #4, merge `5f33cc6`: site entry, Fortress's pairing text, `curl -f`, tests. CLI code unchanged, nothing to publish |
 | Handoff branch | `modernize/slopcheck-handoff` |
 
 **Open for 2.1**
@@ -116,5 +119,4 @@ This file is kept on `modernize/slopcheck-handoff` from here on. The orchestrato
 > Resume the Slopcheck modernization (tool 2 of 7) at the release.
 > 1. Clone the repository into `/home/user/work/harness`, check out `modernize/slopcheck-handoff`, and set `git config user.name MavProDev`
 >    and the GitHub noreply address. Read this file. Push nothing to `modernize/slopcheck`.
-> 2. The release is out and checked. If ClaudeSuite #4 is merged, check that https://claudesuite.xyz/skills/slopcheck shows the new text.
-> 3. Open a draft PR from this branch to `master` if there is none, and send the final report.
+> 2. Everything is released and checked. What is left: slopcheck-D16 (merge PR 6) and the owner actions above. Start nothing new unless asked.
