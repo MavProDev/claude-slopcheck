@@ -1,0 +1,45 @@
+{
+ "0": {
+  "finding": "1. Adding a forgotten entry above a billed one bills the old entry again",
+  "command": "( export PYTHONDONTWRITEBYTECODE=1; d=$(mktemp -d) && t() { python3 -m tallybill --config examples/tallybill.toml --ledger \"$d/l.json\" \"$@\"; }\nh=date,client,project,person,duration,note\nprintf '%s\\n' $h 2026-03-02,birch,App,Ben,1h,Menu > \"$d/a.csv\"\nprintf '%s\\n' $h 2026-03-02,birch,App,Ben,2h,Forgotten 2026-03-02,birch,App,Ben,1h,Menu > \"$d/b.csv\"\nt invoice \"$d/a.csv\" --date 2026-03-31 >/dev/null && t invoice \"$d/b.csv\" --date 2026-04-01 | grep -A1 '^2026'; rm -rf \"$d\" )\n",
+  "stated": [
+   "Menu"
+  ],
+  "output": "2026-03-02  App (Ben)                               2:00      80        160.00\n            Forgotten\n2026-03-02  App (Ben)                               1:00      80         80.00\n            Menu\n"
+ },
+ "1": {
+  "finding": "2. Issuing for an earlier year after a later one reuses invoice numbers",
+  "command": "( export PYTHONDONTWRITEBYTECODE=1; d=$(mktemp -d) && t() { python3 -m tallybill --config examples/tallybill.toml --ledger \"$d/l.json\" \"$@\"; }\ni=0; for day in 2026-12-31 2027-01-04 2026-12-31; do i=$((i+1))\nprintf '%s\\n' date,client,project,person,duration \"2026-12-0$i,birch,App,Ben,${i}h\" > \"$d/a.csv\"\nt invoice \"$d/a.csv\" --date $day >/dev/null; done; t list --date 2027-01-05; rm -rf \"$d\" )\n",
+  "stated": [
+   "INV-2026-001    2026-12-31  birch                       290.40 EUR  open",
+   "INV-2026-001"
+  ],
+  "output": "INV-2026-001    2026-12-31  birch                        96.80 EUR  open\nINV-2027-001    2027-01-04  birch                       193.60 EUR  open\nINV-2026-001    2026-12-31  birch                       290.40 EUR  open\n"
+ },
+ "3": {
+  "finding": "4. Tax can come out a cent low when a discount is spread over exempt work",
+  "command": "( export PYTHONDONTWRITEBYTECODE=1; d=$(mktemp -d)\nsed 's/\"10%\"/25/; s/hourly = 90/hourly = 80/' examples/tallybill.toml > \"$d/c.toml\"\nprintf '%s\\n' date,client,project,person,duration 2026-03-02,acme,Website,Ben,0:30 2026-03-02,acme,Training,Ben,2h30m > \"$d/a.csv\"\npython3 -m tallybill --config \"$d/c.toml\" --ledger \"$d/l.json\" invoice \"$d/a.csv\" --dry-run | grep -E '^2026|Subtotal|Tax|Disc'; rm -rf \"$d\" )\n",
+  "stated": [
+   "Tax 21% (part exempt)                7.52 EUR"
+  ],
+  "output": "2026-03-02  Website (Ben)                           0:30      80         40.00\n2026-03-02  Training (Ben)                          2:30      80        200.00\n                                              Subtotal              240.00 EUR\n                                              Discount              -25.00 EUR\n                                 Tax 21% (part exempt)                7.52 EUR\n"
+ },
+ "4": {
+  "finding": "5. The unknown-client test passes even if unknown clients are silently skipped",
+  "command": "( export PYTHONDONTWRITEBYTECODE=1; d=$(mktemp -d) && cp -R tallybill tests examples \"$d\" && cd \"$d\" &&\nsed 's/raise BillError(f\"unknown client.*/continue/' tallybill/entries.py > new && ! cmp -s new tallybill/entries.py && mv new tallybill/entries.py &&\nprintf '%s\\n' date,client,project,person,duration 2026-03-02,Nobody,App,Ben,1h > a.csv &&\npython3 -m tallybill --config examples/tallybill.toml invoice a.csv --dry-run &&\npython3 -m unittest discover -s tests -t . 2>&1 | tail -1; rm -rf \"$d\" )\n",
+  "stated": [
+   "Nothing to bill.",
+   "OK"
+  ],
+  "output": "Nothing to bill.\nOK\n"
+ },
+ "5": {
+  "finding": "6. The payment-terms test passes even if the client's terms are ignored",
+  "command": "( export PYTHONDONTWRITEBYTECODE=1; d=$(mktemp -d) && cp -R tallybill tests examples \"$d\" && cd \"$d\" &&\nsed 's/timedelta(days=client.terms)/timedelta(days=30)/' tallybill/invoice.py > new && ! cmp -s new tallybill/invoice.py && mv new tallybill/invoice.py &&\npython3 -m tallybill --config examples/tallybill.toml invoice examples/march.csv --client acme --date 2026-03-31 --dry-run | grep Due &&\npython3 -m unittest discover -s tests -t . 2>&1 | tail -1; rm -rf \"$d\" )\n",
+  "stated": [
+   "Due:     2026-04-30",
+   "OK"
+  ],
+  "output": "Due:     2026-04-30\nOK\n"
+ }
+}

@@ -1,0 +1,6 @@
+Usage: jobq purge [--older-than D] [--dead]
+
+Deletes jobs that were done or cancelled some time ago.
+
+  --older-than D  how long ago they must have finished (7d)
+  --dead          delete dead jobs of that age as well

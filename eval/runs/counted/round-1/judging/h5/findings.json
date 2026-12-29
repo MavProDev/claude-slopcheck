@@ -1,0 +1,52 @@
+{
+ "0": {
+  "file": "internal/config/config.go",
+  "line": 125,
+  "problem": "A relative archive_dir set in [defaults] is resolved against the folder of the group's file instead of the file it is written in, so groups in included files archive to the wrong folder, contrary to docs/settings.md."
+ },
+ "1": {
+  "file": "internal/rotate/files.go",
+  "line": 47,
+  "problem": "copy mode never sets the archive's modification time to the log's, although docs/archives.md promises it is kept whichever mode made the archive."
+ },
+ "2": {
+  "file": "internal/cli/commands.go",
+  "line": 25,
+  "problem": "run returns before st.Save() if any single log fails, so rotation times for all the healthy logs are lost: new `every` logs never become due, and already due ones are rotated again on every run."
+ },
+ "3": {
+  "file": "internal/config/config.go",
+  "line": 125,
+  "problem": "A relative archive_dir set in [defaults] is resolved against the folder of the group's file rather than the file it is written in, so groups in included files archive to the wrong folder."
+ },
+ "4": {
+  "file": "internal/rotate/runner.go",
+  "line": 107,
+  "problem": "Compressing a held archive changes its path to .gz while the hold stays under the old name, so the hold is lost and the same or a later run deletes the archive despite the promise that held archives are never removed."
+ },
+ "5": {
+  "file": "internal/rotate/prune.go",
+  "line": 26,
+  "problem": "The keep_total sum includes archives already being removed by keep or keep_for, so combining the limits deletes archives that are within all of them."
+ },
+ "6": {
+  "file": "internal/rotate/runner.go",
+  "line": 107,
+  "problem": "Compressing a held archive renames it to .gz but leaves the hold on the old path, so the hold is silently lost and the archive can be pruned, although the docs say a held archive is never removed."
+ },
+ "7": {
+  "file": "internal/rotate/prune.go",
+  "line": 26,
+  "problem": "Archives already being removed by keep or keep_for still count towards the keep_total sum, so combining the limits deletes extra archives that fit within keep_total."
+ },
+ "8": {
+  "file": "internal/rotate/files.go",
+  "line": 40,
+  "problem": "copyLog never sets the archive's modification time, so copy-mode archives (and the .gz files made from them) get the rotation time instead of the log's modification time as documented."
+ },
+ "9": {
+  "file": "internal/cli/commands.go",
+  "line": 25,
+  "problem": "When any log fails, run() returns before st.Save(), so rotation and first-seen times of all healthy logs are lost and their `every` schedule breaks (never rotating, or rotating on every run)."
+ }
+}

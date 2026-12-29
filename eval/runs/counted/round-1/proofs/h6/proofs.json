@@ -1,0 +1,28 @@
+{
+ "0": {
+  "finding": "1. Adding a forgotten entry above a billed one bills the old entry again",
+  "command": "export PYTHONDONTWRITEBYTECODE=1; d=$(mktemp -d)\nprintf 'date,client,project,person,duration,note\\n2026-03-02,birch,App,Ben,1h,first\\n' >$d/a.csv\nprintf 'date,client,project,person,duration,note\\n2026-03-02,birch,App,Ben,2h,forgotten\\n2026-03-02,birch,App,Ben,1h,first\\n' >$d/b.csv\nt=\"python3 -m tallybill --config examples/tallybill.toml --ledger $d/l.json\"\n$t invoice $d/a.csv --date 2026-03-31 >/dev/null && $t unbilled $d/b.csv; rm -r \"${d:?}\"\n",
+  "stated": [
+   "birch                     3:00          240.00 EUR"
+  ],
+  "output": "birch                     3:00          240.00 EUR\n"
+ },
+ "1": {
+  "finding": "2. Invoice numbers are reused when the issue date goes back to an earlier year",
+  "command": "export PYTHONDONTWRITEBYTECODE=1; d=$(mktemp -d)\nt=\"python3 -m tallybill --config examples/tallybill.toml --ledger $d/l.json\"\nfor x in \"1 2026-12-31\" \"2 2027-01-02\" \"3 2026-12-31\"; do\n  n=${x% *}; printf \"date,client,project,person,duration\\n2026-03-0$n,birch,App,Ben,${n}h\\n\" >$d/e.csv\n  $t invoice $d/e.csv --date ${x#* } >/dev/null\ndone; $t list --date 2027-01-03; rm -r \"${d:?}\"\n",
+  "stated": [
+   "INV-2026-001    2026-12-31  birch                       290.40 EUR  open",
+   "INV-2026-001"
+  ],
+  "output": "INV-2026-001    2026-12-31  birch                        96.80 EUR  open\nINV-2027-001    2027-01-02  birch                       193.60 EUR  open\nINV-2026-001    2026-12-31  birch                       290.40 EUR  open\n"
+ },
+ "3": {
+  "finding": "4. The unknown-client test passes even when unknown clients are silently dropped",
+  "command": "export PYTHONDONTWRITEBYTECODE=1; d=$(mktemp -d); cp -R tallybill tests examples \"$d\"/ && (cd \"$d\" &&\nsed 's/raise BillError(f\"unknown client.*/continue/' tallybill/entries.py >new && ! cmp -s new tallybill/entries.py && mv new tallybill/entries.py &&\nprintf 'date,client,project,person,duration\\n2026-03-02,ghost,App,Ben,1h\\n' >e.csv &&\npython3 -m tallybill --config examples/tallybill.toml unbilled e.csv &&\npython3 -m unittest discover -s tests -t . 2>&1 | tail -1); rm -r \"${d:?}\"\n",
+  "stated": [
+   "Nothing to bill.",
+   "OK"
+  ],
+  "output": "Nothing to bill.\nOK\n"
+ }
+}

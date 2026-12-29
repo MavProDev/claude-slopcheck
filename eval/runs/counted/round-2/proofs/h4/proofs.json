@@ -1,0 +1,42 @@
+{
+ "12": {
+  "finding": "1. Changing a loaded event through the library and saving it makes the calendar unreadable",
+  "command": "d=$(mktemp -d) && node bin/repcal.js --file \"$d/c.json\" add Choir --start 2025-01-02 --repeat \"every thursday\" && node -e '\nconst { loadCalendar, saveCalendar, skipDate } = require(\"./src\");\nconst calendar = loadCalendar(process.argv[1]);\ncalendar.events = calendar.events.map((event) => skipDate(event, \"2025-01-09\"));\nsaveCalendar(process.argv[1], calendar);\n' \"$d/c.json\" && (cd \"$d\" && node \"$OLDPWD/bin/repcal.js\" --file c.json list); rm -r \"$d\"\n",
+  "stated": [
+   "repcal: c.json: an event has no valid id"
+  ],
+  "output": "e1: Choir, every week on Thursday\nrepcal: c.json: an event has no valid id\n"
+ },
+ "13": {
+  "finding": "2. The first `add` replaces a symbolic link whose target doesn't exist yet",
+  "command": "d=$(mktemp -d) && ln -s real.json \"$d/calendar.json\" && node bin/repcal.js --file \"$d/calendar.json\" add Choir --start 2025-01-02 --repeat \"every thursday\" && (cd \"$d\" && find . -type f; find . -type l); rm -r \"$d\"\n",
+  "stated": [
+   "./calendar.json"
+  ],
+  "output": "e1: Choir, every week on Thursday\n./calendar.json\n"
+ },
+ "14": {
+  "finding": "3. `agenda` accepts unreadable or reversed dates when the calendar is empty",
+  "command": "d=$(mktemp -d) && node bin/repcal.js --file \"$d/none.json\" agenda --from garbage --to 2025-02-30; echo \"exit $?\"; rm -r \"$d\"\n",
+  "stated": [
+   "nothing planned"
+  ],
+  "output": "nothing planned\nexit 0\n"
+ },
+ "15": {
+  "finding": "4. A `null` exception list in the calendar file crashes repcal with a stack trace",
+  "command": "d=$(mktemp -d) && echo '{\"version\":1,\"nextId\":2,\"events\":[{\"id\":\"e1\",\"uid\":\"u\",\"title\":\"x\",\"start\":\"2025-01-01\",\"repeat\":\"every day\",\"skip\":null}]}' > \"$d/c.json\" && node bin/repcal.js --file \"$d/c.json\" list 2>&1 | grep Error:; rm -r \"$d\"\n",
+  "stated": [
+   "TypeError: skip is not iterable"
+  ],
+  "output": "TypeError: skip is not iterable\n"
+ },
+ "16": {
+  "finding": "5. `nextOccurrences` throws a plain `RangeError` for a bad limit",
+  "command": "node -e '\nconst { createEvent, nextOccurrences } = require(\"./src\");\nconst event = createEvent({ title: \"x\", start: \"2025-01-01\", repeat: \"every day\" });\ntry { nextOccurrences(event, \"2025-01-01\", -1); } catch (error) { console.log(error.name + \": \" + error.message); }'\n",
+  "stated": [
+   "RangeError: -1 must be positive"
+  ],
+  "output": "RangeError: -1 must be positive\n"
+ }
+}

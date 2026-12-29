@@ -1,0 +1,14 @@
+{
+  "approved": "slopcheck-D3, 2026-12-25",
+  "pilot": {"runs_per_arm": 2, "leaf_per_arm": 200000, "processed_per_arm": 2000000, "projects": ["dev1", "dev2"]},
+  "mechanics approved": "slopcheck-D6, 2026-12-25: orchestrator ruling inside the pilot total; the owner can veto",
+  "mechanics": {"runs_per_arm": 8, "leaf_per_arm": 200000, "processed_per_arm": 1000000, "projects": ["dev1", "dev2", "dev3", "dev4"]},
+  "D7 approved": "slopcheck-D7, 2026-12-27, staged. Everything under it together: 1,450,000 leaf (raised by slopcheck-D9) and 12,000,000 processed",
+  "recheck": {"runs_per_arm": 3, "leaf_per_arm": 150000, "processed_per_arm": 700000, "projects": ["dev1", "dev3", "dev4"]},
+  "difficulty A": {"runs_per_arm": 4, "leaf_per_arm": 300000, "processed_per_arm": 2500000, "projects": ["h1", "h2", "h3", "h4"]},
+  "difficulty B": {"runs_per_arm": 4, "leaf_per_arm": 300000, "processed_per_arm": 2500000, "projects": ["h5", "h6", "h7", "h8"]},
+  "D10 approved": "slopcheck-D10, 2026-12-27, staged rounds of 16 runs, at most 3. All rounds with judging: 4,400,000 leaf and 14,500,000 processed. Each arm's limit is half of that; the whole ledger is added up after every round",
+  "counted": {"runs_per_arm": 24, "leaf_per_arm": 2200000, "processed_per_arm": 7250000, "projects": ["h1", "h2", "h3", "h4", "h5", "h6", "h7", "h8"]},
+  "D12 approved": "slopcheck-D12, 2026-12-27: how often each version asks. Together 200,000 leaf and 800,000 processed",
+  "questions": {"runs_per_arm": 2, "leaf_per_arm": 100000, "processed_per_arm": 400000, "projects": ["dev1", "dev2"]}
+}

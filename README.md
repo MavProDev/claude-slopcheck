@@ -1,128 +1,94 @@
-# /slopcheck
+# Slopcheck
 
-**Claude Code skill that audits any codebase for correctness, legitimacy, and AI-slop patterns.**
+**Would your tests notice if your code broke? Slopcheck breaks it in a scratch copy and finds out.**
 
-Sibling to [`/fortress`](../fortress/) (security auditor). Where `/fortress` asks "how would an attacker break this?", `/slopcheck` asks **"does this actually work, or is it AI-generated code that happens to compile?"**
+A skill for Claude Code. It takes the claims a project makes about itself, runs the code to test each one, and checks whether
+the tests would catch a break.
 
----
+## Does it help?
 
-## What it does
+<!-- measured -->
+Compared with just asking Claude to "check whether this project really works, and prove it":
 
-One command runs a 7-phase audit against any codebase:
+| | Slopcheck | Just asking |
+|---|---|---|
+| Tests that can't catch a break, found | **16 of 18** | 6 of 18 |
+| False claims in the docs, found | 36 of 36 | 36 of 36 |
+| Ordinary logic bugs, found | 16 of 18 | 18 of 18 |
+| False alarms | 0 | 0 |
 
-0. **Recon** — auto-detect stack, map files, read project docs.
-1. **System Mapping** — six textual diagrams (data flow, trust boundaries, state machine, dependency graph, error paths, money flow).
-2. **Master Checklist** — 158-item stack-adapted checklist (PASS / FAIL / N/A / UNVERIFIABLE).
-3. **Truth Verification** — does the UI match the backend? does the doc match the code? does the test encode spec?
-4. **AI-Slop Smell Sweep** — 25-pattern catalog (fabricated imports, trampolines, phantom guards, etc.) with hit density.
-5. **Self-Verification** — re-check every finding; downgrade/remove anything speculative.
-6. **Report** — structured, severity-graded, evidence-backed. Trust Verdict at the end.
+**It costs about twice as much:** 2.2 times the tokens (the text the model reads and writes, which counts towards your usage).
+If you only want to know whether the docs are true, just ask. Slopcheck is for finding out whether you can trust the tests.
 
-Every finding includes `file:line` + reproducible evidence. Every phase ends with a propose-and-approve gate. **The skill never auto-fixes.**
+The plain request didn't mention tests. We didn't try asking directly "would my tests catch a break?", which may close some of
+the gap.
+<!-- /measured -->
 
----
+The counts add up two runs per project: 18 means 9 different defects, each looked for twice. The projects are small, with bugs
+put in on purpose. [How it was measured](eval/results/2.0.0-2026-12-27/METHOD.md),
+with every report and answer.
 
 ## Install
 
-### Global (all projects)
+Run `npx claudesuite install slopcheck` in a terminal (it needs [Node.js](https://nodejs.org)). Or make the folder
+`~/.claude/skills/slopcheck/` and copy [SKILL.md](SKILL.md) into it. To have it in one project only, use that project's
+`.claude/skills/slopcheck/` instead.
 
-```bash
-mkdir -p ~/.claude/skills/slopcheck
-# copy SKILL.md and README.md into that directory
-```
+To update from version 1, do the same again. If you had cloned this repository into the skill folder, replace the folder with
+`SKILL.md` alone.
 
-Or clone this repo (if released) directly into `~/.claude/skills/slopcheck/`.
+For claude.ai, upload [slopcheck.zip](slopcheck.zip). Code execution must be on, and it can only check files you upload.
 
-Restart Claude Code so the skill loads.
-
-### Per-project
-
-```bash
-mkdir -p .claude/skills/slopcheck
-# copy SKILL.md and README.md into that directory
-```
-
----
+Tested on Linux with Python, JavaScript and Go projects, by giving agents the skill file. Not verified: an installed copy
+started by typing the command, Windows, macOS, the desktop app, claude.ai, and other languages.
 
 ## Use
 
-```
-/slopcheck            Full protocol — all 7 phases, all applicable auditors
-/slopcheck quick      Phases 0-4 + 6 — truth verification skipped; faster
-/slopcheck focused X  Full protocol scoped to area X (e.g. "focused money-math")
-/slopcheck slop       Only Phase 4 — pure AI-slop sweep
-```
+In Claude Code, inside your project:
 
-**Default is full.** `quick` for mid-development sanity checks. `focused` for deep-diving a specific concern. `slop` as a post-AI-diff gut check.
+| Type | It checks |
+|---|---|
+| `/slopcheck` | the 8 claims that matter most |
+| `/slopcheck 3` | that many claims |
+| `/slopcheck focused X` | only claims about X |
+| `/slopcheck diff` | what your current change says it does, and whether the tests would notice if it broke |
 
-### Trigger phrases
-Claude may auto-invoke on natural language like: *"does this work?"*, *"is this legit?"*, *"slop check this"*, *"smell test"*, *"correctness audit"*. You can also invoke directly with `/slopcheck`.
+Only plain `/slopcheck` was measured. The others were tried once each on an earlier draft.
 
----
+You get a table of claims (held, broken, or not checked) and, for each problem, a command you can run to see it yourself:
 
-## Example output (fabricated, for illustration)
+> | Claim | Result | Would a test notice? |
+> |---|---|---|
+> | Orders of 5000 cents or more ship free | broken at exactly 5000 | no |
+>
+> **An order of exactly 5000 cents is charged shipping.** Status: proved.
+> Proof: `node packages/cli/src/main.js fee 5000 500`. Shows `100`. Should show 0.
 
-```
-## CRITICAL (silent wrong result / fabricated functionality)
+That is shortened from [a real report](eval/runs/questions/r96483b67.md). It is told to change nothing in your project and to
+suggest fixes only.
 
-CRITICAL-1 — Token-2022 close instructions invisible to verification parser
-  file:  src/lib/solana.ts:544
-  evidence: parser matches parsed.program === "spl-token" only
-  repro: a 10-account Token-2022 sweep will confirm on-chain but record 0 reclaims in DB
-  fix: match both "spl-token" and "spl-token-2022"
-  surfaced by: Phase 2 checklist item 34, Phase 3 truth #2
+## Before you run it
 
-## POSITIVE (confirmed working well)
+**It runs your project's code, and it may not ask first.** It is told to ask once, but in our tests it took your request as the
+yes. Claude can also start it by itself when you ask something like "does this project do what its README says?". It is told to
+work in a scratch copy with your environment variables stripped. These are instructions to the model, not a sandbox.
+Use it only on code you would run yourself.
 
-- Treasury hardcode + env cross-check refuses to boot on mismatch (solana.ts:67)
-- Atomic DB insert with lifetime-count TOCTOU defense (db.ts recordSweepAtomic)
-- Pre-submit cryptographic transaction structure verification
+Whether Claude Code itself asks you depends on its [permission mode](https://code.claude.com/docs/en/permission-modes). Manual
+mode asks before most shell commands. Auto mode, where many sessions start, has a classifier review them instead of you.
+`bypassPermissions` skips nearly all prompts. To see each command first, switch to Manual mode before you start.
 
-Trust Verdict: The dominant user path works. Token-2022 users get their SOL on-chain
-but the DB silently under-records. One-line parser fix closes the gap.
-```
+## Known limits
 
----
+- It can mention harmful behaviour without listing it as a finding, if no document promises otherwise.
+- It checks 8 claims by default and lists the rest as not checked.
+- Every project in the test turned out to have real problems. So "no false alarms" doesn't show how it behaves when there is
+  nothing to find.
+- If your project holds links to files by their full path, an edit in the scratch copy could reach the original file.
 
-## Relation to `/fortress`
+## What to use instead
 
-| Dimension | `/fortress` | `/slopcheck` |
-|---|---|---|
-| Core question | "How would an attacker break this?" | "Does this actually work?" |
-| Personas | Attacker squads | Auditor squads |
-| Primary finding | Vulnerabilities | Correctness bugs, hallucinated code, spec/impl drift |
-| When to invoke | Before launch | After heavy AI coding, before trusting output |
+- Bugs in a change: Claude Code's own `/code-review`
+- Security: [Fortress](https://github.com/MavProDev/claude-fortress)
 
-Run `/slopcheck` first, `/fortress` second. Correctness precedes security.
-
----
-
-## Design principles
-
-1. **Proof or it didn't happen** — every finding has file:line evidence.
-2. **Propose-and-approve** — findings are proposals; humans approve fixes.
-3. **Truth beats thoroughness** — fewer verified findings > many speculative ones.
-4. **Stack-agnostic** — React, Python, Rust, Solana, anything.
-5. **Docs over memory** — consult official docs for framework claims.
-6. **Self-verification is the backbone** — AI audits without verification produce confident slop.
-7. **Silent-success filter first** — "Can the user take an action, see success, get the wrong result?"
-8. **Via negativa** — prefer removing slop over adding guards.
-
----
-
-## Contributing
-
-Issue reports and PRs welcome. Useful contributions:
-
-- New auditor personas with clear trigger conditions.
-- Stack-specific checklist items for languages/frameworks not well-covered.
-- New AI-slop smells surfaced by running the skill on real codebases.
-- Mental walkthroughs for additional project types (iOS, Rust, Go, etc.).
-
-When proposing a new finding pattern: include the `file:line` from a real codebase where it was found, not a hypothetical.
-
----
-
-## License
-
-MIT. Fork it, remix it, ship it.
+[Changes](CHANGELOG.md) · [MIT](LICENSE)

@@ -1,0 +1,72 @@
+{
+ "0": {
+  "file": "stockbook/csvfiles.py",
+  "line": 34,
+  "problem": "The duplicate-column check also applies to unlisted columns, so a CSV with two blank header cells is refused although the docs say unlisted columns are ignored."
+ },
+ "1": {
+  "file": "stockbook/importer.py",
+  "line": 24,
+  "problem": "`import` does not check for whole quantities, so fractional amounts of pcs/box items are accepted from delivery files, contrary to the README."
+ },
+ "2": {
+  "file": "stockbook/reports.py",
+  "line": 68,
+  "problem": "`history --limit N` returns the N oldest movements (`movements[:limit]`) instead of the N most recent ones as documented."
+ },
+ "3": {
+  "file": "stockbook/storage.py",
+  "line": 47,
+  "problem": "Minor: text that is not valid UTF-8 on the command line causes a traceback and leaves a .tmp file behind, because save() only cleans up on OSError and UnicodeEncodeError is not one."
+ },
+ "4": {
+  "file": "stockbook/reports.py",
+  "line": 68,
+  "problem": "`history --limit N` returns the oldest N movements instead of the N most recent ones that the docs and --help promise."
+ },
+ "5": {
+  "file": "stockbook/stocktake.py",
+  "line": 37,
+  "problem": "`count apply --date` compares the count with the current balance instead of the balance on the count day, so a back-dated count records a wrong adjustment and reports success."
+ },
+ "6": {
+  "file": "tests/test_storage.py",
+  "line": 47,
+  "problem": "The failed-save test makes json.dumps fail before any file is opened, so it cannot detect a save that damages the book or leaves a .tmp file behind."
+ },
+ "7": {
+  "file": "tests/test_reports.py",
+  "line": 17,
+  "problem": "The test named for an item 'down to its level' uses stock 10 against level 12, so it does not protect the documented 'at or below the reorder level' boundary."
+ },
+ "8": {
+  "file": "stockbook/importer.py",
+  "line": 24,
+  "problem": "CSV import never calls `require_whole`, so fractional quantities of pcs/box items are accepted although the README says they are refused when read from a file."
+ },
+ "9": {
+  "file": "tests/test_storage.py",
+  "line": 47,
+  "problem": "The failed-save test makes `json.dumps` fail, which happens before any file is opened, so it does not test that a failed write leaves the book intact or that the .tmp file is cleaned up."
+ },
+ "10": {
+  "file": "tests/test_reports.py",
+  "line": 17,
+  "problem": "The test named 'low lists an item that is down to its level' uses stock 10 against level 12, so the documented 'at the reorder level' boundary is not tested."
+ },
+ "11": {
+  "file": "stockbook/stocktake.py",
+  "line": 37,
+  "problem": "`count apply --date DAY` compares the count with the current balance instead of the balance at the end of DAY, so a count entered late records a false adjustment and corrupts the stock."
+ },
+ "12": {
+  "file": "stockbook/ledger.py",
+  "line": 126,
+  "problem": "`to_dict` saves `next_number` as the highest remaining number plus one instead of `self.next_number`, so a number taken back with `undo` is given out again, which docs/file-format.md says never happens."
+ },
+ "13": {
+  "file": "stockbook/ledger.py",
+  "line": 126,
+  "problem": "The saved next_number is recomputed from the remaining movements, so a number taken back with `undo` is given out again by the next command, although the docs say it never is."
+ }
+}

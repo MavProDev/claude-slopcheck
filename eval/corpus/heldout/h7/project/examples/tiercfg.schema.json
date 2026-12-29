@@ -1,0 +1,15 @@
+{
+  "name": "shop",
+  "settings": {
+    "server.host": { "type": "string", "default": "localhost" },
+    "server.port": {
+      "type": "number", "default": 3000, "min": 1, "max": 65535,
+      "description": "Port to listen on"
+    },
+    "db.host": { "type": "string", "required": true },
+    "db.password": { "type": "string", "secret": true, "required": true },
+    "db.url": { "type": "string", "default": "postgres://shop:${db.password}@${db.host}/shop" },
+    "log.file": { "type": "path" },
+    "tags": { "type": "list", "default": ["web"] }
+  }
+}

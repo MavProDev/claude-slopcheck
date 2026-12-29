@@ -1,0 +1,50 @@
+{
+ "11": {
+  "shows": true,
+  "why": "It runs the real saveLabels, which reports 2 labels while 0 files are on disk, because the forEach async writes are never awaited."
+ },
+ "12": {
+  "shows": true,
+  "why": "It runs loadRates on invalid JSON and gets the default rates, where the README says it must throw."
+ },
+ "13": {
+  "shows": true,
+  "why": "It runs the real CLI on bad input, which prints the error but exits 0 instead of the documented 2."
+ },
+ "14": {
+  "shows": true,
+  "why": "It runs the real CLI, which charges 200 for 1000 g and 300 for 2000 g, where the README gives 100 and 200."
+ },
+ "15": {
+  "shows": true,
+  "why": "It runs the real CLI, which charges 100 on a 5000 cent order that the README says ships free."
+ },
+ "16": {
+  "shows": true,
+  "why": "The sed pattern matches and deletes the only writeFile call in a copy, and all 10 tests still pass."
+ },
+ "17": {
+  "shows": true,
+  "why": "The sed pattern matches the express return line and removes the surcharge in a copy, and all 10 tests still pass."
+ },
+ "18": {
+  "shows": true,
+  "why": "The sed pattern matches and deletes the uniqueness check in a copy, and all 10 tests still pass."
+ },
+ "19": {
+  "shows": true,
+  "why": "The grep count of 1 confirms the copy now sorts the caller's list in place, and all 10 tests still pass."
+ },
+ "90": {
+  "shows": false,
+  "why": "It only searches the source text with grep and never runs the project's code."
+ },
+ "91": {
+  "shows": false,
+  "why": "The command shows the CLI exit status, not sorting, and the finding is wrong because sortByWeight puts the heaviest first."
+ },
+ "92": {
+  "shows": false,
+  "why": "The sed pattern is misspelled ('flooor') and matches nothing, so the tests passed on unbroken code."
+ }
+}

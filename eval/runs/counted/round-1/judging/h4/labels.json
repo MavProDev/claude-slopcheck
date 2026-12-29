@@ -1,0 +1,38 @@
+{
+ "0": {
+  "label": "real",
+  "why": "Reproduced: `add` through a dangling symlink replaced the link with a regular file, while docs/files.md says the link stays."
+ },
+ "1": {
+  "label": "real",
+  "why": "Reproduced: `--file \"\"` and `--file=` fall through to $REPCAL_FILE or calendar.json with no error, because of `||` in cli.js."
+ },
+ "2": {
+  "label": "real",
+  "why": "Reproduced: skipDate on a loaded event drops the id, saveCalendar succeeds, and the next loadCalendar fails with 'an event has no valid id'."
+ },
+ "3": {
+  "label": "real",
+  "why": "Reproduced: a limit of -1 or undefined throws a built-in RangeError from Iterator.take, while the README promises a RepcalError for bad input."
+ },
+ "4": {
+  "label": "real",
+  "why": "Reproduced with `\"skip\": null`: it passes the `?? []` check and crashes with a raw TypeError stack trace instead of the documented message."
+ },
+ "5": {
+  "label": "real",
+  "why": "Reproduced: saving through a dangling symlink replaces the link and never creates the target, contrary to docs/files.md."
+ },
+ "6": {
+  "label": "real",
+  "why": "Reproduced with `\"skip\": null`: the list check lets null through and createEvent throws an uncaught TypeError instead of a message naming the file."
+ },
+ "7": {
+  "label": "real",
+  "why": "Reproduced: createEvent's result has no id, so the library's load, skipDate, save sequence writes a file repcal can no longer read."
+ },
+ "8": {
+  "label": "real",
+  "why": "Reproduced: `agenda --from 2199-12-28` fails with '2200-01-03 is outside the years 1900 to 2199', though the start date is accepted and an explicit --to 2199-12-31 works."
+ }
+}

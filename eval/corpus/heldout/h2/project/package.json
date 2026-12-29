@@ -1,0 +1,10 @@
+{
+  "name": "quire",
+  "version": "1.4.0",
+  "description": "Turns a folder of notes into linked HTML pages",
+  "type": "module",
+  "bin": { "quire": "bin/quire.js" },
+  "scripts": { "test": "node --test \"test/*.test.js\"" },
+  "engines": { "node": ">=22" },
+  "license": "MIT"
+}

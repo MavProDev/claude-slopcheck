@@ -1,0 +1,65 @@
+[
+ {
+  "project": "h1",
+  "finding": 10,
+  "file": "tests/test_reports.py",
+  "line": 17,
+  "problem": "The test named 'low lists an item that is down to its level' uses stock 10 against level 12, so the documented 'at the reorder level' boundary is not tested."
+ },
+ {
+  "project": "h1",
+  "finding": 11,
+  "file": "stockbook/stocktake.py",
+  "line": 37,
+  "problem": "`count apply --date DAY` compares the count with the current balance instead of the balance at the end of DAY, so a count entered late records a false adjustment and corrupts the stock."
+ },
+ {
+  "project": "h2",
+  "finding": 7,
+  "file": "src/state.js",
+  "line": 26,
+  "problem": "When a note with an id moves more than once, its earliest address loses its redirect, although the docs promise every earlier address keeps leading to the note."
+ },
+ {
+  "project": "h3",
+  "finding": 5,
+  "file": "internal/queue/queue.go",
+  "line": 76,
+  "problem": "List returns jobs in id order and nothing sorts them, so 'jobq list' does not print the highest priority first as the docs and help text say."
+ },
+ {
+  "project": "h4",
+  "finding": 0,
+  "file": "src/store.js",
+  "line": 72,
+  "problem": "If the calendar is a symbolic link whose target does not exist yet, saving replaces the link with a regular file, although the docs say the link stays."
+ },
+ {
+  "project": "h4",
+  "finding": 5,
+  "file": "src/store.js",
+  "line": 72,
+  "problem": "When the calendar is a symbolic link whose target does not exist yet, saving replaces the link with a regular file and never creates the target, although docs/files.md:40 says the link stays."
+ },
+ {
+  "project": "h5",
+  "finding": 2,
+  "file": "internal/cli/commands.go",
+  "line": 25,
+  "problem": "run returns before st.Save() if any single log fails, so rotation times for all the healthy logs are lost: new `every` logs never become due, and already due ones are rotated again on every run."
+ },
+ {
+  "project": "h7",
+  "finding": 5,
+  "file": "src/snapshot.js",
+  "line": 46,
+  "problem": "`save --only` writes a new salt but keeps the old fingerprints of secrets outside the group, so the next `diff` reports unchanged secrets as changed and exits 1."
+ },
+ {
+  "project": "h7",
+  "finding": 12,
+  "file": "src/snapshot.js",
+  "line": 46,
+  "problem": "`save --only <group>` creates a new salt but copies the fingerprints of secrets outside the group unchanged, so every later `diff` reports those unchanged secrets as changed and exits 1."
+ }
+]

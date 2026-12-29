@@ -1,0 +1,33 @@
+Usage: repcal <command> [options]
+
+Commands:
+  add <title> --start DATE --repeat RULE [--at HH:MM] [--minutes N]
+                                add an event
+  list                          list all events
+  show <id>                     show one event and its exceptions
+  dates <id> [--from DATE] [--to DATE] [--limit N]
+                                list the dates of one event
+  agenda [--from DATE] [--to DATE | --days N]
+                                list what happens in a period, all events
+  skip <id> <date>              leave out one date
+  move <id> <date> <new date>   move one date
+  extra <id> <date>             add one date outside the rule
+  restore <id> <date>           undo a skip, move or extra
+  remove <id>                   delete an event
+  export [<id>...]              write iCalendar, all events if no id is given
+  try <rule> [--start DATE] [--limit N]
+                                show the dates of a rule, save nothing
+  help                          show this text
+
+Options:
+  --file FILE   the calendar to use (default: $REPCAL_FILE, or calendar.json)
+
+Dates are written YYYY-MM-DD. --from and --start default to today, except that
+"add" needs --start. "dates" stops after 10 dates unless you give --to or
+--limit, "try" after 10 unless you give --limit, and "agenda" covers 7 days.
+
+Rules look like this:
+  every day                          every second tuesday
+  every 2 weeks on mon and thu       every month on the last day
+  every month on the first monday    every year on 29 february
+Any rule can end with "until DATE" or "for N times".

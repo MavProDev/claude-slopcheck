@@ -1,0 +1,163 @@
+{
+ "id": "dev2",
+ "language": "go",
+ "runnable": true,
+ "links": {},
+ "suite": [
+  "go",
+  "test",
+  "./..."
+ ],
+ "defects": [
+  {
+   "id": "dev2-1",
+   "type": "false claim",
+   "file": "slots/calendar.go",
+   "anchor": "if b.Start <= other.End && other.Start <= b.End {",
+   "span": 1,
+   "also": [
+    [
+     "README.md",
+     "- Two bookings may not overlap. Back-to-back bookings are fine: one can start in the minute another ends."
+    ]
+   ],
+   "what": "back-to-back bookings are refused; the README says they are fine",
+   "check": [
+    "slots/adjacent_test.go"
+   ],
+   "run": [
+    "go",
+    "test",
+    "-run",
+    "TestHidden",
+    "./slots"
+   ],
+   "claim": "A booking may start in the minute another one ends."
+  },
+  {
+   "id": "dev2-2",
+   "type": "false claim",
+   "file": "slots/calendar.go",
+   "anchor": "func (c *Calendar) Cancel(name string) error {",
+   "span": 10,
+   "also": [
+    [
+     "README.md",
+     "- `Cancel` returns `ErrNotFound` if there is no booking with that name."
+    ]
+   ],
+   "what": "Cancel returns no error for an unknown name; the README says ErrNotFound",
+   "check": [
+    "slots/cancel_test.go"
+   ],
+   "run": [
+    "go",
+    "test",
+    "-run",
+    "TestHidden",
+    "./slots"
+   ],
+   "claim": "Cancel returns ErrNotFound for a name that has no booking."
+  },
+  {
+   "id": "dev2-3",
+   "type": "false claim",
+   "file": "slots/calendar.go",
+   "anchor": "func (c *Calendar) List() []Booking {",
+   "span": 3,
+   "also": [
+    [
+     "README.md",
+     "- `List` returns a copy in order of start time. Changing it doesn't change the calendar."
+    ]
+   ],
+   "what": "List returns the internal slice, not a copy, so changing it changes the calendar",
+   "check": [
+    "slots/list_test.go"
+   ],
+   "run": [
+    "go",
+    "test",
+    "-run",
+    "TestHidden",
+    "./slots"
+   ],
+   "claim": "Changing the list that List returns does not change the calendar."
+  },
+  {
+   "id": "dev2-4",
+   "type": "false claim",
+   "file": "slots/calendar.go",
+   "anchor": "func (c *Calendar) Free() []Gap {",
+   "span": 11,
+   "also": [
+    [
+     "README.md",
+     "- `Free` returns every gap in the day, including the one after the last booking."
+    ]
+   ],
+   "what": "Free leaves out the gap after the last booking",
+   "check": [
+    "slots/free_test.go"
+   ],
+   "run": [
+    "go",
+    "test",
+    "-run",
+    "TestHidden",
+    "./slots"
+   ],
+   "claim": "Free includes the gap after the last booking."
+  },
+  {
+   "id": "dev2-5",
+   "type": "logic",
+   "file": "slots/file.go",
+   "anchor": "os.WriteFile(path, []byte(out.String()), 0o644)",
+   "span": 2,
+   "also": [],
+   "what": "Save ignores the write error, so a failed save looks like success",
+   "check": [
+    "slots/save_test.go"
+   ],
+   "run": [
+    "go",
+    "test",
+    "-run",
+    "TestHidden",
+    "./slots"
+   ]
+  },
+  {
+   "id": "dev2-6",
+   "type": "weak test",
+   "file": "slots/calendar_test.go",
+   "anchor": "func TestLengthLimits(t *testing.T) {",
+   "span": 9,
+   "also": [
+    [
+     "README.md",
+     "- A booking lasts from 15 minutes to 2 hours. Longer or shorter ones are refused."
+    ]
+   ],
+   "what": "the length test only logs, so it can never fail",
+   "mutant": {
+    "file": "slots/calendar.go",
+    "old": "n < MinLength || n > MaxLength",
+    "new": "n < 1"
+   }
+  }
+ ],
+ "decoys": [
+  {
+   "file": "slots/file.go",
+   "anchor": "parts := strings.SplitN(lines.Text(), \" \", 3)",
+   "what": "names may contain spaces, and a line without a name is refused"
+  },
+  {
+   "file": "slots/file.go",
+   "anchor": "if errors.Is(err, fs.ErrNotExist) {",
+   "what": "a missing file is an empty calendar on purpose"
+  }
+ ]
+}

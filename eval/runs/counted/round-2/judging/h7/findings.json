@@ -1,0 +1,77 @@
+{
+ "0": {
+  "file": "src/formats.js",
+  "line": 19,
+  "problem": "A JSON syntax error passes on Node's message, which quotes the surrounding file text and can print a secret in the clear."
+ },
+ "1": {
+  "file": "src/index.js",
+  "line": 80,
+  "problem": "load throws on merge, strict or reference problems before validate runs, so `check` does not list all invalid settings in one run as documented."
+ },
+ "2": {
+  "file": "src/index.js",
+  "line": 80,
+  "problem": "`load` throws on reference, append or strict unknown-setting problems before validating values, so `check` does not list all invalid settings in one run as the README promises."
+ },
+ "3": {
+  "file": "src/merge.js",
+  "line": 45,
+  "problem": "Appending to a list with `+` pushes into the schema's own default array, so each `reload()` adds duplicate items and `null` no longer restores the real default."
+ },
+ "4": {
+  "file": "src/validate.js",
+  "line": 14,
+  "problem": "Empty or whitespace-only text is accepted as the number 0 because Number(\"\") is 0, so a blank environment variable silently overrides the real value instead of being an error."
+ },
+ "5": {
+  "file": "src/snapshot.js",
+  "line": 46,
+  "problem": "`save --only` creates a new salt but keeps the old fingerprints of secrets outside the group, so the next `diff` reports every such secret as changed although nothing changed."
+ },
+ "6": {
+  "file": "src/interpolate.js",
+  "line": 40,
+  "problem": "References are filled with the raw value before path settings are made absolute, so a setting that refers to a relative path gets relative text or resolves it against the wrong file's directory."
+ },
+ "7": {
+  "file": "src/snapshot.js",
+  "line": 46,
+  "problem": "`save --only` writes a new salt but keeps the old fingerprints of secrets outside the group, so `diff` reports unchanged secrets as changed and exits 1."
+ },
+ "8": {
+  "file": "src/validate.js",
+  "line": 14,
+  "problem": "Empty or whitespace-only text for a `number` setting is silently accepted as 0 instead of being rejected."
+ },
+ "9": {
+  "file": "src/interpolate.js",
+  "line": 40,
+  "problem": "A reference to a relative `path` setting inserts the raw text, so it resolves from the referring file's directory (or stays relative in a string) instead of the directory of the file that contains the path."
+ },
+ "10": {
+  "file": "src/merge.js",
+  "line": 34,
+  "problem": "Resetting a setting that has no default with `null` deletes its history, so `explain` omits the layers that set and reset it."
+ },
+ "11": {
+  "file": "src/snapshot.js",
+  "line": 38,
+  "problem": "readSnapshot checks only the version, so a damaged snapshot without `settings` crashes `diff` with a stack trace instead of a clear error (minor)."
+ },
+ "12": {
+  "file": "test/values.test.js",
+  "line": 71,
+  "problem": "The circular-reference test accepts any Error, so it still passes when circle detection is removed and the code overflows the stack."
+ },
+ "13": {
+  "file": "src/interpolate.js",
+  "line": 3,
+  "problem": "The `$${` escape is only recognised when a closing `}` follows, so a literal `${` without one keeps the extra `$`."
+ },
+ "14": {
+  "file": "src/merge.js",
+  "line": 46,
+  "problem": "Appending to a list pushes into the array returned by toList, which is the schema's own default array, so defaults are permanently changed: reload() accumulates items, later loads are polluted and a null reset does not restore the default."
+ }
+}

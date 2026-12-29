@@ -1,0 +1,26 @@
+{
+ "0": {
+  "label": "h1-1",
+  "why": "history() returns movements[:limit], the oldest N, while the help and docs promise the most recent N."
+ },
+ "1": {
+  "label": "h1-3",
+  "why": "to_dict recomputes next_number from the remaining movements, so a number is reused after undo."
+ },
+ "2": {
+  "label": "real",
+  "why": "Reproduced: a CSV with two blank trailing header columns is refused with 'a column occurs twice', although docs/csv.md says unlisted columns are ignored."
+ },
+ "3": {
+  "label": "h1-6",
+  "why": "apply_counts uses book.balance without until=day, so a late-entered count is compared with the current stock."
+ },
+ "4": {
+  "label": "h1-2",
+  "why": "The importer never calls require_whole, so fractions are accepted for pcs and box items."
+ },
+ "5": {
+  "label": "real",
+  "why": "Reproduced: a note with a non-UTF-8 byte gives a UnicodeEncodeError traceback and leaves the .tmp file behind, because save and main do not catch it."
+ }
+}

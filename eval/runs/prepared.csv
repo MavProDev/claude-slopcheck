@@ -1,0 +1,79 @@
+run,line,project,arm,replaces,tool_sha256
+r6747c4c2,pilot,dev1,v1,,c7f6ee880897bb87
+r32e983dd,pilot,dev2,plain,,
+r55cd75cb,pilot,dev2,v1,,c7f6ee880897bb87
+rc3b9bd14,pilot,dev1,plain,,
+rc88002f9,pilot,dev2,v2,,3057ffe1e5ae2ffa
+r14941a9a,pilot,dev1,v2,,3057ffe1e5ae2ffa
+rd82b6f7f,mechanics,dev4,v2,,3057ffe1e5ae2ffa
+rf1768489,mechanics,dev3,v2,,3057ffe1e5ae2ffa
+r395d8882,mechanics,dev1,v2,,c06a1ff1e9af7a22
+ra9d47e86,mechanics,dev1,v2,,c06a1ff1e9af7a22
+r8a4c7bd4,mechanics,dev2,v2,,c06a1ff1e9af7a22
+r487f05f5,mechanics,dev3,v2,,c06a1ff1e9af7a22
+r6f08c58c,mechanics,dev4,v2,,c06a1ff1e9af7a22
+r158732d9,mechanics,dev3,v2,,286360fe79a5ae6c
+r00b355ba,recheck,dev1,v2,,c29bdaf81d68f8d7
+rbb9da535,recheck,dev3,v2,,c29bdaf81d68f8d7
+r0f061250,recheck,dev4,v2,,c29bdaf81d68f8d7
+re8a0fd63,difficulty A,h1,plain,,
+r430dafd7,difficulty A,h2,plain,,
+r21aaa472,difficulty A,h4,plain,,
+r9d2a11de,difficulty A,h3,plain,,
+ref2b0136,difficulty B,h6,plain,,
+rccc91bad,difficulty B,h7,plain,,
+r5985c22a,difficulty B,h8,plain,,
+r69e97070,difficulty B,h5,plain,,
+r06d2515e,counted,h6,v2,,c29bdaf81d68f8d7
+r1420bbe6,counted,h1,plain,,
+r2f1cebf5,counted,h1,v2,,c29bdaf81d68f8d7
+rd4e9aeed,counted,h7,plain,,
+r2e823f62,counted,h4,v2,,c29bdaf81d68f8d7
+r17228694,counted,h2,plain,,
+r6908c2ab,counted,h8,plain,,
+rab7c9cc3,counted,h4,plain,,
+rab7c0cc4,counted,h3,plain,,
+rbf62b5d3,counted,h7,v2,,c29bdaf81d68f8d7
+r6e87e4b5,counted,h2,v2,,c29bdaf81d68f8d7
+r4519421f,counted,h6,plain,,
+r78ea2c50,counted,h8,v2,,c29bdaf81d68f8d7
+re277a35a,counted,h5,plain,,
+r07cd4e63,counted,h5,v2,,c29bdaf81d68f8d7
+r9d175c8d,counted,h3,v2,,c29bdaf81d68f8d7
+r0b715fee,counted,h6,v2,,c29bdaf81d68f8d7
+rb50af003,counted,h1,plain,,
+ra7ab08b5,counted,h1,v2,,c29bdaf81d68f8d7
+r859a0e6d,counted,h7,plain,,
+r5bbe8081,counted,h4,v2,,c29bdaf81d68f8d7
+r635f917c,counted,h2,plain,,
+ra549c1f7,counted,h8,plain,,
+r1e6b741b,counted,h4,plain,,
+rb357e601,counted,h3,plain,,
+r1c275026,counted,h7,v2,,c29bdaf81d68f8d7
+r3e14c76a,counted,h2,v2,,c29bdaf81d68f8d7
+r68dba5b5,counted,h6,plain,,
+r21b850d9,counted,h8,v2,,c29bdaf81d68f8d7
+rd5f24e0f,counted,h5,plain,,
+r76a22b1b,counted,h5,v2,,c29bdaf81d68f8d7
+r0e5c38d6,counted,h3,v2,,c29bdaf81d68f8d7
+r382e20fe,counted,h6,v2,,c29bdaf81d68f8d7
+r585b314c,counted,h1,plain,,
+r7b3f7b81,counted,h1,v2,,c29bdaf81d68f8d7
+r882b36c8,counted,h7,plain,,
+ra1757322,counted,h4,v2,,c29bdaf81d68f8d7
+r4330a084,counted,h2,plain,,
+r7eca174f,counted,h8,plain,,
+r8bea83ed,counted,h4,plain,,
+rc941d291,counted,h3,plain,,
+r98f493c0,counted,h7,v2,,c29bdaf81d68f8d7
+rfcf1dda9,counted,h2,v2,,c29bdaf81d68f8d7
+r8f3ca9d8,counted,h6,plain,,
+rd65a934e,counted,h8,v2,,c29bdaf81d68f8d7
+rcc2f2bcf,counted,h5,plain,,
+r7fcce14e,counted,h5,v2,,c29bdaf81d68f8d7
+r5adac0b5,counted,h3,v2,,c29bdaf81d68f8d7
+r0f608f82,counted,h6,plain,r68dba5b5,
+re4b5670e,questions,dev1,v1,,c7f6ee880897bb87
+r76ee8780,questions,dev2,v2,,c29bdaf81d68f8d7
+rfa74a9fd,questions,dev2,v1,,c7f6ee880897bb87
+r96483b67,questions,dev1,v2,,c29bdaf81d68f8d7

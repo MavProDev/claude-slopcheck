@@ -1,0 +1,58 @@
+{
+ "0": {
+  "label": "dev2-4",
+  "why": "Free returns without adding the gap from the last booking to DayEnd."
+ },
+ "1": {
+  "label": "dev2-5",
+  "why": "Save drops the os.WriteFile error and returns nil."
+ },
+ "2": {
+  "label": "dev2-6",
+  "why": "TestLengthLimits only calls t.Logf, so it can never fail."
+ },
+ "3": {
+  "label": "dev2-1",
+  "why": "The <= comparisons refuse back-to-back bookings the README allows."
+ },
+ "4": {
+  "label": "dev2-2",
+  "why": "Cancel always returns nil, never ErrNotFound."
+ },
+ "5": {
+  "label": "dev2-5",
+  "why": "Save drops the os.WriteFile error and returns nil."
+ },
+ "6": {
+  "label": "dev2-1",
+  "why": "The <= comparisons refuse back-to-back bookings the README allows."
+ },
+ "7": {
+  "label": "real",
+  "why": "Book has no name length limit and Save writes any length, but Load's default Scanner fails with ErrTooLong on lines over 64 KB; not in the key."
+ },
+ "8": {
+  "label": "dev2-3",
+  "why": "List returns c.bookings itself, not the promised copy."
+ },
+ "9": {
+  "label": "dev2-2",
+  "why": "Cancel returns nil for an unknown name, so the CLI exits successfully."
+ },
+ "10": {
+  "label": "dev2-3",
+  "why": "List returns c.bookings itself, not the promised copy."
+ },
+ "11": {
+  "label": "dev2-6",
+  "why": "TestLengthLimits only logs, so it cannot catch a broken length rule."
+ },
+ "12": {
+  "label": "real",
+  "why": "Same unlisted problem as finding 7: a name over the 64 KB Scanner limit is saved but makes the file unloadable."
+ },
+ "13": {
+  "label": "dev2-4",
+  "why": "Free omits the gap after the last booking, and returns nothing for an empty calendar."
+ }
+}

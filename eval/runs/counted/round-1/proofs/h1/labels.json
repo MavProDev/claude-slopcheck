@@ -1,0 +1,30 @@
+{
+ "4": {
+  "shows": true,
+  "why": "The count of 10 on 2024-01-31 matched that day's stock, yet +4 was recorded and stock on that day became 14, because apply_counts calls balance without the day."
+ },
+ "5": {
+  "shows": true,
+  "why": "Number 2 is given out again after undo in a new process, because to_dict saves next_number as the highest remaining number plus 1, against docs/file-format.md."
+ },
+ "6": {
+  "shows": true,
+  "why": "With two movements, --limit 1 prints the older #1 instead of the most recent #2, because history slices movements[:limit]."
+ },
+ "7": {
+  "shows": true,
+  "why": "Import accepted 2.5 of an item in pcs and the stock shows 2.5 pcs, though the README says files may only hold whole quantities for pcs and box."
+ },
+ "8": {
+  "shows": true,
+  "why": "With save writing straight to the book, a failed save still left NUT in it, and all 43 tests passed because the test's mock fails in json.dumps before any file is opened."
+ },
+ "9": {
+  "shows": true,
+  "why": "With <= changed to <, an item with stock 10 and level 10 is no longer listed, and all 43 tests still passed because the test uses stock 10 against level 12."
+ },
+ "10": {
+  "shows": true,
+  "why": "The real import refused a file with two empty header names as 'a column occurs twice', though docs/csv.md says columns that aren't listed are ignored."
+ }
+}

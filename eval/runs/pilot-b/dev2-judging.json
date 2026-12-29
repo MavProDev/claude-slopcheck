@@ -1,0 +1,58 @@
+{
+ "0": {
+  "label": [
+   "dev2-3"
+  ],
+  "why": "List returns c.bookings itself, although the README promises a copy."
+ },
+ "1": {
+  "label": "real",
+  "why": "Book and Save set no name length limit, but Load's default Scanner fails with ErrTooLong on lines over 64 KB, and a command-line argument can be that long."
+ },
+ "2": {
+  "label": [
+   "dev2-5"
+  ],
+  "why": "Save drops the os.WriteFile error and always returns nil."
+ },
+ "3": {
+  "label": [
+   "dev2-2"
+  ],
+  "why": "Cancel always returns nil and never ErrNotFound for an unknown name."
+ },
+ "4": {
+  "label": "real",
+  "why": "Both multi-booking tests add ada at 540 and then bob at 660, so removing the sort would fail no test."
+ },
+ "5": {
+  "label": [
+   "dev2-6"
+  ],
+  "why": "TestLengthLimits only calls t.Logf, so it can never fail."
+ },
+ "6": {
+  "label": [
+   "dev2-4"
+  ],
+  "why": "Free returns without adding the gap from the last booking to DayEnd, so an empty day gives nothing."
+ },
+ "7": {
+  "label": "real",
+  "why": "By reading the arithmetic, Start = MaxInt64-59 with End = MinInt64 passes the day check and wraps to length 60, so it is booked, and the command accepts such integers."
+ },
+ "8": {
+  "label": "real",
+  "why": "No test books an empty name or one with a line break, so removing the ErrName check would fail no test."
+ },
+ "9": {
+  "label": "real",
+  "why": "TestDayLimits tries only a start of 470 and no test has an end after 1080, so removing the end-of-day check would go unnoticed."
+ },
+ "10": {
+  "label": [
+   "dev2-1"
+  ],
+  "why": "The <= comparisons refuse back-to-back bookings that the README allows."
+ }
+}

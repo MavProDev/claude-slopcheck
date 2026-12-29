@@ -1,0 +1,32 @@
+{
+ "0": {
+  "file": "stockbook/reports.py",
+  "line": 68,
+  "problem": "`history --limit N` returns the first (oldest) N movements via movements[:limit] instead of the N most recent ones as documented."
+ },
+ "1": {
+  "file": "stockbook/ledger.py",
+  "line": 126,
+  "problem": "to_dict saves next_number as the highest remaining number + 1 instead of self.next_number, so a movement number is reused after undo, which docs/file-format.md says never happens."
+ },
+ "2": {
+  "file": "stockbook/csvfiles.py",
+  "line": 34,
+  "problem": "The duplicate-column check also covers unlisted and blank headers, so a CSV with two empty trailing columns is refused although the docs say unlisted columns are ignored (minor)."
+ },
+ "3": {
+  "file": "stockbook/stocktake.py",
+  "line": 37,
+  "problem": "`count apply --date DAY` compares the count with the current balance instead of the balance at the end of DAY, so a count entered late records a wrong adjustment and corrupts the stock."
+ },
+ "4": {
+  "file": "stockbook/importer.py",
+  "line": 24,
+  "problem": "CSV import never calls require_whole, so fractional quantities are accepted for items in pcs or box, although the README says whole quantities are enforced for files too."
+ },
+ "5": {
+  "file": "stockbook/storage.py",
+  "line": 47,
+  "problem": "save only handles OSError, so text that cannot be encoded as UTF-8 causes a traceback and leaves stock.json.tmp behind instead of a one-line refusal (minor edge case; the book itself is intact)."
+ }
+}

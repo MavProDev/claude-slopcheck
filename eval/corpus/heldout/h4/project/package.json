@@ -1,0 +1,11 @@
+{
+  "name": "repcal",
+  "version": "1.4.0",
+  "description": "Repeating calendar events: a small library and command line",
+  "main": "src/index.js",
+  "bin": { "repcal": "bin/repcal.js" },
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=22" },
+  "license": "MIT",
+  "private": true
+}

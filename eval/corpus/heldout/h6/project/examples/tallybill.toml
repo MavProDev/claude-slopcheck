@@ -1,0 +1,31 @@
+[business]
+name = "Northgate Studio"
+address = ["4 Mill Lane", "Leiden"]
+currency = "EUR"
+footer = "Please mention the invoice number with your payment."
+
+[clients.acme]
+name = "Acme Ltd"
+address = ["12 Harbour Road", "Rotterdam"]
+aliases = ["Acme Corp"]
+increment = 15
+tax = 21
+terms = 14
+discount = "10%"
+exempt_projects = ["Training"]
+
+[[clients.acme.rates]]
+hourly = 90
+people = { Ana = 110 }
+
+[[clients.acme.rates]]
+from = 2026-07-01
+hourly = 95
+people = { Ana = 120 }
+
+[clients.birch]
+name = "Birch & Sons"
+tax = 21
+
+[[clients.birch.rates]]
+hourly = 80

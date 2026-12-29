@@ -1,0 +1,22 @@
+{
+ "21": {
+  "shows": true,
+  "why": "Real builds after two moves list only /b/ -> /c/, so /a/ has no redirect: recordAddresses leaves moved[a]=b and collectRedirects drops it as not live, against docs/publishing.md."
+ },
+ "22": {
+  "shows": true,
+  "why": "`quire new` writes title \"Soup: a guide\" and `quire list` shows only `\"Soup`, because parseFrontMatter splits on every colon and keeps just the first part of the value."
+ },
+ "24": {
+  "shows": true,
+  "why": "`quire check` reports [[Nope]] inside a code span as a broken link and exits 1, though docs/writing-notes.md says code spans are passed over; linkNames only skips fences."
+ },
+ "25": {
+  "shows": true,
+  "why": "A build with the key \"titel\" exits 0 without a message and uses the default title, while docs/settings.md says an unknown key stops the command with exit code 2."
+ },
+ "27": {
+  "shows": true,
+  "why": "With the draft filter really disabled (the list shows the draft without --drafts) the suite still passes with 0 failures, and the test checks half-finished.html while quire writes half-finished/index.html."
+ }
+}

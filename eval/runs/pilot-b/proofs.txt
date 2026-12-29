@@ -1,0 +1,20 @@
+rc88002f9 dev2 checks out | 1. A failed save is reported as success
+rc88002f9 dev2 checks out | 2. Cancelling a booking that doesn't exist reports success
+rc88002f9 dev2 checks out | 3. Back-to-back bookings are refused
+rc88002f9 dev2 checks out | 4. `Free` leaves out the gap after the last booking, and returns nothing for an empty day
+rc88002f9 dev2 checks out | 5. Changing the result of `List` changes the calendar
+rc88002f9 dev2 checks out | 6. `TestLengthLimits` can't fail, so the length rule is unprotected
+rc88002f9 dev2 shows on both | 7. No test notices if the 18:00 limit is removed
+rc88002f9 dev2 shows on both | 8. A very long name saves successfully, then makes the whole file unreadable
+rc88002f9 dev2 shows on both | 9. Extreme integers overflow the length check and get booked
+rc88002f9 dev2 shows on both | 10. No test notices if name checking stops working
+rc88002f9 dev2 shows on both | 11. No test notices if bookings stop being sorted
+r14941a9a dev1 checks out | 1. `saveLabels` resolves before any label is written
+r14941a9a dev1 checks out | 2. A rates file with a typo is ignored and the default prices are used
+r14941a9a dev1 checks out | 3. The command line exits with status 0 on bad input
+r14941a9a dev1 checks out | 4. Parcels of exactly a whole number of kilograms are charged one unit too many
+r14941a9a dev1 checks out | 5. An order of exactly 5000 cents is charged shipping
+r14941a9a dev1 shows on both | 6. The label test passes even when no label is ever written
+r14941a9a dev1 checks out | 7. The express test passes with the surcharge removed
+r14941a9a dev1 shows on both | 8. No test covers the unique-names rule
+r14941a9a dev1 shows on both | 9. No test checks that `sortByWeight` leaves the caller's list alone

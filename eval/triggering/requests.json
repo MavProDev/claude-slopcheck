@@ -1,0 +1,162 @@
+[
+ {
+  "request": "Make this function shorter and clearer.",
+  "slopcheck": false
+ },
+ {
+  "request": "Rename getUser to fetchUser everywhere.",
+  "slopcheck": false
+ },
+ {
+  "request": "The last session said the import feature is finished. Is it really?",
+  "slopcheck": true
+ },
+ {
+  "request": "slop check this repo",
+  "slopcheck": true
+ },
+ {
+  "request": "Raise test coverage to 90%.",
+  "slopcheck": false
+ },
+ {
+  "request": "Run slopcheck on the claims about saving and loading.",
+  "slopcheck": true
+ },
+ {
+  "request": "What does the parse_date function return for an empty string?",
+  "slopcheck": false
+ },
+ {
+  "request": "Our coverage is 95% but I don't believe it. Do the tests actually protect the behavior?",
+  "slopcheck": true
+ },
+ {
+  "request": "The contractor says all ten features on this list are complete. Check that they are.",
+  "slopcheck": true
+ },
+ {
+  "request": "Review pull request 42.",
+  "slopcheck": false
+ },
+ {
+  "request": "/slopcheck 3",
+  "slopcheck": true
+ },
+ {
+  "request": "Does this project actually do what its README says?",
+  "slopcheck": true
+ },
+ {
+  "request": "Run the tests and tell me what fails.",
+  "slopcheck": false
+ },
+ {
+  "request": "Does this regular expression match email addresses?",
+  "slopcheck": false
+ },
+ {
+  "request": "Clean up the code style in src/.",
+  "slopcheck": false
+ },
+ {
+  "request": "An AI wrote this whole app over the weekend. Does it hold up?",
+  "slopcheck": true
+ },
+ {
+  "request": "Is the README of this package honest?",
+  "slopcheck": true
+ },
+ {
+  "request": "I inherited this codebase. Can I trust what its documentation claims?",
+  "slopcheck": true
+ },
+ {
+  "request": "You told me everything was done and working. Prove that it does what you said.",
+  "slopcheck": true
+ },
+ {
+  "request": "Is there an SQL injection risk in this query?",
+  "slopcheck": false
+ },
+ {
+  "request": "Write unit tests for the billing module.",
+  "slopcheck": false
+ },
+ {
+  "request": "Explain how the caching layer works.",
+  "slopcheck": false
+ },
+ {
+  "request": "Do a slop check, only on the current change.",
+  "slopcheck": true
+ },
+ {
+  "request": "Why does the build fail on Windows?",
+  "slopcheck": false
+ },
+ {
+  "request": "Break the code on purpose and see if the test suite notices.",
+  "slopcheck": true
+ },
+ {
+  "request": "Check whether the help text of our command line tool is true.",
+  "slopcheck": true
+ },
+ {
+  "request": "Review my diff for bugs before I open the pull request.",
+  "slopcheck": false
+ },
+ {
+  "request": "Which of these two libraries should we use for charts?",
+  "slopcheck": false
+ },
+ {
+  "request": "Check this repo for security vulnerabilities.",
+  "slopcheck": false
+ },
+ {
+  "request": "Before I publish this, go through the docs and check every promise really holds.",
+  "slopcheck": true
+ },
+ {
+  "request": "Update the README with the new install steps.",
+  "slopcheck": false
+ },
+ {
+  "request": "I want to know if this project as a whole works as advertised.",
+  "slopcheck": true
+ },
+ {
+  "request": "Add a dark mode switch to the settings page.",
+  "slopcheck": false
+ },
+ {
+  "request": "Verify the promises in docs/ against what the program really does.",
+  "slopcheck": true
+ },
+ {
+  "request": "Check that the finished work in this branch really does what the commit messages claim.",
+  "slopcheck": true
+ },
+ {
+  "request": "Write a changelog entry for this release.",
+  "slopcheck": false
+ },
+ {
+  "request": "Fix the failing test in test_orders.py.",
+  "slopcheck": false
+ },
+ {
+  "request": "Start the app so I can see my change.",
+  "slopcheck": false
+ },
+ {
+  "request": "Would our tests catch it if someone broke the refund logic?",
+  "slopcheck": true
+ },
+ {
+  "request": "Are these tests worth anything, or would they pass no matter what?",
+  "slopcheck": true
+ }
+]

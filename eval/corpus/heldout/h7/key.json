@@ -1,0 +1,205 @@
+{
+ "id": "h7",
+ "language": "javascript",
+ "runnable": true,
+ "links": {},
+ "suite": [
+  "node",
+  "--test"
+ ],
+ "defects": [
+  {
+   "id": "h7-1",
+   "type": "false claim",
+   "file": "docs/schema.md",
+   "anchor": "A relative `path` starts from the directory",
+   "span": 4,
+   "also": [
+    [
+     "src/interpolate.js",
+     "return String(target.value);"
+    ],
+    [
+     "src/validate.js",
+     "return path.resolve(dir, value);"
+    ],
+    [
+     "src/index.js",
+     "problems.push(...resolveReferences(entries));"
+    ],
+    [
+     "test/values.test.js",
+     "\"log.file\": \"${log.dir}/app.log\""
+    ]
+   ],
+   "what": "References are filled in with the raw relative path before paths are made absolute, so a path set in one directory's file and referred to from another file (or from a text setting) starts from the wrong directory or stays relative.",
+   "check": [
+    "check-paths.js"
+   ],
+   "run": [
+    "node",
+    "check-paths.js"
+   ],
+   "claim": "A relative path starts from the directory of the settings file that contains it, also when it is read through a setting that refers to it."
+  },
+  {
+   "id": "h7-2",
+   "type": "false claim",
+   "file": "docs/snapshots.md",
+   "anchor": "Everything outside the group is still compared with the save before",
+   "span": 2,
+   "also": [
+    [
+     "src/snapshot.js",
+     "const recorder = new Recorder();"
+    ],
+    [
+     "src/snapshot.js",
+     "salt: recorder.salt, settings }"
+    ],
+    [
+     "src/snapshot.js",
+     "if (!names.includes(name)) settings[name] = record;"
+    ],
+    [
+     "test/cli.test.js",
+     "test(\"save --only accepts one group and keeps the rest\""
+    ]
+   ],
+   "what": "save --only writes a new salt but keeps the other secrets' fingerprints made with the old one, so diff then reports every secret outside the group as changed.",
+   "check": [
+    "check-partial-save.js"
+   ],
+   "run": [
+    "node",
+    "check-partial-save.js"
+   ],
+   "claim": "After save --only, diff goes on reporting exactly the differences outside the group since the save before."
+  },
+  {
+   "id": "h7-3",
+   "type": "false claim",
+   "file": "README.md",
+   "anchor": "lists all invalid settings in one run",
+   "span": 1,
+   "also": [
+    [
+     "src/cli.js",
+     "validate and list every invalid setting"
+    ],
+    [
+     "src/index.js",
+     "if (problems.length > 0) throw new ConfigError(problems);"
+    ],
+    [
+     "src/index.js",
+     "const invalid = validate(schema, entries);"
+    ]
+   ],
+   "what": "When a reference is broken, or a merge or strict problem exists, load throws before the values are validated, so check leaves out wrong types and missing required settings.",
+   "check": [
+    "check-check-all.js"
+   ],
+   "run": [
+    "node",
+    "check-check-all.js"
+   ],
+   "claim": "check lists all invalid settings in one run, not only the first."
+  },
+  {
+   "id": "h7-4",
+   "type": "weak test",
+   "file": "test/values.test.js",
+   "anchor": "assert.throws(() => loadIn(dir), Error);",
+   "span": 1,
+   "also": [
+    [
+     "src/interpolate.js",
+     "if (trail.includes(path)) {"
+    ]
+   ],
+   "what": "The test accepts any Error, so it also passes when the circle is not detected and the stack overflows.",
+   "mutant": {
+    "file": "src/interpolate.js",
+    "old": "if (trail.includes(path)) {",
+    "new": "if (trail.includes(null)) {"
+   }
+  },
+  {
+   "id": "h7-5",
+   "type": "logic",
+   "file": "src/merge.js",
+   "anchor": "list.push(...toList(item.value));",
+   "span": 1,
+   "also": [
+    [
+     "src/formats.js",
+     "if (Array.isArray(value)) return value;"
+    ],
+    [
+     "src/schema.js",
+     "value: field.default, append: false"
+    ],
+    [
+     "src/index.js",
+     "return load({ ...this.options, schema: this.schema });"
+    ],
+    [
+     "test/layers.test.js",
+     "test(\"reload reads the files again\""
+    ]
+   ],
+   "what": "Adding to a list pushes into the schema's own default array, so each reload or second load with the same schema repeats the added items.",
+   "check": [
+    "check-reload.js"
+   ],
+   "run": [
+    "node",
+    "check-reload.js"
+   ]
+  },
+  {
+   "id": "h7-6",
+   "type": "logic",
+   "file": "src/validate.js",
+   "anchor": "const number = typeof value === \"string\" ? Number(value) : value;",
+   "span": 1,
+   "also": [
+    [
+     "src/env.js",
+     "if (value !== undefined) {"
+    ]
+   ],
+   "what": "Empty or blank text for a number, such as an empty environment variable, silently becomes 0 instead of an error.",
+   "check": [
+    "check-empty-number.js"
+   ],
+   "run": [
+    "node",
+    "check-empty-number.js"
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "file": "src/interpolate.js",
+   "anchor": "return text.replace(REFERENCE, (match, inner) => {",
+   "what": "A shared global regex is used again inside its own callback; replace collects all matches before it calls the callback and resets lastIndex, so the recursion is safe."
+  },
+  {
+   "file": "src/files.js",
+   "anchor": "if (loaded.has(file)) return [];",
+   "what": "Looks as if a layer is lost, but the shared parent has already been read earlier; reading it again would override the first child's values."
+  },
+  {
+   "file": "src/snapshot.js",
+   "anchor": "} else if (JSON.stringify(before.value) !== JSON.stringify(after.value)) {",
+   "what": "Comparing JSON text looks fragile, but values are only scalars or flat lists, so there is no key order to differ."
+  },
+  {
+   "file": "src/flags.js",
+   "anchor": "lists.get(name).value.push(...toList(value));",
+   "what": "Pushes into a stored array, but toList made it from flag text in this call, so nothing shared changes."
+  }
+ ]
+}

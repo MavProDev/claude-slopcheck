@@ -1,0 +1,57 @@
+{
+ "0": {
+  "file": "stockbook/stocktake.py",
+  "line": 37,
+  "problem": "`count apply --date DAY` compares the count with the current balance instead of the balance at the end of DAY, so a count entered late records a wrong adjustment and corrupts the stock."
+ },
+ "1": {
+  "file": "stockbook/reports.py",
+  "line": 68,
+  "problem": "`history --limit N` returns the oldest N movements instead of the N most recent ones, because it slices movements[:limit]."
+ },
+ "2": {
+  "file": "tests/test_storage.py",
+  "line": 47,
+  "problem": "The failed-save test makes json.dumps fail before any file is opened, so it still passes when saving is changed to overwrite the book in place."
+ },
+ "3": {
+  "file": "stockbook/importer.py",
+  "line": 24,
+  "problem": "CSV import never calls require_whole, so fractional quantities of pcs/box items are accepted although the README says they are refused whether typed or read from a file."
+ },
+ "4": {
+  "file": "stockbook/ledger.py",
+  "line": 126,
+  "problem": "Saving recalculates next_number from the remaining movements, so a number taken back with undo is given out again by the next command, against docs/file-format.md:18."
+ },
+ "5": {
+  "file": "stockbook/storage.py",
+  "line": 47,
+  "problem": "Minor: text that is not valid UTF-8 in a name or note raises UnicodeEncodeError, which neither save nor main catches, so the user gets a traceback and an empty stock.json.tmp is left behind."
+ },
+ "6": {
+  "file": "stockbook/reports.py",
+  "line": 68,
+  "problem": "`history --limit N` returns the N oldest movements (movements[:limit]) instead of the N most recent as documented."
+ },
+ "7": {
+  "file": "tests/test_reports.py",
+  "line": 17,
+  "problem": "The test named for an item 'down to its level' uses stock 10 against level 12, so it does not notice if items exactly at the reorder level stop being listed."
+ },
+ "8": {
+  "file": "stockbook/stocktake.py",
+  "line": 37,
+  "problem": "`count apply --date` compares the count with the current stock instead of the stock on the day of the count, so a count entered after later movements records a false adjustment."
+ },
+ "9": {
+  "file": "stockbook/importer.py",
+  "line": 24,
+  "problem": "CSV import never applies the whole-quantity rule, so fractional quantities of pcs or box items are accepted although README.md:36 says they are refused from files too."
+ },
+ "10": {
+  "file": "stockbook/ledger.py",
+  "line": 126,
+  "problem": "to_dict saves next_number as the highest remaining number plus one instead of self.next_number, so after an undo the number is reused by the next command, contrary to docs/file-format.md."
+ }
+}

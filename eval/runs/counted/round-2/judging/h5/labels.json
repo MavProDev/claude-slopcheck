@@ -1,0 +1,66 @@
+{
+ "0": {
+  "label": "real",
+  "why": "A GOOS=solaris vet fails with 'undefined: syscall.Flock', while the README promises 'Linux and other Unix systems'."
+ },
+ "1": {
+  "label": "h5-1",
+  "why": "Describes the hold being lost when compression adds .gz to the held archive's path."
+ },
+ "2": {
+  "label": "h5-6",
+  "why": "Describes the state not being saved when any log fails."
+ },
+ "3": {
+  "label": "h5-3",
+  "why": "Describes copy mode not keeping the log's modification time on the archive."
+ },
+ "4": {
+  "label": "h5-5",
+  "why": "Describes keep_total counting archives already chosen for removal by keep or keep_for."
+ },
+ "5": {
+  "label": "h5-6",
+  "why": "Describes the early return before st.Save() when any log fails."
+ },
+ "6": {
+  "label": "h5-4",
+  "why": "Describes the back-to-back test moving the clock on, so same-second collisions are never tested."
+ },
+ "7": {
+  "label": "real",
+  "why": "hold prints 'holding X' per name, but a later wrong name returns before Save, so the reported hold does not exist."
+ },
+ "8": {
+  "label": "h5-1",
+  "why": "Describes compression changing the held archive's path without moving the hold."
+ },
+ "9": {
+  "label": "real",
+  "why": "changeHolds prints success for each name before the rest are checked and saved, so the message can be untrue."
+ },
+ "10": {
+  "label": "h5-5",
+  "why": "Describes the keep_total sum including archives already being removed."
+ },
+ "11": {
+  "label": "real",
+  "why": "logOwner looks up the log path among other logs' archive slots, so a log archiving to a different folder is refused without any real clash."
+ },
+ "12": {
+  "label": "real",
+  "why": "logOwner looks up the slot among other logs' paths, so it refuses a log even when the same-named log archives elsewhere."
+ },
+ "13": {
+  "label": "h5-2",
+  "why": "Describes archive_dir from [defaults] being resolved against the included file's folder."
+ },
+ "14": {
+  "label": "h5-3",
+  "why": "Describes copy mode never setting the archive's modification time, against docs/archives.md."
+ },
+ "15": {
+  "label": "h5-2",
+  "why": "Describes the relative archive_dir from [defaults] being resolved from the wrong file's folder."
+ }
+}

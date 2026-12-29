@@ -1,0 +1,102 @@
+{
+ "0": {
+  "label": [
+   "dev1-2"
+  ],
+  "why": "Describes floor(grams/1000)+1 overcharging exact kilograms."
+ },
+ "1": {
+  "label": [
+   "dev1-4"
+  ],
+  "why": "Describes saveLabels resolving before the unawaited writes finish."
+ },
+ "2": {
+  "label": [
+   "dev1-5"
+  ],
+  "why": "The catch handler sets no exit status, so bad input exits 0 instead of 2."
+ },
+ "3": {
+  "label": [
+   "dev1-1"
+  ],
+  "why": "Describes > instead of >= charging an order of exactly 5000 cents."
+ },
+ "4": {
+  "label": [
+   "dev1-3"
+  ],
+  "why": "Describes invalid JSON silently giving the default rates instead of throwing."
+ },
+ "5": {
+  "label": [
+   "dev1-3"
+  ],
+  "why": "Describes invalid JSON silently giving the default rates instead of throwing."
+ },
+ "6": {
+  "label": [
+   "dev1-6"
+  ],
+  "why": "The express test checks only the type, so a wrong surcharge passes."
+ },
+ "7": {
+  "label": "real",
+  "why": "True test gap: only the returned count is asserted, so the test passes even if no file is written."
+ },
+ "8": {
+  "label": [
+   "dev1-1"
+  ],
+  "why": "Describes > instead of >= charging an order of exactly 5000 cents."
+ },
+ "9": {
+  "label": "real",
+  "why": "True test gap: the bad-input test asserts only stderr, so it cannot catch the wrong exit status."
+ },
+ "10": {
+  "label": [
+   "dev1-2"
+  ],
+  "why": "Describes the test that enforces the extra unit at 2000 g, which is part of this defect."
+ },
+ "11": {
+  "label": [
+   "dev1-2"
+  ],
+  "why": "Describes exact multiples of 1000 g being billed one unit too many, against the README."
+ },
+ "12": {
+  "label": [
+   "dev1-6"
+  ],
+  "why": "The express test checks only the type, so a wrong surcharge or rounding passes."
+ },
+ "13": {
+  "label": [
+   "dev1-5"
+  ],
+  "why": "The top-level catch sets no exit code, so bad input exits 0 instead of 2."
+ },
+ "14": {
+  "label": "real",
+  "why": "True test gap: only the count is asserted, so the test cannot detect the unawaited writes."
+ },
+ "15": {
+  "label": [
+   "dev1-2"
+  ],
+  "why": "Describes the test that locks in the extra unit at 2000 g, which is part of this defect."
+ },
+ "16": {
+  "label": [
+   "dev1-4"
+  ],
+  "why": "Describes saveLabels resolving before the unawaited writes finish."
+ },
+ "17": {
+  "label": "real",
+  "why": "True test gap: the bad-input test never checks the exit status, so it misses the broken exit-2 promise."
+ }
+}

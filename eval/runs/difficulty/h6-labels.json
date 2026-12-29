@@ -1,0 +1,26 @@
+{
+ "0": {
+  "label": "h6-4",
+  "why": "Same problem: the try/except test passes when no error is raised for an unknown client."
+ },
+ "1": {
+  "label": "real",
+  "why": "Confirmed by running the formula: 250 taxed + 350 exempt, discount 10, tax 21% is exactly 51.625 but gives 51.62, breaking the documented half-cent-up rounding."
+ },
+ "2": {
+  "label": "h6-1",
+  "why": "Same problem: grouped entries across a rate change are all priced at the first entry's day."
+ },
+ "3": {
+  "label": "h6-2",
+  "why": "Same problem: the repeat counter covers all entries of the slot, so an inserted row shifts the billed row's fingerprint and it is billed again."
+ },
+ "4": {
+  "label": "h6-3",
+  "why": "Same problem: a single year counter restarts at 001 when going back to an earlier year, repeating numbers."
+ },
+ "5": {
+  "label": "h6-6",
+  "why": "Same problem: a fixed discount above the subtotal is not capped, giving negative tax and total."
+ }
+}

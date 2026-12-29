@@ -1,0 +1,82 @@
+{
+ "0": {
+  "label": "real",
+  "why": "Confirmed by running it: an unquoted password in a JSON file is echoed in the ConfigError text, which the CLI prints to stderr."
+ },
+ "1": {
+  "label": [
+   "h7-5"
+  ],
+  "why": "Describes the push into the schema's own default array that repeats items on reload."
+ },
+ "2": {
+  "label": [
+   "h7-6"
+  ],
+  "why": "Blank text for a number becomes 0 through Number()."
+ },
+ "3": {
+  "label": [
+   "h7-5"
+  ],
+  "why": "Same mutation of the schema default array; the null-reset symptom it adds is also true."
+ },
+ "4": {
+  "label": [
+   "h7-6"
+  ],
+  "why": "An empty environment variable silently becomes 0 for a number setting."
+ },
+ "5": {
+  "label": [
+   "h7-2"
+  ],
+  "why": "save --only stores a new salt next to fingerprints made with the old one, so diff reports false changes."
+ },
+ "6": {
+  "label": [
+   "h7-3"
+  ],
+  "why": "load throws on earlier problems before validate runs, so check omits invalid and missing settings."
+ },
+ "7": {
+  "label": [
+   "h7-3"
+  ],
+  "why": "Same early throw that breaks the promise that check lists all invalid settings in one run."
+ },
+ "8": {
+  "label": [
+   "h7-1"
+  ],
+  "why": "References insert the raw relative path before it is made absolute, so it resolves from the wrong directory."
+ },
+ "9": {
+  "label": [
+   "h7-1"
+  ],
+  "why": "Same problem: a reference to a path setting inserts the raw relative text."
+ },
+ "10": {
+  "label": "real",
+  "why": "Confirmed by running it: a new setting named constructor is reported as '~ constructor: undefined -> v' instead of '+ constructor'."
+ },
+ "11": {
+  "label": [
+   "h7-4"
+  ],
+  "why": "The circular reference test accepts any Error, including a stack overflow."
+ },
+ "12": {
+  "label": [
+   "h7-2"
+  ],
+  "why": "Same new salt with old fingerprints copied unchanged, so diff reports unchanged secrets as changed."
+ },
+ "13": {
+  "label": [
+   "h7-5"
+  ],
+  "why": "Confirmed by running it: null returns the appended list, because the append mutated the shared default array, which is the same root defect."
+ }
+}

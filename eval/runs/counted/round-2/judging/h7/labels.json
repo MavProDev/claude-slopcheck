@@ -1,0 +1,62 @@
+{
+ "0": {
+  "label": "real",
+  "why": "parseJson passes on error.message, and Node's 'Unexpected token' message quotes nearby file text (confirmed on Node 22), so part of a secret can be printed despite the docs' masking promise."
+ },
+ "1": {
+  "label": "h7-3",
+  "why": "Describes load throwing on merge, strict or reference problems before validate, so check is incomplete."
+ },
+ "2": {
+  "label": "h7-3",
+  "why": "Same problem: the early throw in load hides validation problems from check."
+ },
+ "3": {
+  "label": "h7-5",
+  "why": "Describes appending into the schema's own default array, with repeated items on reload."
+ },
+ "4": {
+  "label": "h7-6",
+  "why": "Describes blank text becoming 0 for a number, including from an empty environment variable."
+ },
+ "5": {
+  "label": "h7-2",
+  "why": "Describes the new salt with old fingerprints kept after save --only, giving false changes in diff."
+ },
+ "6": {
+  "label": "h7-1",
+  "why": "Describes references being filled with the raw relative path before paths are made absolute."
+ },
+ "7": {
+  "label": "h7-2",
+  "why": "Same salt and fingerprint mismatch after save --only."
+ },
+ "8": {
+  "label": "h7-6",
+  "why": "Describes empty or whitespace text being accepted as the number 0."
+ },
+ "9": {
+  "label": "h7-1",
+  "why": "Describes a reference to a relative path resolving from the referring file's directory or staying relative."
+ },
+ "10": {
+  "label": "real",
+  "why": "reset deletes the whole entry when there is no default, so explain loses the layers that touched the setting, contrary to the README."
+ },
+ "11": {
+  "label": "real",
+  "why": "A version 1 snapshot without settings passes readSnapshot, then Object.keys(undefined) throws a TypeError that main rethrows as a stack trace."
+ },
+ "12": {
+  "label": "h7-4",
+  "why": "Describes the circular reference test accepting any Error, including a stack overflow."
+ },
+ "13": {
+  "label": "real",
+  "why": "The regex needs a closing brace, so `$${` without one keeps both dollar signs, although the docs say `$${` gives a literal `${`."
+ },
+ "14": {
+  "label": "h7-5",
+  "why": "Describes the push into the schema's default array returned by toList, polluting reloads and later loads."
+ }
+}

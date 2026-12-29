@@ -1,0 +1,2 @@
+r158732d9 dev3 checks out | 1. `read_bill` silently skips lines it can't read, so money disappears from the bill
+r158732d9 dev3 shows on both | 2. The uneven-payment test for `settle` only checks that it gets a list, so wrong transfers pass

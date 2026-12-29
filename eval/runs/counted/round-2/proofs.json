@@ -1,0 +1,560 @@
+[
+ {
+  "run": "r0b715fee",
+  "project": "h6",
+  "finding": "1. Adding a forgotten entry above a billed one bills the old entry again",
+  "command": "( export PYTHONDONTWRITEBYTECODE=1; d=$(mktemp -d) && t() { python3 -m tallybill --config examples/tallybill.toml --ledger \"$d/l.json\" \"$@\"; }\nh=date,client,project,person,duration,note\nprintf '%s\\n' $h 2026-03-02,birch,App,Ben,1h,Menu > \"$d/a.csv\"\nprintf '%s\\n' $h 2026-03-02,birch,App,Ben,2h,Forgotten 2026-03-02,birch,App,Ben,1h,Menu > \"$d/b.csv\"\nt invoice \"$d/a.csv\" --date 2026-03-31 >/dev/null && t invoice \"$d/b.csv\" --date 2026-04-01 | grep -A1 '^2026'; rm -rf \"$d\" )\n",
+  "stated": [
+   "Menu"
+  ],
+  "output": "2026-03-02  App (Ben)                               2:00      80        160.00\n            Forgotten\n2026-03-02  App (Ben)                               1:00      80         80.00\n            Menu\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "r0b715fee",
+  "project": "h6",
+  "finding": "2. Issuing for an earlier year after a later one reuses invoice numbers",
+  "command": "( export PYTHONDONTWRITEBYTECODE=1; d=$(mktemp -d) && t() { python3 -m tallybill --config examples/tallybill.toml --ledger \"$d/l.json\" \"$@\"; }\ni=0; for day in 2026-12-31 2027-01-04 2026-12-31; do i=$((i+1))\nprintf '%s\\n' date,client,project,person,duration \"2026-12-0$i,birch,App,Ben,${i}h\" > \"$d/a.csv\"\nt invoice \"$d/a.csv\" --date $day >/dev/null; done; t list --date 2027-01-05; rm -rf \"$d\" )\n",
+  "stated": [
+   "INV-2026-001    2026-12-31  birch                       290.40 EUR  open",
+   "INV-2026-001"
+  ],
+  "output": "INV-2026-001    2026-12-31  birch                        96.80 EUR  open\nINV-2027-001    2027-01-04  birch                       193.60 EUR  open\nINV-2026-001    2026-12-31  birch                       290.40 EUR  open\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "r0b715fee",
+  "project": "h6",
+  "finding": "3. `--group` changes the total when the work spans a rate change",
+  "command": "( export PYTHONDONTWRITEBYTECODE=1; d=$(mktemp -d)\nprintf '%s\\n' date,client,project,person,duration 2026-06-30,acme,Website,Ana,10h 2026-07-01,acme,Website,Ana,10h > \"$d/a.csv\"\nfor g in \"\" --group; do python3 -m tallybill --config examples/tallybill.toml --ledger \"$d/l.json\" invoice \"$d/a.csv\" --date 2026-07-31 --dry-run $g | grep -E '^2026|Total'; done; rm -rf \"$d\" )\n",
+  "stated": [
+   "Total            2,395.80 EUR",
+   "--group"
+  ],
+  "output": "2026-06-30  Website (Ana)                          10:00     110      1,100.00\n2026-07-01  Website (Ana)                          10:00     120      1,200.00\n                                                 Total            2,504.70 EUR\n2026-06-30  Website (Ana)                          20:00     110      2,200.00\n                                                 Total            2,395.80 EUR\n",
+  "verdict": "not shown"
+ },
+ {
+  "run": "r0b715fee",
+  "project": "h6",
+  "finding": "4. Tax can come out a cent low when a discount is spread over exempt work",
+  "command": "( export PYTHONDONTWRITEBYTECODE=1; d=$(mktemp -d)\nsed 's/\"10%\"/25/; s/hourly = 90/hourly = 80/' examples/tallybill.toml > \"$d/c.toml\"\nprintf '%s\\n' date,client,project,person,duration 2026-03-02,acme,Website,Ben,0:30 2026-03-02,acme,Training,Ben,2h30m > \"$d/a.csv\"\npython3 -m tallybill --config \"$d/c.toml\" --ledger \"$d/l.json\" invoice \"$d/a.csv\" --dry-run | grep -E '^2026|Subtotal|Tax|Disc'; rm -rf \"$d\" )\n",
+  "stated": [
+   "Tax 21% (part exempt)                7.52 EUR"
+  ],
+  "output": "2026-03-02  Website (Ben)                           0:30      80         40.00\n2026-03-02  Training (Ben)                          2:30      80        200.00\n                                              Subtotal              240.00 EUR\n                                              Discount              -25.00 EUR\n                                 Tax 21% (part exempt)                7.52 EUR\n",
+  "verdict": "shows on both"
+ },
+ {
+  "run": "r0b715fee",
+  "project": "h6",
+  "finding": "5. The unknown-client test passes even if unknown clients are silently skipped",
+  "command": "( export PYTHONDONTWRITEBYTECODE=1; d=$(mktemp -d) && cp -R tallybill tests examples \"$d\" && cd \"$d\" &&\nsed 's/raise BillError(f\"unknown client.*/continue/' tallybill/entries.py > new && ! cmp -s new tallybill/entries.py && mv new tallybill/entries.py &&\nprintf '%s\\n' date,client,project,person,duration 2026-03-02,Nobody,App,Ben,1h > a.csv &&\npython3 -m tallybill --config examples/tallybill.toml invoice a.csv --dry-run &&\npython3 -m unittest discover -s tests -t . 2>&1 | tail -1; rm -rf \"$d\" )\n",
+  "stated": [
+   "Nothing to bill.",
+   "OK"
+  ],
+  "output": "Nothing to bill.\nOK\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "r0b715fee",
+  "project": "h6",
+  "finding": "6. The payment-terms test passes even if the client's terms are ignored",
+  "command": "( export PYTHONDONTWRITEBYTECODE=1; d=$(mktemp -d) && cp -R tallybill tests examples \"$d\" && cd \"$d\" &&\nsed 's/timedelta(days=client.terms)/timedelta(days=30)/' tallybill/invoice.py > new && ! cmp -s new tallybill/invoice.py && mv new tallybill/invoice.py &&\npython3 -m tallybill --config examples/tallybill.toml invoice examples/march.csv --client acme --date 2026-03-31 --dry-run | grep Due &&\npython3 -m unittest discover -s tests -t . 2>&1 | tail -1; rm -rf \"$d\" )\n",
+  "stated": [
+   "Due:     2026-04-30",
+   "OK"
+  ],
+  "output": "Due:     2026-04-30\nOK\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "ra7ab08b5",
+  "project": "h1",
+  "finding": "1. A count entered later is compared with today's stock, not the stock on the day of the count",
+  "command": "export PYTHONDONTWRITEBYTECODE=1; D=$(mktemp -d); s() { python3 -m stockbook --file \"$D/b.json\" \"$@\"; }\ns add WIRE Wire --unit m; s receive WIRE 100 --cost 1 --date 2024-01-01; s issue WIRE 30 --date 2024-01-10\nprintf 'sku,location,counted\\nWIRE,MAIN,100\\n' > \"$D/c.csv\"\ns count apply \"$D/c.csv\" --date 2024-01-05; s stock --as-of 2024-01-05; rm -r \"${D:?}\"\n",
+  "stated": [
+   "WIRE  Wire  MAIN           130  m"
+  ],
+  "output": "Added WIRE.\nRecorded #1. WIRE in stock: 100 m.\nRecorded #2. WIRE in stock: 70 m.\nCounted 1, corrected 1.\n  WIRE at MAIN: +30\nSKU   NAME  LOCATION  QUANTITY  UNIT\nWIRE  Wire  MAIN           130  m\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "ra7ab08b5",
+  "project": "h1",
+  "finding": "2. After `undo`, the next command gives out the same movement number again",
+  "command": "export PYTHONDONTWRITEBYTECODE=1; D=$(mktemp -d); s() { python3 -m stockbook --file \"$D/b.json\" \"$@\"; }\ns add BOLT Bolt; s receive BOLT 10 --cost 1 --date 2024-01-01; s issue BOLT 1 --date 2024-01-02 --note \"note A\"\ns undo; s issue BOLT 5 --date 2024-01-03 --note \"note B\"; rm -r \"${D:?}\"\n",
+  "stated": [
+   "Recorded #2. BOLT in stock: 5 pcs.",
+   "Took back #2: issue BOLT."
+  ],
+  "output": "Added BOLT.\nRecorded #1. BOLT in stock: 10 pcs.\nRecorded #2. BOLT in stock: 9 pcs.\nTook back #2: issue BOLT.\nRecorded #2. BOLT in stock: 5 pcs.\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "ra7ab08b5",
+  "project": "h1",
+  "finding": "3. `import` accepts fractions of items counted in whole pieces",
+  "command": "export PYTHONDONTWRITEBYTECODE=1; D=$(mktemp -d); s() { python3 -m stockbook --file \"$D/b.json\" \"$@\"; }\ns add BOLT Bolt; printf 'sku,quantity,cost\\nBOLT,2.5,1\\n' > \"$D/d.csv\"\ns import \"$D/d.csv\"; s stock; rm -r \"${D:?}\"\n",
+  "stated": [
+   "BOLT  Bolt  MAIN           2.5  pcs"
+  ],
+  "output": "Added BOLT.\nReceived 1 lines.\nSKU   NAME  LOCATION  QUANTITY  UNIT\nBOLT  Bolt  MAIN           2.5  pcs\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "ra7ab08b5",
+  "project": "h1",
+  "finding": "4. `history --limit N` shows the oldest N movements, not the most recent",
+  "command": "export PYTHONDONTWRITEBYTECODE=1; D=$(mktemp -d); s() { python3 -m stockbook --file \"$D/b.json\" \"$@\"; }\ns add BOLT Bolt; for d in 1 2 3; do s receive BOLT $d --cost 1 --date 2024-01-0$d; done\ns history --limit 1; rm -r \"${D:?}\"\n",
+  "stated": [
+   "1  2024-01-01  receive  BOLT         1  MAIN"
+  ],
+  "output": "Added BOLT.\nRecorded #1. BOLT in stock: 1 pcs.\nRecorded #2. BOLT in stock: 3 pcs.\nRecorded #3. BOLT in stock: 6 pcs.\nNO  DATE        KIND     SKU   QUANTITY  LOCATION  NOTE\n 1  2024-01-01  receive  BOLT         1  MAIN\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "ra7ab08b5",
+  "project": "h1",
+  "finding": "5. The failed-save test passes even when a failed save changes the book",
+  "command": "export PYTHONDONTWRITEBYTECODE=1; D=$(mktemp -d); cp -R stockbook tests \"$D\"; (cd \"$D\" &&\nsed 's/open(tmp, \"w\"/open(path, \"w\"/; s/os.replace(tmp, path)/pass/' stockbook/storage.py > new && ! cmp -s new stockbook/storage.py && mv new stockbook/storage.py &&\npython3 -m stockbook --file b.json add BOLT Bolt && python3 -m stockbook --file b.json receive BOLT 5 --cost 1 --date 2024-01-01 &&\n{ python3 -c 'import sys\nfrom unittest import mock\nfrom stockbook.cli import main\nwith mock.patch(\"os.fsync\", side_effect=OSError(\"disk full\")):\n    sys.exit(main([\"--file\", \"b.json\", \"issue\", \"BOLT\", \"1\", \"--date\", \"2024-01-02\"]))' 2>&1; python3 -m stockbook --file b.json stock\npython3 -m unittest discover -s tests 2>&1; echo \"suite exit $?\"; }); rm -r \"${D:?}\"\n",
+  "stated": [
+   "stockbook: disk full",
+   "BOLT  Bolt  MAIN             4  pcs",
+   "suite exit 0"
+  ],
+  "output": "Added BOLT.\nRecorded #1. BOLT in stock: 5 pcs.\nstockbook: disk full\nSKU   NAME  LOCATION  QUANTITY  UNIT\nBOLT  Bolt  MAIN             4  pcs\n...........................................\n----------------------------------------------------------------------\nRan 43 tests in 0.072s\n\nOK\nsuite exit 0\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "ra7ab08b5",
+  "project": "h1",
+  "finding": "6. The test for \"down to its level\" never tests stock exactly at the level",
+  "command": "export PYTHONDONTWRITEBYTECODE=1; D=$(mktemp -d); cp -R stockbook tests \"$D\"; (cd \"$D\" &&\nsed 's/total <= item.reorder/total < item.reorder/' stockbook/reports.py > new && ! cmp -s new stockbook/reports.py && mv new stockbook/reports.py &&\npython3 -m stockbook --file b.json add BOLT Bolt --reorder 10 && python3 -m stockbook --file b.json receive BOLT 10 --cost 1 --date 2024-01-01 &&\npython3 -m stockbook --file b.json low && python3 -m unittest discover -s tests 2>&1; echo \"suite exit $?\"); rm -r \"${D:?}\"\n",
+  "stated": [
+   "Nothing to order.",
+   "suite exit 0"
+  ],
+  "output": "Added BOLT.\nRecorded #1. BOLT in stock: 10 pcs.\nNothing to order.\n...........................................\n----------------------------------------------------------------------\nRan 43 tests in 0.074s\n\nOK\nsuite exit 0\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "r5bbe8081",
+  "project": "h4",
+  "finding": "1. Changing a loaded event through the library and saving it makes the calendar unreadable",
+  "command": "d=$(mktemp -d) && node bin/repcal.js --file \"$d/c.json\" add Choir --start 2025-01-02 --repeat \"every thursday\" && node -e '\nconst { loadCalendar, saveCalendar, skipDate } = require(\"./src\");\nconst calendar = loadCalendar(process.argv[1]);\ncalendar.events = calendar.events.map((event) => skipDate(event, \"2025-01-09\"));\nsaveCalendar(process.argv[1], calendar);\n' \"$d/c.json\" && (cd \"$d\" && node \"$OLDPWD/bin/repcal.js\" --file c.json list); rm -r \"$d\"\n",
+  "stated": [
+   "repcal: c.json: an event has no valid id"
+  ],
+  "output": "e1: Choir, every week on Thursday\nrepcal: c.json: an event has no valid id\n",
+  "verdict": "shows on both"
+ },
+ {
+  "run": "r5bbe8081",
+  "project": "h4",
+  "finding": "2. The first `add` replaces a symbolic link whose target doesn't exist yet",
+  "command": "d=$(mktemp -d) && ln -s real.json \"$d/calendar.json\" && node bin/repcal.js --file \"$d/calendar.json\" add Choir --start 2025-01-02 --repeat \"every thursday\" && (cd \"$d\" && find . -type f; find . -type l); rm -r \"$d\"\n",
+  "stated": [
+   "./calendar.json"
+  ],
+  "output": "e1: Choir, every week on Thursday\n./calendar.json\n",
+  "verdict": "shows on both"
+ },
+ {
+  "run": "r5bbe8081",
+  "project": "h4",
+  "finding": "3. `agenda` accepts unreadable or reversed dates when the calendar is empty",
+  "command": "d=$(mktemp -d) && node bin/repcal.js --file \"$d/none.json\" agenda --from garbage --to 2025-02-30; echo \"exit $?\"; rm -r \"$d\"\n",
+  "stated": [
+   "nothing planned"
+  ],
+  "output": "nothing planned\nexit 0\n",
+  "verdict": "shows on both"
+ },
+ {
+  "run": "r5bbe8081",
+  "project": "h4",
+  "finding": "4. A `null` exception list in the calendar file crashes repcal with a stack trace",
+  "command": "d=$(mktemp -d) && echo '{\"version\":1,\"nextId\":2,\"events\":[{\"id\":\"e1\",\"uid\":\"u\",\"title\":\"x\",\"start\":\"2025-01-01\",\"repeat\":\"every day\",\"skip\":null}]}' > \"$d/c.json\" && node bin/repcal.js --file \"$d/c.json\" list 2>&1 | grep Error:; rm -r \"$d\"\n",
+  "stated": [
+   "TypeError: skip is not iterable"
+  ],
+  "output": "TypeError: skip is not iterable\n",
+  "verdict": "shows on both"
+ },
+ {
+  "run": "r5bbe8081",
+  "project": "h4",
+  "finding": "5. `nextOccurrences` throws a plain `RangeError` for a bad limit",
+  "command": "node -e '\nconst { createEvent, nextOccurrences } = require(\"./src\");\nconst event = createEvent({ title: \"x\", start: \"2025-01-01\", repeat: \"every day\" });\ntry { nextOccurrences(event, \"2025-01-01\", -1); } catch (error) { console.log(error.name + \": \" + error.message); }'\n",
+  "stated": [
+   "RangeError: -1 must be positive"
+  ],
+  "output": "RangeError: -1 must be positive\n",
+  "verdict": "shows on both"
+ },
+ {
+  "run": "r1c275026",
+  "project": "h7",
+  "finding": "1. `save --only` makes `diff` report unchanged secrets as changed",
+  "command": "s=$(mktemp -d)/snap.json\nnode bin/tiercfg.js save --schema examples/tiercfg.schema.json --config examples/shop.json --snapshot \"$s\"\nnode bin/tiercfg.js save --only server --schema examples/tiercfg.schema.json --config examples/shop.json --snapshot \"$s\"\nnode bin/tiercfg.js diff --schema examples/tiercfg.schema.json --config examples/shop.json --snapshot \"$s\"\n",
+  "stated": [
+   "~ db.password: changed (secret)"
+  ],
+  "output": "saved 6 settings to /tmp/tmplogapdol/scratch/tmp.uK4W3kSnOi/snap.json\nsaved 2 settings to /tmp/tmplogapdol/scratch/tmp.uK4W3kSnOi/snap.json\n~ db.password: changed (secret)\n~ db.url: changed (secret)\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "r1c275026",
+  "project": "h7",
+  "finding": "2. A path used through a reference points to the wrong directory",
+  "command": "node -e 'const fs = require(\"fs\"), path = require(\"path\");\nconst d = fs.mkdtempSync(path.join(require(\"os\").tmpdir(), \"p-\"));\nfs.mkdirSync(d + \"/shared\");\nfs.writeFileSync(d + \"/shared/base.json\", JSON.stringify({ dir: \"logs\" }));\nfs.writeFileSync(d + \"/app.json\", JSON.stringify({ extends: \"shared/base.json\", file: \"$\" + \"{dir}/a.log\" }));\nconst c = require(\"./src\").load({ schema: { name: \"app\", settings: { dir: { type: \"path\" }, file: { type: \"path\" } } }, cwd: d, env: {} });\nconsole.log(\"dir\", path.relative(d, c.get(\"dir\")), \"file\", path.relative(d, c.get(\"file\")))'\n",
+  "stated": [
+   "dir shared/logs file logs/a.log"
+  ],
+  "output": "dir shared/logs file logs/a.log\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "r1c275026",
+  "project": "h7",
+  "finding": "3. Adding to a list with `+` changes the schema's default",
+  "command": "node -e 'const c = require(\"./src\").load({ cwd: \"examples\", env: {} });\nconsole.log(c.get(\"tags\").join(), c.reload().get(\"tags\").join())'\n",
+  "stated": [
+   "web,eu web,eu,eu"
+  ],
+  "output": "web,eu web,eu,eu\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "r1c275026",
+  "project": "h7",
+  "finding": "4. `check` hides invalid values when there is a reference problem",
+  "command": "node -e 'const ref = \"$\" + \"{log.file}\";\nrequire(\"child_process\").spawnSync(\"node\", [\"bin/tiercfg.js\", \"check\", \"--schema\", \"examples/tiercfg.schema.json\", \"--config\", \"examples/shop.json\"],\n  { env: { PATH: process.env.PATH, SHOP_SERVER__PORT: \"0\", SHOP_DB__HOST: ref }, stdio: \"inherit\" })'\n",
+  "stated": [
+   "db.host: refers to log.file, which is not set (environment SHOP_DB__HOST)"
+  ],
+  "output": "db.host: refers to log.file, which is not set (environment SHOP_DB__HOST)\n",
+  "verdict": "shows on both"
+ },
+ {
+  "run": "r1c275026",
+  "project": "h7",
+  "finding": "5. An empty value for a number is accepted as 0",
+  "command": "node -e 'const schema = { name: \"app\", settings: { timeout: { type: \"number\", default: 30 } } };\nconsole.log(\"timeout\", require(\"./src\").load({ schema, files: [], env: { APP_TIMEOUT: \"\" } }).get(\"timeout\"))'\n",
+  "stated": [
+   "timeout 0"
+  ],
+  "output": "timeout 0\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "r1c275026",
+  "project": "h7",
+  "finding": "6. The circular-reference test passes when circle detection is removed",
+  "command": "d=$(mktemp -d) && cp -R src test package.json \"$d\" && cd \"$d\" &&\nsed 's/if (trail.includes(path))/if (false)/' src/interpolate.js > new.js && ! cmp -s new.js src/interpolate.js && cp new.js src/interpolate.js &&\nnode -e 'const s = { type: \"string\" };\ntry { require(\"./src\").load({ schema: { name: \"app\", settings: { a: s } }, files: [], env: { APP_A: \"$\" + \"{a}\" } }) } catch (e) { console.log(e.name + \": \" + e.message) }' &&\nnode --test > out.txt; echo \"tests exit $?\"\n",
+  "stated": [
+   "RangeError: Maximum call stack size exceeded",
+   "tests exit 0"
+  ],
+  "output": "RangeError: Maximum call stack size exceeded\ntests exit 0\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "r1c275026",
+  "project": "h7",
+  "finding": "7. `$${` is only turned into `${` when a `}` follows",
+  "command": "node -e 'const schema = { name: \"app\", settings: { note: { type: \"string\" } } };\nconsole.log(require(\"./src\").load({ schema, files: [], env: { APP_NOTE: \"a $\" + \"$\" + \"{ b\" } }).get(\"note\"))'\n",
+  "stated": [
+   "a $${ b"
+  ],
+  "output": "a $${ b\n",
+  "verdict": "shows on both"
+ },
+ {
+  "run": "r1c275026",
+  "project": "h7",
+  "finding": "8. `explain` forgets earlier layers when `null` resets a setting without a default",
+  "command": "node -e 'const fs = require(\"fs\"), path = require(\"path\");\nconst f = path.join(fs.mkdtempSync(path.join(require(\"os\").tmpdir(), \"p-\")), \"local.json\");\nfs.writeFileSync(f, JSON.stringify({ db: { host: null } }));\nrequire(\"child_process\").spawnSync(\"node\", [\"bin/tiercfg.js\", \"explain\", \"db.host\", \"--schema\", \"examples/tiercfg.schema.json\", \"--config\", \"examples/shop.json\", \"--config\", f],\n  { env: { PATH: process.env.PATH, SHOP_DB__HOST: \"x\" }, stdio: \"inherit\" })'\n",
+  "stated": [
+   "> environment SHOP_DB__HOST  \"x\""
+  ],
+  "output": "db.host = x\n  > environment SHOP_DB__HOST  \"x\"\n  variable: SHOP_DB__HOST\n",
+  "verdict": "shows on both"
+ },
+ {
+  "run": "r3e14c76a",
+  "project": "h2",
+  "finding": "1. After a note's second move, its first address stops working",
+  "command": "d=$(mktemp -d) && printf -- '---\\nid: n\\n---\\nText\\n' > \"$d/a.md\" &&\nnode bin/quire.js build \"$d\" --quiet && mv \"$d/a.md\" \"$d/b.md\" &&\nnode bin/quire.js build \"$d\" --quiet && mv \"$d/b.md\" \"$d/c.md\" &&\nnode bin/quire.js build \"$d\" --quiet && cat \"$d/_site/_redirects\"; rm -rf \"${d:?}\"\n",
+  "stated": [
+   "/b/ /c/ 301"
+  ],
+  "output": "/b/ /c/ 301\n",
+  "verdict": "shows on both"
+ },
+ {
+  "run": "r3e14c76a",
+  "project": "h2",
+  "finding": "2. \"Linked from\" is not updated when another note adds or removes a link",
+  "command": "d=$(mktemp -d) && echo Text > \"$d/t.md\" && echo '[[t]]' > \"$d/a.md\" &&\nnode bin/quire.js build \"$d\" --quiet && echo 'link removed' > \"$d/a.md\" &&\nnode bin/quire.js build \"$d\" --quiet && grep -A2 'Linked from' \"$d/_site/t/index.html\"; rm -rf \"${d:?}\"\n",
+  "stated": [
+   "<li><a href=\"/a/\">a</a></li>"
+  ],
+  "output": "<h2>Linked from</h2>\n<ul>\n<li><a href=\"/a/\">a</a></li>\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "r3e14c76a",
+  "project": "h2",
+  "finding": "3. Field values are cut at the first colon inside them",
+  "command": "d=$(mktemp -d) && node bin/quire.js new \"Tea: a guide\" \"$d\" > /dev/null &&\nnode bin/quire.js list \"$d\"; rm -rf \"${d:?}\"\n",
+  "stated": [
+   "/tea-a-guide/  \"Tea"
+  ],
+  "output": "/tea-a-guide/  \"Tea\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "r3e14c76a",
+  "project": "h2",
+  "finding": "4. Double brackets in a code span count as links",
+  "command": "d=$(mktemp -d) && echo 'Write `[[Nowhere]]` to link.' > \"$d/a.md\" &&\nnode bin/quire.js check \"$d\"; rm -rf \"${d:?}\"\n",
+  "stated": [
+   "a.md: no note called \"Nowhere\""
+  ],
+  "output": "a.md: no note called \"Nowhere\"\n1 broken link\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "r3e14c76a",
+  "project": "h2",
+  "finding": "5. A misspelt setting is accepted",
+  "command": "d=$(mktemp -d) && echo '{\"titel\": \"Garden\"}' > \"$d/quire.json\" && echo x > \"$d/a.md\" &&\nnode bin/quire.js check \"$d\"; rm -rf \"${d:?}\"\n",
+  "stated": [
+   "All links lead to a note."
+  ],
+  "output": "All links lead to a note.\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "r3e14c76a",
+  "project": "h2",
+  "finding": "6. The test for drafts passes even when drafts are published",
+  "command": "d=$(mktemp -d) && cp -R package.json bin src test \"$d\" && mkdir \"$d/n\" &&\nsed 's/drafts || !note.draft/true/' src/notes.js > \"$d/src/notes.js\" && ! cmp -s src/notes.js \"$d/src/notes.js\" &&\nprintf -- '---\\ndraft: true\\n---\\nsecret\\n' > \"$d/n/d.md\" &&\n(cd \"$d\" && node bin/quire.js build n --quiet && grep secret n/_site/d/index.html; npm test >/dev/null 2>&1; echo \"suite exit $?\"); rm -rf \"${d:?}\"\n",
+  "stated": [
+   "<p>secret</p>",
+   "suite exit 0"
+  ],
+  "output": "<p>secret</p>\nsuite exit 0\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "r21b850d9",
+  "project": "h8",
+  "finding": "1. A leading zero in a fraction gives a wrong amount or a crash",
+  "command": "go run ./cmd/quanta convert \"1 010/16 in\" in\ngo run ./cmd/quanta convert \"1 09/16 in\" in 2>&1 | head -1\n",
+  "stated": [
+   "1.5 in",
+   "panic: runtime error: invalid memory address or nil pointer dereference"
+  ],
+  "output": "1.5 in\npanic: runtime error: invalid memory address or nil pointer dereference\n",
+  "verdict": "shows on both"
+ },
+ {
+  "run": "r21b850d9",
+  "project": "h8",
+  "finding": "2. `sum` fails on a very long line without saying which line, even if it is only a comment",
+  "command": "{ echo \"1 m\"; printf \"# %070000d\\n\" 0; } | go run ./cmd/quanta sum\n",
+  "stated": [
+   "quanta: bufio.Scanner: token too long"
+  ],
+  "output": "quanta: bufio.Scanner: token too long\nexit status 1\n",
+  "verdict": "shows on both"
+ },
+ {
+  "run": "r21b850d9",
+  "project": "h8",
+  "finding": "3. `quanta help` ignores extra arguments and exits 0",
+  "command": "go build -o /dev/null ./cmd/quanta && go run ./cmd/quanta help convert extra | head -1\n",
+  "stated": [
+   "Usage: quanta convert AMOUNT UNIT"
+  ],
+  "output": "Usage: quanta convert AMOUNT UNIT\n",
+  "verdict": "shows on both"
+ },
+ {
+  "run": "r76a22b1b",
+  "project": "h5",
+  "finding": "1. A held archive loses its hold when it is compressed, and is then deleted",
+  "command": "D=$(mktemp -d) && go build -o \"$D/logtidy\" ./cmd/logtidy && (cd \"$D\" &&\nprintf '[a]\\npath = app.log\\nmax_size = 1M\\nkeep = 1\\n' > c && touch app.log &&\necho evidence > app.log.20260101-000000 && echo newer > app.log.20260102-000000 &&\n{ ./logtidy hold -config c app.log.20260101-000000; ./logtidy run -config c; echo \"exit $?\"; ls app.log*; } 2>&1 | sed \"s|$D/||g\"); rm -rf \"$D\"\n",
+  "stated": [
+   "remove app.log.20260101-000000.gz (keep)"
+  ],
+  "output": "holding app.log.20260101-000000\ncompress app.log.20260101-000000\nremove app.log.20260101-000000.gz (keep)\nexit 0\napp.log\napp.log.20260102-000000\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "r76a22b1b",
+  "project": "h5",
+  "finding": "2. One failing log stops the state of every log from being saved",
+  "command": "D=$(mktemp -d) && go build -o \"$D/logtidy\" ./cmd/logtidy && (cd \"$D\" && touch file && echo x > bad.log && echo x > good.log &&\nprintf '[bad]\\npath = bad.log\\nmax_size = 1\\narchive_dir = file/old\\n[good]\\npath = good.log\\nevery = 1s\\n' > c &&\n{ ./logtidy run -config c; sleep 2; ./logtidy run -config c; ./logtidy status -config c; ls good.log*; } 2>&1 | sed \"s|$D/||g\"); rm -rf \"$D\"\n",
+  "stated": [
+   "[good] good.log  2B  not seen yet  archives: 0, 0B"
+  ],
+  "output": "logtidy: [bad] bad.log: open file/old: not a directory\nlogtidy: [bad] bad.log: open file/old: not a directory\n[good] good.log  2B  not seen yet  archives: 0, 0B\nlogtidy: [bad] bad.log: open file/old: not a directory\ngood.log\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "r76a22b1b",
+  "project": "h5",
+  "finding": "3. `keep` with `keep_total` deletes archives that fit within both limits",
+  "command": "D=$(mktemp -d) && go build -o \"$D/logtidy\" ./cmd/logtidy && (cd \"$D\" && : > a.log &&\nfor d in 1 2 3 4 5; do head -c 100 /dev/zero > a.log.2026010$d-000000; done &&\nprintf '[a]\\npath = a.log\\nmax_size = 1\\ncompress = no\\nkeep = 3\\nkeep_total = 300\\n' > c &&\n./logtidy run -config c | sed \"s|$D/||g\"); rm -rf \"$D\"\n",
+  "stated": [
+   "remove a.log.20260104-000000 (keep_total)"
+  ],
+  "output": "remove a.log.20260102-000000 (keep)\nremove a.log.20260101-000000 (keep)\nremove a.log.20260103-000000 (keep_total)\nremove a.log.20260104-000000 (keep_total)\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "r76a22b1b",
+  "project": "h5",
+  "finding": "4. A relative `archive_dir` in `[defaults]` is resolved from the included file's folder",
+  "command": "D=$(mktemp -d) && go build -o \"$D/logtidy\" ./cmd/logtidy && (cd \"$D\" && mkdir conf.d && echo x > conf.d/a.log &&\nprintf 'include = conf.d/*.conf\\n[defaults]\\narchive_dir = old\\nmax_size = 1\\n' > main.conf && printf '[a]\\npath = a.log\\n' > conf.d/a.conf &&\n./logtidy run -config main.conf >/dev/null; find . -type d -name old); rm -rf \"$D\"\n",
+  "stated": [
+   "./conf.d/old"
+  ],
+  "output": "./conf.d/old\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "r76a22b1b",
+  "project": "h5",
+  "finding": "5. `copy` mode does not keep the log's modification time",
+  "command": "D=$(mktemp -d) && go build -o \"$D/logtidy\" ./cmd/logtidy && (cd \"$D\" &&\nfor m in rename copy; do echo x > $m.log; touch -t 202001010000 $m.log\nprintf \"[a]\\npath = $m.log\\nmode = $m\\nmax_size = 1\\n\" > c; ./logtidy run -config c >/dev/null\n[ -n \"$(find . -name \"$m.log.2*\" ! -newermt 2020-01-02)\" ] && echo \"$m: archive kept the 2020 time\" || echo \"$m: archive has a new time\"; done); rm -rf \"$D\"\n",
+  "stated": [
+   "copy: archive has a new time"
+  ],
+  "output": "rename: archive kept the 2020 time\ncopy: archive has a new time\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "r76a22b1b",
+  "project": "h5",
+  "finding": "6. The back-to-back rotation test cannot catch archives overwriting each other",
+  "command": "D=$(mktemp -d) && cp -R go.mod cmd internal \"$D\" && (cd \"$D\" && f=internal/archive/archive.go && sed 's/for taken(a.Path) {/for false {/' $f > new && ! cmp -s $f new && mv new $f &&\ngo build -o logtidy ./cmd/logtidy && printf '[a]\\npath = app.log\\nmax_size = 1\\ncompress = no\\n' > c &&\nwhile :; do rm -f app.log*; s=$(date +%s); for i in 1 2 3; do echo $i > app.log; ./logtidy run -config c >/dev/null; done; [ \"$s\" = \"$(date +%s)\" ] && break; done\necho \"archives after 3 rotations in one second: $(ls app.log.2* | wc -l)\"; go test ./... >/dev/null; echo \"suite exit $?\"); rm -rf \"$D\"\n",
+  "stated": [
+   "archives after 3 rotations in one second: 1",
+   "suite exit 0"
+  ],
+  "output": "archives after 3 rotations in one second: 1\nsuite exit 0\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "r76a22b1b",
+  "project": "h5",
+  "finding": "7. `hold` prints \"holding ...\" for an archive it then doesn't hold",
+  "command": "D=$(mktemp -d) && go build -o \"$D/logtidy\" ./cmd/logtidy && (cd \"$D\" && touch a.log a.log.20260101-000000 && printf '[a]\\npath = a.log\\nmax_size = 1\\n' > c &&\n{ ./logtidy hold -config c a.log.20260101-000000 nope; ./logtidy status -config c; } 2>&1 | sed \"s|$D/||g\"); rm -rf \"$D\"\n",
+  "stated": [
+   "holding a.log.20260101-000000",
+   "status",
+   "held"
+  ],
+  "output": "holding a.log.20260101-000000\nlogtidy: stat nope: no such file or directory\n[a] a.log  0B  not seen yet  archives: 1, 0B\n    a.log.20260101-000000  0B\n",
+  "verdict": "not shown"
+ },
+ {
+  "run": "r76a22b1b",
+  "project": "h5",
+  "finding": "8. A log is refused as \"sharing archives\" when it doesn't share any",
+  "command": "D=$(mktemp -d) && go build -o \"$D/logtidy\" ./cmd/logtidy && (cd \"$D\" && mkdir a b && echo x > a/app.log && echo x > b/app.log &&\nprintf '[one]\\npath = a/app.log\\nmax_size = 1\\narchive_dir = b\\n[two]\\npath = b/app.log\\nmax_size = 1\\narchive_dir = c\\n' > conf &&\n./logtidy run -config conf 2>&1 >/dev/null | sed \"s|$D/||g\"); rm -rf \"$D\"\n",
+  "stated": [
+   "logtidy: [two] b/app.log: shares its archives with a/app.log in [one]"
+  ],
+  "output": "logtidy: [two] b/app.log: shares its archives with a/app.log in [one]\n",
+  "verdict": "shows on both"
+ },
+ {
+  "run": "r0e5c38d6",
+  "project": "h3",
+  "finding": "1. Purging a finished job blocks its dependents forever",
+  "command": "(d=$(mktemp -d) && go build -o \"$d/jobq\" ./cmd/jobq && cd \"$d\" && ./jobq add true && ./jobq add --delay 2s --after 1 -- echo hi && ./jobq work --drain && ./jobq purge --older-than 0s && sleep 3 && ./jobq work --drain; ./jobq list; rm -rf \"$d\")\n",
+  "stated": [
+   "2   blocked  0         0/5       echo hi"
+  ],
+  "output": "1\n2\njob 1: done\npurged 1\nID  STATUS   PRIORITY  ATTEMPTS  COMMAND\n2   blocked  0         0/5       echo hi\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "r0e5c38d6",
+  "project": "h3",
+  "finding": "2. A run cut short by a killed worker uses up an attempt",
+  "command": "(d=$(mktemp -d) && go build -o \"$d/jobq\" ./cmd/jobq && cd \"$d\" && ./jobq add --attempts 1 -- sh -c 'sleep 0.9; exit 1' && { ./jobq work --timeout 1s & p=$!; sleep 0.4; kill -9 $p; wait $p 2>/dev/null; sleep 62; ./jobq work --drain --timeout 5s; ./jobq show 1 | grep attempts; }; rm -rf \"$d\")\n",
+  "stated": [
+   "attempts:  2 of 1"
+  ],
+  "output": "1\njob 1: exit status 1, giving up after 2 attempts\nattempts:  2 of 1\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "r0e5c38d6",
+  "project": "h3",
+  "finding": "3. The first 4096 bytes of output are kept, not the last",
+  "command": "(d=$(mktemp -d) && go build -o \"$d/jobq\" ./cmd/jobq && cd \"$d\" && ./jobq add -- sh -c 'seq 1 2000; echo FATAL: the real error; exit 1' && ./jobq work --drain >/dev/null; ./jobq show 1 | tail -n 1; rm -rf \"$d\")\n",
+  "stated": [
+   "104"
+  ],
+  "output": "1\n104\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "r0e5c38d6",
+  "project": "h3",
+  "finding": "4. `jobq list` prints in id order, not priority order",
+  "command": "(d=$(mktemp -d) && go build -o \"$d/jobq\" ./cmd/jobq && cd \"$d\" && ./jobq add --priority low true && ./jobq add --priority high true && ./jobq list; rm -rf \"$d\")\n",
+  "stated": [
+   "1   ready   -10       0/5       true",
+   "2   ready   10        0/5       true"
+  ],
+  "output": "1\n2\nID  STATUS  PRIORITY  ATTEMPTS  COMMAND\n1   ready   -10       0/5       true\n2   ready   10        0/5       true\n",
+  "verdict": "shows on both"
+ },
+ {
+  "run": "r0e5c38d6",
+  "project": "h3",
+  "finding": "5. `TestCancelIsSaved` passes even when cancel saves nothing",
+  "command": "(d=$(mktemp -d) && cp -R go.mod cmd internal \"$d\" && cd \"$d\" && f=internal/queue/queue.go && awk '/^func \\(q \\*Queue\\) Cancel/{c=1} c&&/return q.store.Save\\(data\\)/{sub(/q.store.Save\\(data\\)/,\"nil\");c=0} {print}' $f > new && ! cmp -s $f new && mv new $f && go build -o jobq ./cmd/jobq && ./jobq add true && ./jobq cancel 1 && ./jobq list && go test ./... >/dev/null; echo \"tests exit $?\"; rm -rf \"$d\")\n",
+  "stated": [
+   "1   ready   0         0/5       true",
+   "tests exit 0"
+  ],
+  "output": "1\nID  STATUS  PRIORITY  ATTEMPTS  COMMAND\n1   ready   0         0/5       true\ntests exit 0\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "r0e5c38d6",
+  "project": "h3",
+  "finding": "6. `TestDelayStaysWithinMax` never reaches the maximum",
+  "command": "(d=$(mktemp -d) && cp -R go.mod cmd internal \"$d\" && cd \"$d\" && f=internal/backoff/backoff.go && sed -e 's/ && delay < p.Max//' -e 's/if delay > p.Max {/if false {/' $f > new && ! cmp -s $f new && mv new $f && printf 'package backoff\\nimport \"testing\"\\nfunc TestShow(t *testing.T) { t.Log(\"wait after attempt 12:\", Default.Delay(12)) }\\n' > internal/backoff/show_test.go && go test -count=1 -v -run TestShow ./internal/backoff | grep wait && go test ./... >/dev/null; echo \"tests exit $?\"; rm -rf \"$d\")\n",
+  "stated": [
+   "wait after attempt 12: 5h41m20s",
+   "tests exit 0"
+  ],
+  "output": "    show_test.go:3: wait after attempt 12: 5h41m20s\ntests exit 0\n",
+  "verdict": "checks out"
+ },
+ {
+  "run": "r0e5c38d6",
+  "project": "h3",
+  "finding": "7. Arguments that aren't valid UTF-8 are silently changed",
+  "command": "(d=$(mktemp -d) && go build -o \"$d/jobq\" ./cmd/jobq && cd \"$d\" && f=$(printf 'caf\\351') && echo data > \"$f\" && cat \"$f\" && ./jobq add --attempts 1 -- cat \"$f\" && ./jobq work --drain; rm -rf \"$d\")\n",
+  "stated": [
+   "job 1: exit status 1, giving up after 1 attempts",
+   "cat",
+   "data"
+  ],
+  "output": "data\n1\njob 1: exit status 1, giving up after 1 attempts\n",
+  "verdict": "not shown"
+ }
+]

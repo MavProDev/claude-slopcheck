@@ -1,0 +1,203 @@
+legacy_id,legacy_file:line,text,dest,reason
+persona-1,SKILL.md:164,The Cold Reader,dropped,a name with no step attached; it never did anything defined (audit H6)
+persona-2,SKILL.md:165,The Doc-Matching Inspector,"Look in the README, docs, docstrings",covered by this line
+persona-3,SKILL.md:166,The Fabrication Hunter,a call to something that doesn't exist,covered by this line
+persona-4,SKILL.md:167,The Truth Tracer,what is really on disk or in the data afterwards,covered by this line
+persona-5,SKILL.md:168,The Invariant Auditor,dropped,a name with no step attached; it never did anything defined (audit H6)
+persona-6,SKILL.md:169,The Test Skeptic,A test that expects the wrong answer keeps the bug in place,covered by this line
+persona-7,SKILL.md:170,The Error-Path Auditor,an error caught and dropped,covered by this line
+persona-8,SKILL.md:171,The State-Machine Completer,"can the user take an action, see success, and get the wrong result?",covered by this line
+persona-9,SKILL.md:172,The Dependency Archaeologist,dropped,a dependency scanner does this reliably
+persona-10,SKILL.md:178,The Money-Math Inspector,"numbers that lose precision, or are rounded differently in two places",covered by this line
+persona-11,SKILL.md:179,The Contract Matcher,"the command, the public function, the endpoint",covered by this line
+persona-12,SKILL.md:180,The Concurrency Analyst,"two at once, a job stopped halfway, dates in another time zone",covered by this line
+persona-13,SKILL.md:181,The DB Integrity Auditor,dropped,too narrow for a general list; tested when the project makes a claim about it
+persona-14,SKILL.md:182,The Framework Convention Inspector,dropped,remembered framework or platform rule; goes out of date and had no source
+persona-15,SKILL.md:183,The Mobile Reality-Checker,dropped,too narrow for a general list; tested when the project makes a claim about it
+persona-16,SKILL.md:184,The Observability Auditor,dropped,operations advice; there is no claim to test
+persona-17,SKILL.md:185,The Blockchain Reality-Checker,dropped,rule for money or blockchain code only; tested when the project makes a claim about it
+persona-18,SKILL.md:186,The CLI / Script Reality-Checker,the exit status,covered by this line
+persona-19,SKILL.md:187,The AI / LLM Output Auditor,dropped,too narrow for a general list; tested when the project makes a claim about it
+item-1,SKILL.md:245,Arbitrary-precision integers used for monetary quantities where precision matters.,"numbers that lose precision, or are rounded differently in two places",covered by this line
+item-2,SKILL.md:247,No precision-lossy coercion in money paths (e.g. `Number(bigint)`).,"numbers that lose precision, or are rounded differently in two places",covered by this line
+item-3,SKILL.md:248,Integer arithmetic for fee math. No floating-point percentages in money code.,"numbers that lose precision, or are rounded differently in two places",covered by this line
+item-4,SKILL.md:249,Rounding direction explicit and documented (floor / round / ceil) and consistent.,"numbers that lose precision, or are rounded differently in two places",covered by this line
+item-5,SKILL.md:250,No double-rounding when a value flows through multiple tier calculations.,"numbers that lose precision, or are rounded differently in two places",covered by this line
+item-6,SKILL.md:251,Cascading tier boundaries have no gaps or overlaps.,wrong logic at a boundary,covered by this line
+item-7,SKILL.md:252,"Tier-bound inputs validated for 0, negative, NaN, Infinity.",wrong logic at a boundary,covered by this line
+item-8,SKILL.md:253,Treasury / recipient address loaded from env and validated against a hardcoded expected value.,dropped,rule for money or blockchain code only; tested when the project makes a claim about it
+item-9,SKILL.md:254,"Treasury validated by the chain's address-constructor (e.g. `PublicKey`, checksum-address parse).",dropped,rule for money or blockchain code only; tested when the project makes a claim about it
+item-10,SKILL.md:255,"Idempotency mechanism on fund-moving operations (idempotency key, client UUID, server-side dedup).","repeated, already done",covered by this line
+item-11,SKILL.md:256,"Rent / reserve amounts pulled from chain state, not hardcoded constants that can drift.",dropped,rule for money or blockchain code only; tested when the project makes a claim about it
+item-12,SKILL.md:257,Fee computed server-side. Client-sent fee values are ignored or re-verified.,dropped,security; belongs to a security review
+item-13,SKILL.md:258,Server-side fee calculation is bounded — client cannot negotiate a lower fee.,dropped,security; belongs to a security review
+item-14,SKILL.md:259,Explicit refund / revert path for partial failures.,"bad input, something that isn't there",covered by this line
+item-15,SKILL.md:260,Required outgoing transfers are guaranteed present (not conditional on client behavior).,what is really on disk or in the data afterwards,covered by this line
+item-16,SKILL.md:261,Multi-batch fee sums equal the computed total (last batch carries the remainder).,wrong logic at a boundary,covered by this line
+item-17,SKILL.md:262,Fee transfer cannot be stripped by the client before signing.,dropped,security; belongs to a security review
+item-18,SKILL.md:263,Priority / network fees not double-counted as platform revenue.,dropped,rule for money or blockchain code only; tested when the project makes a claim about it
+item-19,SKILL.md:266,ATA / token-account creation is idempotent across repeated calls.,"repeated, already done",covered by this line
+item-20,SKILL.md:268,Close-account / similar destructive ops surface an error when preconditions fail (e.g. non-zero balance).,an error caught and dropped,covered by this line
+item-21,SKILL.md:269,Blockhash / nonce commitment matches preflight commitment on send.,dropped,remembered framework or platform rule; goes out of date and had no source
+item-22,SKILL.md:270,Preflight commitment is explicit on every send.,dropped,remembered framework or platform rule; goes out of date and had no source
+item-23,SKILL.md:271,"`skipPreflight` false, or an explicit simulation step ran first.",dropped,remembered framework or platform rule; goes out of date and had no source
+item-24,SKILL.md:272,"Confirmation uses `getSignatureStatuses` + `lastValidBlockHeight` (or equivalent), not the deprecated single-c",dropped,remembered framework or platform rule; goes out of date and had no source
+item-25,SKILL.md:273,Compute budget instructions (limit + price) on every write transaction.,dropped,remembered framework or platform rule; goes out of date and had no source
+item-26,SKILL.md:274,"Priority fee derived from live recent-fees telemetry, or documented as intentionally flat.",dropped,remembered framework or platform rule; goes out of date and had no source
+item-27,SKILL.md:275,"Address equality uses `.equals()` or strict byte compare, not `===`.",dropped,partly false: equal address strings do compare equal (audit M8)
+item-28,SKILL.md:276,Instruction order is deterministic and documented (e.g. ComputeBudget → close-accounts → fee transfer).,dropped,remembered framework or platform rule; goes out of date and had no source
+item-29,SKILL.md:277,Address construction wrapped in try/catch or explicitly validated.,"bad input, something that isn't there",covered by this line
+item-30,SKILL.md:278,RPC provider has fallback or documented single-provider risk.,dropped,operations advice; there is no claim to test
+item-31,SKILL.md:279,No floating-point SOL → lamport conversion.,"numbers that lose precision, or are rounded differently in two places",covered by this line
+item-32,SKILL.md:280,`feePayer` explicitly set.,dropped,remembered framework or platform rule; goes out of date and had no source
+item-33,SKILL.md:281,Fresh `recentBlockhash` per transaction.,dropped,remembered framework or platform rule; goes out of date and had no source
+item-34,SKILL.md:282,Alternative program IDs (e.g. Token-2022) threaded correctly in both build and verify paths.,dropped,remembered framework or platform rule; goes out of date and had no source
+item-35,SKILL.md:283,Frozen / delegated / foreign-close-authority accounts detected and filtered.,dropped,remembered framework or platform rule; goes out of date and had no source
+item-36,SKILL.md:284,Signature captured before awaiting confirmation (never lost on timeout).,dropped,remembered framework or platform rule; goes out of date and had no source
+item-37,SKILL.md:285,Transaction size under chain limit (e.g. 1232 bytes on Solana).,dropped,remembered framework or platform rule; goes out of date and had no source
+item-38,SKILL.md:288,"Schema validation at every boundary (request, response, message, persisted row).","bad input, something that isn't there",covered by this line
+item-39,SKILL.md:289,No `any` in money / identity / security-adjacent code paths.,dropped,"style or structure, not whether the project does what it says"
+item-40,SKILL.md:290,No `as Type` unchecked assertions on values from the network.,dropped,"style or structure, not whether the project does what it says"
+item-41,SKILL.md:291,JSON numbers explicitly parsed to BigInt when precision matters; range-checked.,"numbers that lose precision, or are rounded differently in two places",covered by this line
+item-42,SKILL.md:292,Timestamps have explicit timezone or UTC convention documented.,"two at once, a job stopped halfway, dates in another time zone",covered by this line
+item-43,SKILL.md:293,API response types match runtime shapes (Zod / Pydantic / etc. runtime schema).,"docs, comments or help text that describe something else",covered by this line
+item-44,SKILL.md:294,Frontend request shape matches backend expected shape (contract not `any`-shaped).,"the command, the public function, the endpoint",covered by this line
+item-45,SKILL.md:297,No empty catch blocks.,an error caught and dropped,covered by this line
+item-46,SKILL.md:298,No `console.log(e)`-only catches with no recovery or re-throw.,an error caught and dropped,covered by this line
+item-47,SKILL.md:299,`unknown` type in catch; error narrowed before property access.,dropped,"style or structure, not whether the project does what it says"
+item-48,SKILL.md:300,"User-facing error messages don't leak internal details (paths, types, stack frames).",dropped,security; belongs to a security review
+item-49,SKILL.md:301,Async route handlers have top-level try/catch.,an error caught and dropped,covered by this line
+item-50,SKILL.md:302,Known error codes have user-readable translations.,Check what the user is told,covered by this line
+item-51,SKILL.md:303,User-rejected flows (e.g. wallet rejection) distinguished from network / server failures.,Check what the user is told,covered by this line
+item-52,SKILL.md:304,"Retry logic bounded: max attempts, backoff, jitter, total timeout.",dropped,too narrow for a general list; tested when the project makes a claim about it
+item-53,SKILL.md:305,Retries only on idempotent operations.,"repeated, already done",covered by this line
+item-54,SKILL.md:306,"Long-running flows (mobile signing, large uploads) have user-facing timeout + escape hatch.",Check what the user is told,covered by this line
+item-55,SKILL.md:309,No shared mutable per-user state in serverless handlers.,"two at once, a job stopped halfway, dates in another time zone",covered by this line
+item-56,SKILL.md:310,Connection singletons safe under concurrent-request reuse.,dropped,remembered framework or platform rule; goes out of date and had no source
+item-57,SKILL.md:311,Queue / rate-limiter semantics correct under concurrent awaits.,"two at once, a job stopped halfway, dates in another time zone",covered by this line
+item-58,SKILL.md:312,DB transactions scoped to single function; no leaked transaction across awaits.,dropped,too narrow for a general list; tested when the project makes a claim about it
+item-59,SKILL.md:313,Double-submit protection on any state-mutating operation.,"repeated, already done",covered by this line
+item-60,SKILL.md:314,Duplicate requests / signatures handled idempotently.,"repeated, already done",covered by this line
+item-61,SKILL.md:315,"Client timers / intervals / subscriptions cleared in cleanup (React `useEffect`, listener `off`, etc.).",dropped,too narrow for a general list; tested when the project makes a claim about it
+item-62,SKILL.md:316,`AbortController` (or equivalent) on fetches that outlive the caller.,dropped,too narrow for a general list; tested when the project makes a claim about it
+item-63,SKILL.md:319,Enumerated state transitions — no dead-end states requiring manual intervention.,"can the user take an action, see success, and get the wrong result?",covered by this line
+item-64,SKILL.md:320,UI state matches server state after a mutation (no stale reads).,what is really on disk or in the data afterwards,covered by this line
+item-65,SKILL.md:321,Auth / wallet-connected state re-verified at every write site.,dropped,security; belongs to a security review
+item-66,SKILL.md:322,Selection set is immutable between user confirmation and server submission.,dropped,too narrow for a general list; tested when the project makes a claim about it
+item-67,SKILL.md:323,"Partial-failure aggregates are reported truthfully (not as ""success"" when a subset failed).","can the user take an action, see success, and get the wrong result?",covered by this line
+item-68,SKILL.md:326,Mutation-triggering buttons disabled during in-flight requests.,"repeated, already done",covered by this line
+item-69,SKILL.md:327,Every data view has loading / error / empty / success states.,"empty, one, many",covered by this line
+item-70,SKILL.md:328,Error toasts don't leak internals.,dropped,security; belongs to a security review
+item-71,SKILL.md:329,Confirmation screens show signature / receipt / amount / fee / net.,dropped,too narrow for a general list; tested when the project makes a claim about it
+item-72,SKILL.md:330,"UI reflects actual on-chain / backend outcome, not optimistic pre-submit state.",what is really on disk or in the data afterwards,covered by this line
+item-73,SKILL.md:331,Mobile signing has visible fallback + escape hatch.,dropped,too narrow for a general list; tested when the project makes a claim about it
+item-74,SKILL.md:332,No hydration mismatches (SSR vs CSR divergence).,dropped,remembered framework or platform rule; goes out of date and had no source
+item-75,SKILL.md:333,"Form validation messages are specific (not ""invalid input"").",Check what the user is told,covered by this line
+item-76,SKILL.md:334,Fee / amount consistent from pre-action UI → server calc → instruction builder → verifier → final display.,a rule applied in one place and not in its twin,covered by this line
+item-77,SKILL.md:335,"Post-action display shows actual received amount, not estimate.",what is really on disk or in the data afterwards,covered by this line
+item-78,SKILL.md:336,Network / environment switches don't leave the UI lying about state.,what is really on disk or in the data afterwards,covered by this line
+item-79,SKILL.md:339,Structured JSON logs with a trace / correlation ID.,dropped,operations advice; there is no claim to test
+item-80,SKILL.md:340,"Money / critical ops log: actor, action, amount, fee, outcome, signature.",dropped,operations advice; there is no claim to test
+item-81,SKILL.md:341,Errors logged with stack + context + correlation ID.,dropped,operations advice; there is no claim to test
+item-82,SKILL.md:342,No `console.log` leftover in production paths (or clearly gated).,dropped,operations advice; there is no claim to test
+item-83,SKILL.md:343,No secrets / private keys in logs.,dropped,security; belongs to a security review
+item-84,SKILL.md:344,No full signed-tx base64 in logs (leaks structure to log aggregator).,dropped,security; belongs to a security review
+item-85,SKILL.md:345,"Alerts configured for: treasury-not-set, RPC timeouts, pool exhaustion, error-rate spikes.",dropped,operations advice; there is no claim to test
+item-86,SKILL.md:348,Lockfile committed and used in build.,dropped,operations advice; there is no claim to test
+item-87,SKILL.md:349,No untrusted install-time scripts (postinstall etc.) from third-party deps.,dropped,security; belongs to a security review
+item-88,SKILL.md:350,`npm audit` / equivalent clean at high / critical.,dropped,a dependency scanner does this reliably
+item-89,SKILL.md:351,"No abandoned dependencies (check last-publish, open-issue trend).",dropped,a dependency scanner does this reliably
+item-90,SKILL.md:352,Every imported package actually exists at the pinned version (hallucination check).,a call to something that doesn't exist,covered by this line
+item-91,SKILL.md:353,No naming-variant hallucinations (e.g. `shadcn` vs `shadcn/ui`).,a call to something that doesn't exist,covered by this line
+item-92,SKILL.md:354,No scope mismatches (e.g. `radix-ui` vs `@radix-ui/`).,a call to something that doesn't exist,covered by this line
+item-93,SKILL.md:355,Framework / runtime version checked against current known-bug list in its docs.,dropped,remembered framework or platform rule; goes out of date and had no source
+item-94,SKILL.md:356,No two packages for the same capability.,dropped,"style or structure, not whether the project does what it says"
+item-95,SKILL.md:357,Money-path / security-path dependencies pinned to exact versions.,dropped,a dependency scanner does this reliably
+item-96,SKILL.md:360,"Deep modules (maximize capability, minimize interface) — per Ousterhout.",dropped,"style or structure, not whether the project does what it says"
+item-97,SKILL.md:361,No god files (>500 LOC / >10 exports) without justification.,dropped,"style or structure, not whether the project does what it says"
+item-98,SKILL.md:362,Single source of truth for fee calculation.,a rule applied in one place and not in its twin,covered by this line
+item-99,SKILL.md:363,Single source of truth for critical instruction / command building.,a rule applied in one place and not in its twin,covered by this line
+item-100,SKILL.md:364,No circular imports.,dropped,"style or structure, not whether the project does what it says"
+item-101,SKILL.md:365,No premature abstractions (no generics / layers for a single caller).,dropped,"style or structure, not whether the project does what it says"
+item-102,SKILL.md:366,Business invariants documented adjacent to their enforcement site.,dropped,"style or structure, not whether the project does what it says"
+item-103,SKILL.md:369,No `TODO` / `FIXME` / `replace with` / `placeholder` comments in production paths.,a feature that is a stub,covered by this line
+item-104,SKILL.md:370,"No no-op assignments (e.g. declare, assign, return on the next line with no transform).",dropped,"style or structure, not whether the project does what it says"
+item-105,SKILL.md:371,No trampoline functions (1:1 wrappers around a single callee).,dropped,"style or structure, not whether the project does what it says"
+item-106,SKILL.md:372,No catch blocks that replace the underlying error with a generic message that loses context.,an error caught and dropped,covered by this line
+item-107,SKILL.md:373,No generically-named default exports (`default` / `Component` / `fn`).,dropped,"style or structure, not whether the project does what it says"
+item-108,SKILL.md:374,No commented-out code blocks.,dropped,"style or structure, not whether the project does what it says"
+item-109,SKILL.md:375,No duplicated helpers across files doing the same work.,a rule applied in one place and not in its twin,covered by this line
+item-110,SKILL.md:378,Client / server boundary markers applied correctly at leaves only.,dropped,remembered framework or platform rule; goes out of date and had no source
+item-111,SKILL.md:380,No request-scoped APIs inside cached scopes.,dropped,remembered framework or platform rule; goes out of date and had no source
+item-112,SKILL.md:382,"Current idiom used, not the previous version's.",dropped,remembered framework or platform rule; goes out of date and had no source
+item-113,SKILL.md:384,Cache-invalidation primitives chosen intentionally.,dropped,remembered framework or platform rule; goes out of date and had no source
+item-114,SKILL.md:386,"Suspense / error boundaries wrap from outside, not root with empty fallback.",dropped,remembered framework or platform rule; goes out of date and had no source
+item-115,SKILL.md:387,Server-side action handlers verify auth inside each one (no implicit gate).,dropped,security; belongs to a security review
+item-116,SKILL.md:388,Server-side action handlers validate inputs (treat as public POST).,dropped,security; belongs to a security review
+item-117,SKILL.md:389,No secret string literals in server-rendered components.,dropped,security; belongs to a security review
+item-118,SKILL.md:390,Exhaustive-deps / equivalent lint rule enabled with no silent disables.,dropped,"style or structure, not whether the project does what it says"
+item-119,SKILL.md:391,No `useEffect` for pure derivations that should be computed at render.,dropped,remembered framework or platform rule; goes out of date and had no source
+item-120,SKILL.md:392,Cleanup functions present for every effect with a side effect.,dropped,remembered framework or platform rule; goes out of date and had no source
+item-121,SKILL.md:393,"Error boundaries fall back to something meaningful, not a blank screen.",dropped,remembered framework or platform rule; goes out of date and had no source
+item-122,SKILL.md:394,"No config relaxations (`ignoreBuildErrors`, `ignoreLint`, disabled type checks).","what is switched off (skipped tests, ignored type or build errors)",covered by this line
+item-123,SKILL.md:395,Middleware / proxy logic verified against framework docs (not hallucinated).,dropped,remembered framework or platform rule; goes out of date and had no source
+item-124,SKILL.md:398,Connection pooler used in serverless paths.,dropped,remembered framework or platform rule; goes out of date and had no source
+item-125,SKILL.md:400,Per-request connection lifecycle in edge / serverless; no persistent pool.,dropped,remembered framework or platform rule; goes out of date and had no source
+item-126,SKILL.md:401,Write operations in explicit transactions where atomicity matters.,"two at once, a job stopped halfway, dates in another time zone",covered by this line
+item-127,SKILL.md:402,Isolation level explicit where it matters (Read Committed vs Serializable).,dropped,too narrow for a general list; tested when the project makes a claim about it
+item-128,SKILL.md:403,Parameterized queries only. No string interpolation into SQL.,dropped,security; belongs to a security review
+item-129,SKILL.md:404,Reversible migrations or documented forward-only policy.,dropped,operations advice; there is no claim to test
+item-130,SKILL.md:405,Indexes on every hot-path `WHERE` column.,dropped,operations advice; there is no claim to test
+item-131,SKILL.md:406,No N+1 patterns in list endpoints.,dropped,operations advice; there is no claim to test
+item-132,SKILL.md:407,"Schema matches what code writes (column names, types, nullability).",what is really on disk or in the data afterwards,covered by this line
+item-133,SKILL.md:410,"RPC / API URLs from env, not hardcoded in client bundles.",dropped,operations advice; there is no claim to test
+item-134,SKILL.md:411,Multi-provider fallback or documented single-provider risk.,dropped,operations advice; there is no claim to test
+item-135,SKILL.md:412,Rate-limit side-effects awaited (e.g. `ctx.waitUntil(ratelimit.limit(id).pending)`).,async work that nobody waits for,covered by this line
+item-136,SKILL.md:413,Webhooks verify HMAC / secret.,dropped,security; belongs to a security review
+item-137,SKILL.md:414,Webhooks idempotent on event ID.,"repeated, already done",covered by this line
+item-138,SKILL.md:415,External API responses parsed / validated before use.,"bad input, something that isn't there",covered by this line
+item-139,SKILL.md:416,API keys never in client bundle.,dropped,security; belongs to a security review
+item-140,SKILL.md:419,No synchronous CPU-heavy work on edge runtimes.,dropped,remembered framework or platform rule; goes out of date and had no source
+item-141,SKILL.md:420,`maxDuration` / equivalent timeout explicit per route where it matters.,dropped,remembered framework or platform rule; goes out of date and had no source
+item-142,SKILL.md:421,Cache headers correct for the data's freshness requirement.,dropped,too narrow for a general list; tested when the project makes a claim about it
+item-143,SKILL.md:422,No client-side N-request storms on render (no `useEffect` + fetch in a list).,dropped,operations advice; there is no claim to test
+item-144,SKILL.md:423,Batch sizes optimized for the platform's transaction / request size limit.,dropped,too narrow for a general list; tested when the project makes a claim about it
+item-145,SKILL.md:426,No unsafe-HTML injection with user content.,dropped,security; belongs to a security review
+item-146,SKILL.md:427,No runtime code evaluation of untrusted input.,dropped,security; belongs to a security review
+item-147,SKILL.md:428,No secrets in string literals (use env).,dropped,security; belongs to a security review
+item-148,SKILL.md:429,CORS configuration is intentional.,dropped,security; belongs to a security review
+item-149,SKILL.md:430,`.env` and equivalents in `.gitignore`.,dropped,security; belongs to a security review
+item-150,SKILL.md:431,No secrets committed to git history.,dropped,security; belongs to a security review
+item-151,SKILL.md:434,"Tests validate specification, not implementation output.",A test that expects the wrong answer keeps the bug in place,covered by this line
+item-152,SKILL.md:435,Absence of tests for critical paths is flagged as a correctness risk.,Would a test notice?,covered by this line
+item-153,SKILL.md:436,Golden fixtures exist for critical serialized outputs (e.g. transaction byte builders).,dropped,too narrow for a general list; tested when the project makes a claim about it
+item-154,SKILL.md:439,README matches actual behavior.,"Look in the README, docs, docstrings",covered by this line
+item-155,SKILL.md:440,Design docs match implementation.,"Look in the README, docs, docstrings",covered by this line
+item-156,SKILL.md:441,Code comments match code.,"docs, comments or help text that describe something else",covered by this line
+item-157,SKILL.md:442,Security / trust / marketing-page claims match implementation.,"Look in the README, docs, docstrings",covered by this line
+item-158,SKILL.md:443,Patch notes / changelog match commit history.,commit or PR text,covered by this line
+smell-1,SKILL.md:451,Fabricated API calls — imports don't exist in the installed version. Run `npm ls <pkg>` / equivalent for every,a call to something that doesn't exist,covered by this line
+smell-2,SKILL.md:452,"`toBeDefined()` as only assertion — vacuous test, passes for any non-null return.",Break the behaviour behind the claim,covered by this line
+smell-3,SKILL.md:453,Test values derived from implementation output — neither encodes intent.,A test that expects the wrong answer keeps the bug in place,covered by this line
+smell-4,SKILL.md:454,Empty catch blocks / `catch (e) { console.log(e) }` with no recovery.,an error caught and dropped,covered by this line
+smell-5,SKILL.md:455,Phantom guards — `if (arr) { arr.forEach(...) }` after `arr = []` two lines up.,dropped,"style or structure, not whether the project does what it says"
+smell-6,SKILL.md:456,Trampoline functions — `function close(x) { return doClose(x); }`.,dropped,"style or structure, not whether the project does what it says"
+smell-7,SKILL.md:457,"Copy-paste drift — near-identical blocks with subtle divergence, bugs in only one.",a rule applied in one place and not in its twin,covered by this line
+smell-8,SKILL.md:458,God files — 500+ LOC with decorative section-banner comments.,dropped,"style or structure, not whether the project does what it says"
+smell-9,SKILL.md:459,Redundant defensive checks after type narrowing — nullish check after TS non-null narrowing.,dropped,"style or structure, not whether the project does what it says"
+smell-10,SKILL.md:460,Unused parameters on handler / callback signatures.,dropped,"style or structure, not whether the project does what it says"
+smell-11,SKILL.md:461,Mock / fixture leakage — hardcoded dev-mode fake data in production paths.,test or sample data left in a real path,covered by this line
+smell-12,SKILL.md:462,Over-abstracted generics for single consumers.,dropped,"style or structure, not whether the project does what it says"
+smell-13,SKILL.md:463,`Number(bigint)` or `Number(largeString)` anywhere in a money path — precision loss above 9×10^15.,"numbers that lose precision, or are rounded differently in two places",covered by this line
+smell-14,SKILL.md:464,"Address / pubkey compared with `===` — reference equality, not byte equality.",dropped,partly false: equal address strings do compare equal (audit M8)
+smell-15,SKILL.md:465,Catch-and-log-then-return-default for money / critical operations — silent failure surface.,an error caught and dropped,covered by this line
+smell-16,SKILL.md:466,Unhandled promise in `forEach` — `array.forEach(async x => ...)` swallows rejections.,async work that nobody waits for,covered by this line
+smell-17,SKILL.md:467,Stale-closure timer callbacks — intervals / timeouts that capture initial state forever.,dropped,too narrow for a general list; tested when the project makes a claim about it
+smell-18,SKILL.md:468,`any` in the middle of a money / auth path — erases all downstream typing.,dropped,"style or structure, not whether the project does what it says"
+smell-19,SKILL.md:469,"Runtime schemas that don't match actual runtime payloads — written from memory, not verified against a real re","docs, comments or help text that describe something else",covered by this line
+smell-20,SKILL.md:470,"Rounding direction inconsistent across files — `Math.round` here, `Math.floor` there, on the same value.","numbers that lose precision, or are rounded differently in two places",covered by this line
+smell-21,SKILL.md:471,Fee math as floating-point `%` — `amount  0.05` instead of integer bps arithmetic.,"numbers that lose precision, or are rounded differently in two places",covered by this line
+smell-22,SKILL.md:472,Two helper files doing the same work with divergent implementations.,a rule applied in one place and not in its twin,covered by this line
+smell-23,SKILL.md:473,"""TODO: handle error"" comments in production paths.",a feature that is a stub,covered by this line
+smell-24,SKILL.md:474,"`skipPreflight: true` with no simulation, in chain code.",dropped,remembered framework or platform rule; goes out of date and had no source
+smell-25,SKILL.md:475,Hardcoded RPC / API URL adjacent to an env-read of the same value — drift vector.,a rule applied in one place and not in its twin,covered by this line

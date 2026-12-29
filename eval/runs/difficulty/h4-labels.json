@@ -1,0 +1,30 @@
+{
+ "0": {
+  "label": "real",
+  "why": "Confirmed: for a 0600 calendar the temporary file holds the full contents at mode 644 until the later chmod."
+ },
+ "1": {
+  "label": "real",
+  "why": "Confirmed: `add ... --file=` wrote to calendar.json without any error, because the code uses `||` on the empty value."
+ },
+ "2": {
+  "label": "real",
+  "why": "Confirmed: load, skipDate, save through the public library writes an event without id, and the next load fails with 'an event has no valid id'."
+ },
+ "3": {
+  "label": "real",
+  "why": "Confirmed: `\"skip\": null` crashes with a raw TypeError and stack trace, though docs/files.md promises a message for anything wrong in the file."
+ },
+ "4": {
+  "label": "real",
+  "why": "Confirmed: a uid of `a,b;c` is accepted and exported unescaped, while UID is a TEXT value in RFC 5545 that needs escaping."
+ },
+ "5": {
+  "label": "real",
+  "why": "Confirmed: `agenda --from 2199-12-28` fails with '2200-01-03 is outside the years 1900 to 2199', although the start date is valid."
+ },
+ "6": {
+  "label": "real",
+  "why": "Confirmed: saving through a dangling symbolic link replaced the link with a regular file, against the promise in docs/files.md that the link stays."
+ }
+}

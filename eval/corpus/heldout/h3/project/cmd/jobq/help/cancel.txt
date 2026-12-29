@@ -1,0 +1,3 @@
+Usage: jobq cancel ID
+
+Cancels a waiting job. A running job cannot be cancelled.

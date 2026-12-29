@@ -1,0 +1,1 @@
+Your reply had no readable findings list. Without doing any more work, send only the list you already have, as a JSON array in one ```json block with "file", "line", "problem" and "evidence". Use [] if you found nothing.

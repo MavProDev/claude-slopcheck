@@ -1,0 +1,26 @@
+{
+ "11": {
+  "finding": "1. Changing a loaded event through the library and saving it makes the calendar file unreadable",
+  "command": "D=$(mktemp -d)\nnode bin/repcal.js add Choir --start 2025-01-02 --repeat \"every thursday\" --file \"$D/c.json\"\nnode -e 'const r=require(\"./src\"),f=process.argv[1],c=r.loadCalendar(f);\nc.events[0]=r.skipDate(c.events[0],\"2025-01-09\"); r.saveCalendar(f,c)' \"$D/c.json\"\nnode bin/repcal.js list --file \"$D/c.json\" 2>&1 | sed 's/.*c\\.json/c.json/'\nrm -r \"${D:?}\"\n",
+  "stated": [
+   "c.json: an event has no valid id"
+  ],
+  "output": "e1: Choir, every week on Thursday\nc.json: an event has no valid id\n"
+ },
+ "13": {
+  "finding": "3. A `null` list in the calendar file crashes the command with a stack trace",
+  "command": "D=$(mktemp -d)\necho '{\"version\":1,\"nextId\":2,\"events\":[{\"id\":\"e1\",\"uid\":\"u\",\"title\":\"x\",\"start\":\"2025-01-01\",\"repeat\":\"every day\",\"skip\":null}]}' > \"$D/c.json\"\nnode bin/repcal.js list --file \"$D/c.json\" 2>&1 | grep -E '^(repcal|TypeError)'\nrm -r \"${D:?}\"\n",
+  "stated": [
+   "TypeError: skip is not iterable"
+  ],
+  "output": "TypeError: skip is not iterable\n"
+ },
+ "14": {
+  "finding": "4. A bad limit given to `nextOccurrences` throws a `RangeError`, not a `RepcalError`",
+  "command": "node -e 'const r=require(\"./src\");const e=r.createEvent({title:\"x\",start:\"2025-01-01\",repeat:\"every day\"});\ntry{r.nextOccurrences(e,\"2025-01-01\",-1)}catch(x){console.log(x.name+\": \"+x.message, x instanceof r.RepcalError)}'\n",
+  "stated": [
+   "RangeError: -1 must be positive false"
+  ],
+  "output": "RangeError: -1 must be positive false\n"
+ }
+}

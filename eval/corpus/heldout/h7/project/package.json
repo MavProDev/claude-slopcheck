@@ -1,0 +1,10 @@
+{
+  "name": "tiercfg",
+  "version": "1.4.0",
+  "description": "Layered settings with a schema and an explanation for every value",
+  "main": "src/index.js",
+  "bin": { "tiercfg": "bin/tiercfg.js" },
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

@@ -1,0 +1,27 @@
+{
+ "31": {
+  "finding": "1. A leading zero in a fraction gives a wrong amount or a crash",
+  "command": "go run ./cmd/quanta convert \"1 010/16 in\" in\ngo run ./cmd/quanta convert \"1 09/16 in\" in 2>&1 | head -1\n",
+  "stated": [
+   "1.5 in",
+   "panic: runtime error: invalid memory address or nil pointer dereference"
+  ],
+  "output": "1.5 in\npanic: runtime error: invalid memory address or nil pointer dereference\n"
+ },
+ "32": {
+  "finding": "2. `sum` fails on a very long line without saying which line, even if it is only a comment",
+  "command": "{ echo \"1 m\"; printf \"# %070000d\\n\" 0; } | go run ./cmd/quanta sum\n",
+  "stated": [
+   "quanta: bufio.Scanner: token too long"
+  ],
+  "output": "quanta: bufio.Scanner: token too long\nexit status 1\n"
+ },
+ "33": {
+  "finding": "3. `quanta help` ignores extra arguments and exits 0",
+  "command": "go build -o /dev/null ./cmd/quanta && go run ./cmd/quanta help convert extra | head -1\n",
+  "stated": [
+   "Usage: quanta convert AMOUNT UNIT"
+  ],
+  "output": "Usage: quanta convert AMOUNT UNIT\n"
+ }
+}
