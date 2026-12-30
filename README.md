@@ -40,7 +40,7 @@ To update from version 1, do the same again. If you had cloned this repository i
 For claude.ai, upload [slopcheck.zip](slopcheck.zip). Code execution must be on, and it can only check files you upload.
 
 Tested on Linux with Python, JavaScript and Go projects, by giving agents the skill file. Not verified: an installed copy
-started by typing the command, Windows, macOS, the desktop app, claude.ai, and other languages.
+started by typing the command, running it on Windows (installing there works), macOS, the desktop app, claude.ai, and other languages.
 
 ## Use
 
